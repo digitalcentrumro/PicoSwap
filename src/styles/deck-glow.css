@@ -1,0 +1,52 @@
+/* ==========================================================================
+   Deck ambient light (desktop frame): one soft light layer behind the stage, different for each page.
+   Three layered lights per page (colour, position, size) with an eased fall-off, a slow drift so the page feels
+   alive, and a fine grain on top so dark gradients never band. It fades in fresh on every page switch (DeckFrame
+   re-keys it). It replaces the single blurred mint blobs pages used to carry.
+
+     Swap        mint from the spine, teal behind the trade form            (flow)
+     Limit & DCA mint + calm blue, violet underneath                         (time, patience)
+     Perps       long-green top left, short-red bottom right, mint centre    (two sides of a trade)
+     Launches    amber and ember rising from the bottom, mint top right     (heat, boosts)
+     Portfolio   violet and mint across the top, cyan underneath             (everything you hold)
+     Tracker     cyan from the top right corner, mint bottom left            (watching wallets)
+     Earn        gold from above, mint and amber at the edges                (rewards)
+     Treasury    a tall mint beam from the top, teal and blue at the base     (transparency)
+     Activity    cool slate blue and mint, quiet                             (history)
+     PicoSafety  teal shield light from above, a faint amber warning edge
+     Status      a centred mint beacon
+   ========================================================================== */
+@media (min-width: 861px) {
+  /* <html> carries the page colour; the body stays clear so lights behind the content (z-index below 0) show. */
+  :root[data-desk='deck'] body { background: transparent; }
+  
+  
+
+  
+  /* Fine grain: dithers the gradients (no banding) and gives the light a printed, premium texture. */
+  
+  
+
+  /* ---------- Per page ---------- */
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+  /* The old single blobs: the ambient light replaces them in the frame. */
+  :root[data-desk='deck'] .pf-frame .pf-empty::before, :root[data-desk='deck'] .pf-frame > .pf-summary::before { content: none; }
+}
+@keyframes amb-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes amb-drift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-1.6%, 1.2%, 0) scale(1.035); }
+  100% { transform: translate3d(1.4%, -1%, 0) scale(1.02); }
+}
+

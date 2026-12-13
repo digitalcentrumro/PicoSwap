@@ -1,0 +1,205 @@
+/* ==========================================================================
+   Trading console — the shared frame for Swap and Limit & DCA.
+   One glass surface: network rail · trade form · live side panel.
+   ========================================================================== */
+
+
+.console[hidden] { display: none; }
+
+/* Both headlines reserve the same height, so the console never moves when you switch. */
+
+
+
+/* ---------- Hero + mode switch ---------- */
+
+
+
+
+
+
+
+
+
+
+
+
+/* ---------- The frame ---------- */
+.console {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr) minmax(280px, 340px);
+  width: min(100%, 1060px);
+  margin-top: 30px;
+  border-radius: 34px;
+  background: linear-gradient(180deg, color-mix(in oklab, var(--bg-raised) 92%, transparent), color-mix(in oklab, var(--bg-raised) 78%, var(--bg)));
+  box-shadow: var(--shadow-card);
+  -webkit-backdrop-filter: blur(20px) saturate(1.3);
+  backdrop-filter: blur(20px) saturate(1.3);
+}
+/* A slow light travelling along the frame's edge */
+.console::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  padding: 1px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--angle), transparent 0deg, var(--mint-glow) 40deg, transparent 100deg, transparent 200deg, rgb(63 214 192 / 26%) 260deg, transparent 320deg), var(--line-strong);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: orbit 11s linear infinite;
+  pointer-events: none;
+}
+/* Glow underneath */
+.console::after {
+  content: '';
+  position: absolute;
+  z-index: -2;
+  inset: 12% 8% -6%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(164 242 202 / 14%), transparent);
+  filter: blur(40px);
+  pointer-events: none;
+}
+@keyframes orbit { to { --angle: 360deg; } }
+
+/* ---------- Network rail ---------- */
+
+
+
+
+
+
+
+/* Many chain logos are dark-on-transparent, so in dark mode they sit on light coins. */
+
+
+
+
+
+
+
+
+/* ---------- Trade form (centre) ---------- */
+.console-main { display: grid; align-content: start; justify-items: center; min-width: 0; padding: 22px clamp(14px, 3vw, 34px) 24px; }
+.console-main > * { width: min(100%, 470px); }
+/* The Swap product selector is shown in the form header, where it stays beside the active ticket. */
+.console-main-head { display: none; }
+
+.trade-panel-head { display: flex; align-items: stretch; justify-content: space-between; gap: 12px; width: 100%; }
+.trade-panel-head .sh-net { align-self: center; }
+.trade-product-tabs { display: flex; align-items: stretch; gap: 22px; min-height: 44px; }
+.trade-product-tabs button { position: relative; display: inline-flex; align-items: center; padding: 0; border: 0; background: none; color: var(--text-3); font: inherit; font-size: 14px; font-weight: 700; letter-spacing: -.015em; cursor: pointer; transition: color var(--t-base); }
+.trade-product-tabs button:hover { color: var(--text); }
+.trade-product-tabs button[aria-pressed='true'] { color: var(--text); }
+.trade-product-tab-light { position: absolute; right: 0; bottom: 0; left: 0; height: 2px; border-radius: 2px 2px 0 0; background: var(--mint); box-shadow: 0 0 12px var(--mint-glow); pointer-events: none; }
+.trade-product-tab-light::before { content: ''; position: absolute; bottom: 0; left: 50%; width: 140%; height: 34px; translate: -50% 0; background: radial-gradient(closest-side at 50% 100%, color-mix(in oklab, var(--mint) 16%, transparent), transparent); }
+/* The frame is the card now: the forms inside lose their own chrome. */
+.console-main .relay-swap-panel, .console-main .trade-card { padding: 0; border-radius: 0; background: none; box-shadow: none; animation: none; }
+.console-main .relay-swap-panel::before, .console-main .trade-card::before { content: none; }
+.console-main .relay-panel-heading { padding: 0 2px 12px; }
+
+.console-main .better-price { margin-top: 14px; }
+
+
+/* ---------- Side panel ---------- */
+
+
+
+
+
+
+
+
+/* Centred (owner, 26 Nov), like the rest of the content under the swap card. */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* "Get paid to swap": Casual · Active · Pro, one big yearly figure, then swaps / perps / friends (owner, 29 Nov). */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* "Get paid to swap" / "One step left" (signed out or not set up): centred in its column, desktop and phones (owner, 29 Nov).
+   The three lines stay one column, left-aligned with each other, and that column is centred. */
+
+
+
+
+
+
+
+
+
+/* ---------- Smaller screens: rail becomes a strip, side panel drops below ---------- */
+@media (max-width: 860px) {
+  .console { grid-template-columns: minmax(0, 1fr); width: min(100%, 600px); border-radius: 28px; }
+  
+  
+  
+  
+  
+  
+  .console-main { padding: 16px 12px 18px; }
+  
+}
+@media (prefers-reduced-motion: reduce) { .console::before { animation: none; } }
+
+/* Weekly contest card on Swap */
+
+
+
+
+
+
+/* Chain rail: drag with the mouse (useDragScroll), swipe with a finger, snap gently to icons. */
+
+
+
+
+
+/* Fee-free swaps left (owner, 29 Nov): a number, a few words and a thin line. */
+
+
+
+
+
+
+/* Protections at the bottom of the trading panels (owner, 29 Nov): shield icon + a few words, no boxes. */
+.trade-protections { margin: 18px 0 0; padding: 14px 0 0; border-top: 1px solid var(--line); }
+.trade-protections h3 { text-align: center; margin: 0 0 9px; color: var(--text-3); font-size: 11px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+.trade-protections ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px; margin: 0; padding: 0; list-style: none; }
+.trade-protections li { display: inline-flex; align-items: center; gap: 6px; color: var(--text-2); font-size: 12.5px; font-weight: 600; cursor: default; }
+.trade-protections svg { width: 15px; height: 15px; fill: none; stroke: var(--mint); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+/* Desktop only (phones and tablets keep their layout until the mobile phase). */
+@media (max-width: 860px) { .trade-protections { display: none; } }

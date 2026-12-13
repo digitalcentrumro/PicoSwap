@@ -1,0 +1,698 @@
+/* ==========================================================================
+   App shell — header, navigation, footer, toasts, page transitions.
+   ========================================================================== */
+
+.app-shell { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; }
+.main-content { flex: 1; }
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  transition: background-color var(--t-slow) var(--ease-out), box-shadow var(--t-slow) var(--ease-out), backdrop-filter var(--t-slow);
+}
+.site-header[data-scrolled='true'] {
+  background: color-mix(in oklab, var(--bg) 72%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+  box-shadow: 0 1px 0 var(--line);
+}
+.header-inner {
+  display: grid;
+  /* The actions column never shrinks below its contents (alert icons + "Connect wallet"), so nothing gets squeezed. */
+  grid-template-columns: minmax(0, 1fr) auto minmax(max-content, 1fr);
+  align-items: center;
+  gap: 16px;
+  width: min(100%, 1440px);
+  min-height: var(--header-h);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Brand (kept exactly as the logo: skewed mint bars + wordmark) */
+.brand, .footer-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 10px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -.075em;
+}
+.brand-dot { color: var(--mint); }
+.brand-mark { display: inline-flex; align-items: center; gap: 3px; transform: skewX(-22deg); }
+.brand-mark i { display: block; width: 4px; height: 15px; border-radius: 8px; background: var(--mint); transition: height var(--t-base) var(--ease-spring); }
+.brand-mark i:nth-child(2) { height: 21px; }
+.brand-mark i:last-child { height: 11px; }
+/* The bars "equalise" when you point at the logo. */
+.brand:hover .brand-mark i, .footer-logo:hover .brand-mark i { animation: bars 900ms var(--ease-out) infinite; }
+.brand:hover .brand-mark i:nth-child(2), .footer-logo:hover .brand-mark i:nth-child(2) { animation-delay: 120ms; }
+.brand:hover .brand-mark i:last-child, .footer-logo:hover .brand-mark i:last-child { animation-delay: 240ms; }
+@keyframes bars { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(.55); } }
+
+/* Desktop nav: a floating pill with a gliding highlight */
+.top-nav, .tab-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: var(--r-pill);
+}
+.top-nav {
+  background: color-mix(in oklab, var(--bg-raised) 70%, transparent);
+  box-shadow: inset 0 0 0 1px var(--line), inset 0 1px 0 var(--highlight);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.top-nav button, .tab-bar button {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--text-2);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: color var(--t-base) var(--ease-out), transform var(--t-fast) var(--ease-out);
+}
+.top-nav button:hover, .top-nav button[aria-current] { color: var(--text); }
+.top-nav button:active, .tab-bar button:active { transform: scale(.94); }
+.nav-indicator {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 0;
+  z-index: 0;
+  border-radius: var(--r-pill);
+  background: var(--bg-raised-2);
+  box-shadow: inset 0 1px 0 var(--highlight), 0 0 0 1px var(--line-strong), 0 4px 12px -8px rgb(0 0 0 / 50%);
+  opacity: 0;
+  transition: transform 340ms var(--ease-out), width 340ms var(--ease-out), opacity var(--t-base);
+}
+.nav-indicator[data-visible='true'] { opacity: 1; }
+.top-nav button[aria-current]::after {
+  content: '';
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 10px var(--mint);
+}
+
+.header-actions { display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
+.theme-toggle svg { animation: spin-in var(--t-slow) var(--ease-spring); }
+@keyframes spin-in { from { transform: rotate(-90deg) scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+.wallet-button { min-height: 40px; padding: 0 16px; white-space: nowrap; }
+.header-actions > * { flex-shrink: 0; }
+/* The icons + wallet group adds no box of its own, except on the Swap site's desktop (site-swap.css). */
+.header-tools { display: contents; }
+/* Signed in: just the avatar and the address, no capsule (owner, 26 Nov: no pills); the address turns mint on hover. */
+.wallet-button.is-connected {
+  gap: 8px;
+  padding: 0 2px 0 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--text);
+  box-shadow: none;
+  font-family: var(--mono);
+  font-size: 13px;
+}
+.wallet-button.is-connected:hover { background: none; box-shadow: none; color: var(--mint); }
+.wallet-button.is-connected::before { display: none; }
+.wallet-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: conic-gradient(from 210deg, var(--mint), var(--teal), #6b8cff, var(--mint));
+  box-shadow: inset 0 0 0 2px rgb(0 0 0 / 25%);
+}
+
+.top-nav .nav-short { display: none; }
+@media (max-width: 1240px) {
+  .top-nav .nav-full { display: none; }
+  .top-nav .nav-short { display: inline; }
+  .top-nav button { padding: 0 12px; }
+}
+@media (max-width: 1060px) {
+  .header-inner { gap: 10px; }
+  .top-nav button { padding: 0 9px; font-size: 13.5px; }
+}
+@media (min-width: 861px) and (max-width: 1000px) {
+  .site-header .brand .brand-dot { display: none; }
+}
+@media (min-width: 861px) and (max-width: 960px) {
+  /* Narrow desktops: the logo mark alone, so nav, alert icons and the wallet button all fit. */
+  .site-header .brand > span:last-child { display: none; }
+  .top-nav button { padding: 0 8px; }
+}
+
+/* Mobile tab bar (hidden on desktop) */
+.tab-bar { display: none; }
+
+@media (max-width: 860px) {
+  :root { --header-h: 60px; }
+  .header-inner { grid-template-columns: auto 1fr; }
+  .top-nav { display: none; }
+  .brand { font-size: 20px; }
+  /* Phones and tablets: "focused five" — a flat bar on the bottom edge with four places and More. The active slot
+     widens and shows its name inside a mint capsule; the others are icons only. */
+  :root { --tabbar-h: 60px; }
+  .tab-bar {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 0 8px env(safe-area-inset-bottom);
+    border-radius: 0;
+    background: color-mix(in oklab, var(--bg) 92%, transparent);
+    box-shadow: inset 0 1px 0 var(--line);
+    -webkit-backdrop-filter: blur(18px) saturate(1.2);
+    backdrop-filter: blur(18px) saturate(1.2);
+  }
+  .tab-bar button {
+    position: relative;
+    flex: 1 1 0;
+    flex-direction: row;
+    justify-content: center;
+    gap: 8px;
+    min-width: 0;
+    height: var(--tabbar-h);
+    min-height: 0;
+    padding: 0;
+    border-radius: 0;
+    color: var(--text-3);
+    font-size: 13.5px;
+    font-weight: 700;
+    transition: flex-grow 380ms var(--ease-spring), color var(--t-base);
+  }
+  .tab-bar button svg { position: relative; z-index: 1; flex: none; width: 23px; height: 23px; transition: transform 380ms var(--ease-spring); }
+  .tab-bar button span { position: relative; z-index: 1; display: none; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  /* Active mark: no capsule or box — a short mint light on the bar's top edge, casting a faint glow down. */
+  .tab-bar button::before { content: ''; position: absolute; top: 0; left: 50%; width: 34px; height: 2px; margin-left: -17px; border-radius: 0 0 2px 2px; background: var(--mint); box-shadow: 0 0 12px var(--mint-glow); opacity: 0; transform: scaleX(.2); transition: opacity 220ms var(--ease-out), transform 420ms var(--ease-spring); }
+  .tab-bar button::after { content: ''; position: absolute; top: 2px; left: 50%; width: 90px; height: 40px; margin-left: -45px; background: radial-gradient(closest-side at 50% 0%, color-mix(in oklab, var(--mint) 20%, transparent), transparent); opacity: 0; transition: opacity 320ms var(--ease-out); pointer-events: none; }
+  .tab-bar button[aria-current], .tab-bar button.is-open { flex-grow: 2.2; color: var(--mint); }
+  .tab-bar button[aria-current]::before, .tab-bar button.is-open::before { opacity: 1; transform: none; }
+  .tab-bar button[aria-current]::after, .tab-bar button.is-open::after { opacity: 1; }
+  .tab-bar button[aria-current] span, .tab-bar button.is-open span { display: block; animation: tab-name 320ms var(--ease-out) both; }
+  .tab-bar button:not([aria-current]):not(.is-open):active svg { transform: scale(.88); }
+  /* While More is open only More is highlighted. */
+  .tab-bar.is-more-open button[aria-current]:not(.is-open) { flex-grow: 1; color: var(--text-3); }
+  .tab-bar.is-more-open button[aria-current]:not(.is-open)::before { opacity: 0; transform: scaleX(.2); }
+  .tab-bar.is-more-open button[aria-current]:not(.is-open)::after { opacity: 0; }
+  .tab-bar.is-more-open button[aria-current]:not(.is-open) span { display: none; }
+  @keyframes tab-name { from { opacity: 0; transform: translateX(-6px); } }
+  @media (prefers-reduced-motion: reduce) { .tab-bar button, .tab-bar button::before, .tab-bar button svg { transition: none; } .tab-bar button span { animation: none; } }
+  /* More: a flat sheet rising from the bar (rows, no boxes), over a dimmed page. */
+  .more-layer { position: fixed; inset: 0; z-index: 49; background: rgb(0 0 0 / 45%); animation: more-fade 200ms var(--ease-out) both; }
+  .more-sheet { position: absolute; right: 0; bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom)); left: 0; display: grid; padding: 8px 0; background: color-mix(in oklab, var(--bg) 96%, var(--bg-raised)); box-shadow: inset 0 1px 0 var(--line), 0 -20px 40px -24px rgb(0 0 0 / 70%); animation: more-up 280ms var(--ease-spring) both; }
+  .more-sheet button { display: grid; grid-template-columns: 26px minmax(0, 1fr) 18px; align-items: center; gap: 14px; min-height: 62px; padding: 0 20px; border: 0; background: none; color: var(--text); text-align: left; cursor: pointer; }
+  .more-sheet button:active { background: color-mix(in oklab, var(--text) 5%, transparent); }
+  .more-sheet button > svg { width: 24px; height: 24px; color: var(--text-2); }
+  .more-sheet button span { display: grid; gap: 2px; }
+  .more-sheet strong { font-size: 15.5px; font-weight: 700; }
+  .more-sheet small { color: var(--text-3); font-size: 12.5px; font-weight: 600; }
+  .more-sheet .more-go { width: 18px; height: 18px; color: var(--text-3); }
+  .more-sheet button[aria-current] strong, .more-sheet button[aria-current] > svg { color: var(--mint); }
+  .more-sheet button + button { box-shadow: inset 0 1px 0 var(--line); }
+  /* Grouped like the desktop sidebar: a small section label, then that section's rows. Rows are a little shorter so
+     every group fits above the bar; the sheet scrolls on short screens. */
+  .more-sheet { max-height: calc(100dvh - var(--tabbar-h) - env(safe-area-inset-bottom) - 56px); overflow-y: auto; overscroll-behavior: contain; }
+  .more-group { display: grid; }
+  .more-group + .more-group { box-shadow: inset 0 1px 0 var(--line); }
+  
+  .more-group button { min-height: 54px; }
+  
+  /* Sound and Theme: two compact settings side by side at the bottom of the sheet. */
+  .more-settings { display: grid; grid-template-columns: 1fr 1fr; margin-top: 4px; box-shadow: inset 0 1px 0 var(--line); }
+  .more-sheet .more-settings button { grid-template-columns: 24px minmax(0, 1fr); min-height: 58px; box-shadow: none; }
+  .more-sheet .more-settings button + button { box-shadow: inset 1px 0 0 var(--line); }
+  .more-sheet .more-settings strong { font-size: 14.5px; }
+  .more-sheet .more-settings button[aria-pressed='true'] > svg { color: var(--mint); }
+  /* The header keeps alerts, notifications and the wallet; Sound and Theme are in the More sheet. */
+  .header-actions .sound-toggle, .header-actions .theme-toggle { display: none; }
+  @keyframes more-up { from { transform: translateY(24px); opacity: 0; } }
+  @keyframes more-fade { from { opacity: 0; } }
+  .app-shell { padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 420px) {
+  .brand > span:last-child .brand-dot { display: none; }
+  .wallet-button { padding: 0 14px; font-size: 13px; }
+}
+
+/* ---------- Page transitions ---------- */
+.page-enter { animation: page-in 320ms var(--ease-out) both; }
+@keyframes page-in { from { opacity: 0; transform: translateY(12px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+
+/* Thin progress bar shown while a page is fetching (driven by [data-loading] on the shell) */
+.app-shell::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  width: 100%;
+  height: 2px;
+  background: var(--brand-gradient);
+  box-shadow: 0 0 12px var(--mint-glow);
+  transform: scaleX(0);
+  transform-origin: left;
+  opacity: 0;
+  pointer-events: none;
+}
+.app-shell[data-loading='true']::before { opacity: 1; animation: load-bar 1.4s var(--ease-out) infinite; }
+@keyframes load-bar { 0% { transform: scaleX(0); } 60% { transform: scaleX(.75); } 100% { transform: scaleX(1); opacity: 0; } }
+
+/* ---------- Footer ---------- */
+/* Powered by: the footer's first row, full width, a line under it. */
+.site-footer > .integrations { width: 100%; margin: 0; padding: 26px var(--gutter) 22px; border-bottom: 1px solid var(--line); }
+.site-footer { margin-top: 48px; border-top: 1px solid var(--line); background: linear-gradient(180deg, transparent, color-mix(in oklab, var(--bg-raised) 60%, transparent)); }
+.site-footer-inner {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.3fr) minmax(220px, 1.2fr) repeat(2, minmax(140px, 1fr));
+  gap: 32px;
+  width: min(100%, var(--page-max));
+  margin-inline: auto;
+  padding: 44px var(--gutter) 28px;
+}
+.site-footer-brand { display: grid; align-content: start; gap: 14px; }
+.site-footer-brand p { max-width: 34ch; color: var(--text-3); font-size: 13px; }
+.footer-socials { display: flex; gap: 4px; margin-left: -8px; }
+.site-footer-column { display: grid; align-content: start; gap: 10px; }
+.site-footer-column h2 { margin-bottom: 4px; color: var(--text-3); font-size: 11.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.site-footer-column a { width: fit-content; color: var(--text-2); font-size: 14px; transition: color var(--t-base), transform var(--t-base) var(--ease-out); }
+.site-footer-column a:hover { color: var(--text); transform: translateX(3px); }
+
+
+.no-token-notice { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border-radius: var(--r-md); background: color-mix(in oklab, #f5b94a 10%, var(--bg-inset)); color: var(--text); font-size: 13.5px; line-height: 1.5; box-shadow: inset 0 0 0 1px color-mix(in oklab, #f5b94a 35%, transparent); }
+.no-token-notice svg { flex: 0 0 auto; width: 17px; height: 17px; margin-top: 1px; fill: none; stroke: #f5b94a; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.no-token-notice.is-compact { padding: 9px 11px; font-size: 12.5px; }
+.token-picker-warning { margin: 6px 6px 2px; }
+.signal-no-token { margin-bottom: 14px; }
+
+
+.footer-link-button { width: fit-content; padding: 0; border: 0; background: none; color: var(--text-2); font: inherit; font-size: 14px; text-align: left; cursor: pointer; transition: color var(--t-base), transform var(--t-base) var(--ease-out); }
+.footer-link-button:hover { color: var(--text); transform: translateX(3px); }
+/* Featured footer links (Telegram Bot, Become a partner): icon before the label. */
+
+
+
+.footer-cookie-settings { display: inline-flex; align-items: center; gap: 7px; margin-top: 4px; padding: 6px 12px 6px 9px; border-radius: var(--r-pill); background: var(--mint-soft); color: var(--mint); font-size: 13px; font-weight: 600; box-shadow: inset 0 0 0 1px var(--mint-glow); }
+.footer-cookie-settings svg { width: 15px; height: 15px; }
+.footer-cookie-settings:hover { color: var(--mint); filter: brightness(1.1); }
+
+/* Privacy notice (owner, 26 Nov): no card, no icon bubble, no pill buttons. A flat bar on the bottom edge, like the
+   header: hairline and a short mint light on top, one centred row with one short line, the links, "Essential only" as
+   text and "Allow analytics" as the one solid mint action. Phones: the same bar, just above the tab bar. */
+@keyframes consent-bar-in { from { transform: translateY(100%); opacity: 0; } }
+.consent { position: fixed; left: 0; right: 0; bottom: 0; z-index: 80; padding: 14px 24px calc(14px + env(safe-area-inset-bottom)); background: color-mix(in oklab, var(--bg) 92%, transparent); box-shadow: inset 0 1px 0 var(--line), 0 -24px 48px -36px rgb(0 0 0 / 60%); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); animation: consent-bar-in 420ms cubic-bezier(.16, .84, .24, 1) both; }
+.consent::before { content: ''; position: absolute; top: 0; left: 0; width: 38%; height: 1px; background: linear-gradient(90deg, var(--mint), transparent); box-shadow: 0 0 12px var(--mint-glow); pointer-events: none; }
+.consent-row { display: flex; align-items: center; gap: 10px 28px; max-width: 920px; margin: 0 auto; }
+.consent p { flex: 1 1 auto; min-width: 0; margin: 0; color: var(--text-2); font-size: 13.5px; line-height: 1.45; }
+.consent-links { display: inline-flex; gap: 14px; margin-left: 12px; }
+.consent-links a { color: var(--text-3); font-size: 12.5px; text-decoration: none; transition: color var(--t-fast); }
+.consent-links a:hover { color: var(--mint); }
+.consent-current { margin-left: 14px; color: var(--text-3); font-size: 12px; }
+.consent-actions { display: flex; flex: none; align-items: center; gap: 22px; }
+.consent-btn { min-height: 40px; padding: 0; border: 0; border-radius: 0; background: none; color: var(--text-2); font: 650 13.5px var(--sans); white-space: nowrap; cursor: pointer; transition: color var(--t-fast), filter var(--t-fast); }
+.consent-btn:hover { color: var(--text); }
+.consent-btn.is-accept { padding: 0 18px; border-radius: 10px; background: var(--mint); color: var(--mint-ink, #04130c); }
+.consent-btn.is-accept:hover { color: var(--mint-ink, #04130c); filter: brightness(1.07); }
+.consent-close { width: 32px; height: 32px; min-height: 0; padding: 0; border: 0; background: none; color: var(--text-3); font-size: 16px; line-height: 1; cursor: pointer; }
+.consent-close:hover { color: var(--text); }
+@media (max-width: 860px) {
+  .consent { bottom: calc(var(--tabbar-h, 60px) + env(safe-area-inset-bottom)); padding: 14px 16px; }
+  .consent-row { flex-wrap: wrap; }
+  .consent p { flex-basis: 100%; }
+  .consent-actions { margin-left: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .consent { animation: none; } }
+.site-footer-split { display: grid; grid-template-columns: repeat(2, max-content); column-gap: 40px; }
+.site-footer-split > div { display: grid; align-content: start; gap: 10px; }
+.site-footer-bottom {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  width: min(100%, var(--page-max));
+  margin-inline: auto;
+  padding: 18px var(--gutter) 26px;
+  border-top: 1px solid var(--line);
+  color: var(--text-3);
+  font-size: 12.5px;
+}
+.site-footer-bottom a:hover { color: var(--text); }
+.site-footer-bottom > :last-child { justify-self: end; }
+.site-footer-copy { text-align: center; }
+/* Live status on the bottom line (left): a dot and one quiet line; opens the Status page. */
+.footer-status { justify-self: start; display: inline-flex; align-items: center; gap: 8px; padding: 0; border: 0; background: none; color: var(--text-3); font: inherit; cursor: pointer; transition: color var(--t-base); }
+.footer-status:hover { color: var(--text); }
+.footer-status i { width: 7px; height: 7px; border-radius: 50%; background: var(--text-3); }
+.footer-status.is-operational i { background: var(--mint); box-shadow: 0 0 8px var(--mint-glow); animation: footer-status-pulse 2.4s ease-in-out infinite; }
+.footer-status.is-degraded i { background: var(--warn, #f5b94a); }
+.footer-status.is-outage i { background: var(--down, #ff8b84); }
+.footer-status.is-degraded, .footer-status.is-outage { color: var(--text-2); }
+@keyframes footer-status-pulse { 50% { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) { .footer-status i { animation: none !important; } }
+.footer-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-self: start;
+  min-height: 30px;
+  padding: 0 12px 0 10px;
+  border-radius: var(--r-pill);
+  background: var(--bg-inset);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text-2);
+  font-weight: 600;
+  transition: box-shadow var(--t-base) var(--ease-out), color var(--t-base), transform var(--t-fast) var(--ease-out);
+}
+.footer-status:hover { box-shadow: inset 0 0 0 1px var(--mint-glow); transform: translateY(-1px); }
+
+
+
+
+
+
+
+
+
+
+@keyframes footer-pulse { 0% { transform: scale(.6); opacity: .45; } 100% { transform: scale(2.2); opacity: 0; } }
+
+@media (max-width: 560px) {
+  .site-footer-bottom { grid-template-columns: 1fr auto; }
+  .site-footer-copy { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (max-width: 720px) {
+  /* minmax(0, 1fr): plain 1fr let the Products links (two columns of their own) widen the first track, so the page ran
+     about 40px past a 375px phone. Products now takes the full row in the same two columns as Resources and Privacy. */
+  .site-footer-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .site-footer-brand { grid-column: 1 / -1; }
+  .site-footer-column:has(> .site-footer-split) { grid-column: 1 / -1; }
+  .site-footer-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 32px; }
+}
+/* The narrowest phones (320px): one column, and the social icons wrap, so nothing runs past the screen. */
+@media (max-width: 360px) {
+  .site-footer-inner { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .footer-socials { flex-wrap: wrap; }
+}
+
+/* ---------- Toasts (owner, 26 Nov: reworked, simple for newcomers) ----------
+   One small card per message, like Privy's windows: their own soft surface, 14px corners, a quiet shadow, a small
+   status mark (no glow, no tinted tile, no colour wash or side bar), one short line of text, a plain ✕ and a thin
+   time-left line. Desktop: bottom right, newest nearest the corner. Phones: under the header, full width. */
+:root { --toast-bg: hsl(180 10% 9%); --toast-fg: #f4f6f6; --toast-fg-3: #7b8491; --toast-line: rgb(255 255 255 / 7%); --toast-shadow: 0 14px 36px -10px rgb(0 0 0 / 60%); }
+:root[data-theme='light'] { --toast-bg: #ffffff; --toast-fg: #040217; --toast-fg-3: #9498b8; --toast-line: rgb(4 2 23 / 8%); --toast-shadow: 0 12px 32px -10px rgb(55 65 81 / 28%); }
+.toast-stack {
+  position: fixed;
+  top: var(--header-h);
+  right: var(--gutter);
+  /* Above wallet and Relay modals (Relay uses 10000000), so warnings stay readable over open dialogs. */
+  z-index: 10000010;
+  display: grid;
+  justify-items: end;
+  gap: 8px;
+  width: min(380px, calc(100vw - 24px));
+  pointer-events: none;
+}
+/* Shown as a popover (top layer): undo the browser's popover box so it keeps the position above. */
+.toast-stack[popover] { inset: var(--header-h) var(--gutter) auto auto; margin: 0; padding: 0; overflow: visible; border: 0; background: transparent; color: inherit; }
+.toast-stack[popover]:not(:popover-open) { display: none; }
+.app-toast {
+  position: relative;
+  /* Clickable even while a modal has disabled pointer events on <body>. */
+  pointer-events: auto;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 11px 8px 12px 14px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 14px;
+  background: var(--toast-bg);
+  box-shadow: 0 0 0 1px var(--toast-line), var(--toast-shadow);
+  color: var(--toast-fg);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 13.5px;
+  cursor: pointer;
+  animation: toast-in 320ms var(--ease-out) both;
+}
+.app-toast::after {
+  /* time-left line */
+  content: '';
+  position: absolute;
+  right: 14px;
+  bottom: 0;
+  left: 14px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--toast-tone);
+  opacity: .55;
+  transform-origin: left;
+  animation: toast-timer var(--toast-ms, 6s) linear forwards;
+}
+.toast-success { --toast-tone: var(--up); }
+.toast-error { --toast-tone: var(--down); }
+.toast-info { --toast-tone: var(--mint); }
+.toast-text { color: var(--toast-fg); font-weight: 500; line-height: 1.4; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.toast-icon { display: grid; place-items: center; width: 18px; height: 18px; color: var(--toast-tone); animation: toast-pop 420ms var(--ease-spring) both; }
+.toast-icon svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.toast-draw { stroke-dasharray: 16; stroke-dashoffset: 16; animation: toast-draw 380ms 140ms var(--ease-out) forwards; }
+.app-toast button { display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 0; background: none; color: var(--toast-fg-3); cursor: pointer; transition: color var(--t-base); }
+.app-toast button svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.app-toast button:hover { background: none; color: var(--toast-fg); }
+@keyframes toast-in { from { opacity: 0; transform: translateY(-10px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes toast-pop { 0% { transform: scale(.5); opacity: 0; } 70% { transform: scale(1.1); opacity: 1; } 100% { transform: scale(1); } }
+@keyframes toast-draw { to { stroke-dashoffset: 0; } }
+@keyframes toast-timer { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) { .app-toast, .toast-icon, .toast-draw { animation: none; stroke-dashoffset: 0; } .app-toast::after { animation: none; opacity: 0; } }
+/* Desktop: bottom-right corner; the newest message sits nearest the corner and rises into place. */
+@keyframes toast-rise { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
+@media (min-width: 861px) {
+  .toast-stack, .toast-stack[popover] { inset: auto 24px 24px auto; display: flex; flex-direction: column-reverse; align-items: flex-end; gap: 8px; }
+  .toast-stack .app-toast { animation-name: toast-rise; }
+}
+/* Phones and tablets: under the header, full width with a small margin. */
+@media (max-width: 860px) {
+  .toast-stack, .toast-stack[popover] { inset: calc(var(--header-h) + 6px) 10px auto 10px; width: auto; justify-items: stretch; }
+  .app-toast { width: 100%; }
+}
+.sub-nav { align-self: flex-start; max-width: 100%; margin-bottom: 18px; overflow-x: auto; }
+
+/* Footer bottom row: the live status on the left, the copyright on the right (desktop centres it, see deck-pages). */
+.site-footer-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+.site-footer-bottom > span:empty { display: none; }
+/* Page switches share the header nav glass: Portfolio / Tracker */
+.sub-nav { background: color-mix(in oklab, var(--bg-raised) 70%, transparent); box-shadow: inset 0 0 0 1px var(--line), inset 0 1px 0 var(--highlight); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+
+/* Shown while a page's code loads (lazy pages) and before the app starts (boot shell): no box — a thin mint
+   light sweeping across the top and the logo's bars rising and falling, centred. It waits a beat before showing,
+   so quick loads flash nothing. */
+.page-lazy-fallback { position: relative; display: grid; place-items: center; min-height: 60vh; margin: 0; animation: lazy-in 400ms ease-out 220ms backwards; }
+.page-lazy-fallback::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--mint), transparent) no-repeat; background-size: 38% 100%; animation: lazy-sweep 1.15s ease-in-out infinite; }
+.lazy-mark { transform: skewX(-22deg) scale(1.6); opacity: .9; }
+.lazy-mark i { box-shadow: 0 0 12px color-mix(in oklab, var(--mint) 45%, transparent); animation: bars 900ms var(--ease-out) infinite; }
+.lazy-mark i:nth-child(2) { animation-delay: 120ms; }
+.lazy-mark i:last-child { animation-delay: 240ms; }
+@keyframes lazy-in { from { opacity: 0; } }
+@keyframes lazy-sweep { from { background-position: -40% 0; } to { background-position: 140% 0; } }
+.boot-shell { min-height: 100vh; display: flex; flex-direction: column; }
+.boot-shell-bar { display: flex; align-items: center; justify-content: space-between; padding: 18px max(16px, env(safe-area-inset-left, 0px)); }
+.boot-shell-main { flex: 1; width: min(1180px, 100% - 32px); margin: 24px auto; }
+@media (prefers-reduced-motion: reduce) { .page-lazy-fallback, .page-lazy-fallback::before, .lazy-mark i { animation: none; } }
+
+
+/* ---------- Phones: a lighter, more compact shell (owner feedback: mobile felt heavy) ---------- */
+@media (max-width: 520px) {
+  :root { --header-h: 54px; }
+  .brand { font-size: 18px; }
+  .header-actions { gap: 4px; }
+  .header-actions .icon-button { width: 34px; height: 34px; }
+  .header-actions .icon-button svg { width: 17px; height: 17px; }
+  .wallet-button { min-height: 36px; padding: 0 12px; font-size: 13px; }
+  :root { --tabbar-h: 58px; }
+  .tab-bar button { font-size: 13px; gap: 7px; }
+  /* Narrow phones: the logo mark alone, so the header never runs past the screen. */
+  .site-header .brand > span:last-child { display: none; }
+  .tab-bar button svg { width: 22px; height: 22px; }
+  .app-shell { padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom)); }
+  .console { border-radius: 22px; }
+  .console-main { padding: 12px 10px 14px; }
+  
+  
+  
+  
+  
+  
+  
+  
+}
+
+/* A page that hit a rendering error (ErrorBoundary): plain text and one button, centred, no panel. */
+.page-error { display: grid; justify-items: center; align-content: center; gap: 10px; min-height: 50vh; padding: 32px 16px; text-align: center; }
+.page-error strong { font-size: 17px; font-weight: 650; }
+.page-error p { max-width: 44ch; margin: 0; color: var(--text-3); font-size: 14px; line-height: 1.5; }
+.page-error .primary-button { margin-top: 6px; min-width: 140px; }
+
+/* Dialogs take the focus themselves when they open (AlertsCenter), so no button starts highlighted; no ring on the box. */
+dialog.tk-notify-dialog:focus { outline: none; }
+
+/* ---------- Welcome card ----------
+   Owner, 26 Nov: the welcome is a small card that slides up at the bottom left of the app window, never a pop-up over
+   the whole page. No dim, no focus grab; the app stays usable behind it. Desktop frame: inside the window, just right of
+   the sidebar (it follows the sidebar when it collapses). Phones: the same card just above the bottom menu. */
+@keyframes welcome-card-in { from { opacity: 0; transform: translateY(24px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes welcome-card-out { to { opacity: 0; transform: translateY(18px) scale(.98); } }
+.welcome-card {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 112; /* above the desktop frame and its page layers, under its sheets and dialogs (113+) */
+  display: grid;
+  gap: 12px;
+  width: min(360px, calc(100vw - 32px));
+  padding: 16px 18px 14px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: color-mix(in oklab, var(--bg) 92%, var(--mint) 2%);
+  box-shadow: 0 24px 60px -24px rgb(0 0 0 / .75), inset 0 1px 0 color-mix(in oklab, var(--mint) 18%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  backdrop-filter: blur(18px) saturate(1.2);
+  animation: welcome-card-in 420ms var(--ease-spring) 120ms both;
+}
+.welcome-card.is-leaving { animation: welcome-card-out 220ms var(--ease-out) both; }
+/* A short mint light on the top edge, like the active tab line. */
+.welcome-card::before { content: ''; position: absolute; top: -1px; left: 22px; width: 56px; height: 2px; border-radius: 2px; background: var(--mint); box-shadow: 0 0 14px var(--mint-glow, rgba(164, 242, 202, .5)); }
+@media (min-width: 861px) {
+  :root[data-desk='deck'] .welcome-card { left: calc(var(--ring-gap, 20px) + var(--spine-w, 232px) + 18px); bottom: calc(var(--ring-bottom, 20px) + 18px); }
+}
+/* Above the privacy notice while it shows. */
+body:has(.consent) .welcome-card { bottom: 132px; }
+.welcome-card.is-phone { left: 10px; right: 10px; width: auto; bottom: calc(var(--tabbar-h, 60px) + env(safe-area-inset-bottom) + 10px); }
+.welcome-card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.welcome-card-eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--text-3); font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.welcome-card-eyebrow i { width: 6px; height: 6px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 10px var(--mint); }
+.welcome-card-close { display: grid; place-items: center; width: 28px; height: 28px; margin: -6px -8px -6px 0; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--text-3); cursor: pointer; transition: color var(--t-base); }
+.welcome-card-close:hover { color: var(--text); }
+.welcome-card-close svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.welcome-card-block { display: grid; gap: 8px; }
+.welcome-card h2 { margin: 0; color: var(--text); font-size: 17px; font-weight: 750; letter-spacing: -.02em; }
+.welcome-card p { margin: 0; color: var(--text-2); font-size: 13px; line-height: 1.5; }
+.welcome-card p strong { color: var(--text); }
+.welcome-card code { color: var(--text); font-size: 12.5px; }
+/* Code and Apply on one line: an underline field (no box) and the solid mint main action. */
+.welcome-card-field { display: flex; align-items: center; gap: 10px; margin-top: 2px; }
+.welcome-card-field input { flex: 1; min-width: 0; padding: 9px 0; border: 0; border-radius: 0; background: none; box-shadow: inset 0 -1px 0 var(--line-strong, var(--line)); color: var(--text); font: inherit; font-size: 14px; outline: 0; transition: box-shadow var(--t-base); }
+.welcome-card-field input:focus { box-shadow: inset 0 -1px 0 var(--mint); }
+.welcome-card-field input::placeholder { color: var(--text-3); }
+.welcome-card-field .primary-button { flex: 0 0 auto; min-height: 38px; padding: 0 16px; border-radius: 9px; font-size: 13.5px; }
+.welcome-card-error { color: var(--warn); font-size: 12px; line-height: 1.45; }
+
+
+
+
+.welcome-card-actions { display: flex; justify-content: flex-end; margin-top: -4px; }
+.welcome-card-actions .text-link { padding: 4px 0; border: 0; background: none; color: var(--text-3); font: inherit; font-size: 12.5px; font-weight: 650; cursor: pointer; }
+.welcome-card-actions .text-link:hover { color: var(--text); }
+.welcome-card-actions .text-link.is-strong { color: var(--mint); }
+@media (prefers-reduced-motion: reduce) { .welcome-card, .welcome-card.is-leaving { animation-duration: 1ms; } }
+/* Owner, 26 Nov (second look): the welcome card sits in the middle of the screen, text centred, still without a dim.
+   Phones keep it just above the bottom menu. */
+@media (min-width: 761px) {
+  .welcome-card:not(.is-phone),
+  :root[data-desk='deck'] .welcome-card:not(.is-phone) { inset: 0; width: min(380px, calc(100vw - 32px)); height: fit-content; margin: auto; }
+  body:has(.consent) .welcome-card:not(.is-phone) { bottom: 0; }
+}
+.welcome-card { text-align: center; }
+.welcome-card-top { position: relative; justify-content: center; }
+.welcome-card-close { position: absolute; top: 50%; right: 0; margin: 0 -8px 0 0; transform: translateY(-50%); }
+.welcome-card::before { left: 50%; margin-left: -28px; }
+.welcome-card p { max-width: 34ch; margin-inline: auto; }
+
+.welcome-card-actions { justify-content: center; align-items: center; gap: 22px; margin-top: -2px; }
+.welcome-card-actions a.text-link { text-decoration: none; }
+/* Owner, 26 Nov (third look): bottom centre. The same height as the first version (just above the window's bottom
+   edge), centred left to right, not in the middle of the screen. */
+@media (min-width: 761px) {
+  .welcome-card:not(.is-phone),
+  :root[data-desk='deck'] .welcome-card:not(.is-phone) { inset: auto 0 calc(var(--ring-bottom, 20px) + 18px) 0; margin: 0 auto; }
+  body:has(.consent) .welcome-card:not(.is-phone) { bottom: 132px; }
+}
+/* Owner, 26 Nov (fourth look): docked into the bottom-left corner of the app window, flush with its left and bottom
+   edges (no gap), sliding in from right to left as if it comes out of the app itself. Its outer corner follows the
+   window's rounded corner; only the inner (top and right) edges show a hairline. */
+@keyframes welcome-dock-in { from { opacity: 0; transform: translateX(56px); } to { opacity: 1; transform: none; } }
+@keyframes welcome-dock-out { to { opacity: 0; transform: translateX(40px); } }
+@media (min-width: 761px) {
+  .welcome-card:not(.is-phone),
+  :root[data-desk='deck'] .welcome-card:not(.is-phone) {
+    inset: auto auto 0 0;
+    width: min(380px, calc(100vw - 32px));
+    height: auto;
+    margin: 0;
+    border: 0;
+    border-radius: 0 18px 0 0;
+    box-shadow: inset 0 1px 0 var(--line), inset -1px 0 0 var(--line), 24px -10px 60px -30px rgb(0 0 0 / .7);
+    animation: welcome-dock-in 460ms var(--ease-out) 120ms both;
+  }
+  :root[data-desk='deck'] .welcome-card:not(.is-phone) {
+    left: var(--ring-gap, 20px);
+    bottom: var(--ring-bottom, 20px);
+    border-radius: 0 18px 0 var(--ring-radius, 22px);
+  }
+  .welcome-card:not(.is-phone).is-leaving { animation: welcome-dock-out 220ms var(--ease-out) both; }
+  /* The mint light sits on the top edge near the inner corner. */
+  .welcome-card:not(.is-phone)::before { left: auto; right: 28px; margin-left: 0; }
+  body:has(.consent) .welcome-card:not(.is-phone) { bottom: 112px; }
+}
+/* Owner, 26 Nov (fifth look): the bottom-RIGHT corner of the app window, flush with its right and bottom edges, sliding
+   in from right to left out of the window's edge. Inner (top and left) edges show the hairline; toasts move to its left. */
+@media (min-width: 761px) {
+  .welcome-card:not(.is-phone),
+  :root[data-desk='deck'] .welcome-card:not(.is-phone) {
+    inset: auto 0 0 auto;
+    border-radius: 18px 0 0 0;
+    box-shadow: inset 0 1px 0 var(--line), inset 1px 0 0 var(--line), -24px -10px 60px -30px rgb(0 0 0 / .7);
+  }
+  :root[data-desk='deck'] .welcome-card:not(.is-phone) {
+    left: auto;
+    right: var(--ring-gap, 20px);
+    bottom: var(--ring-bottom, 20px);
+    border-radius: 18px 0 var(--ring-radius, 22px) 0;
+  }
+  .welcome-card:not(.is-phone)::before { left: 28px; right: auto; }
+  body:has(.welcome-card:not(.is-phone)) .toast-stack { right: calc(var(--ring-gap, 20px) + min(380px, calc(100vw - 32px)) + 16px); }
+}
+/* The slide is a reveal from the window's right edge (clip), so the card never pokes past the window into the margin. */
+@keyframes welcome-dock-reveal { from { clip-path: inset(0 0 0 100% round 18px 0 22px 0); opacity: .6; } to { clip-path: inset(0 0 0 0 round 18px 0 22px 0); opacity: 1; } }
+@keyframes welcome-dock-hide { to { clip-path: inset(0 0 0 100% round 18px 0 22px 0); opacity: .6; } }
+@media (min-width: 761px) {
+  .welcome-card:not(.is-phone), :root[data-desk='deck'] .welcome-card:not(.is-phone) { animation: welcome-dock-reveal 520ms var(--ease-out) 120ms both; }
+  .welcome-card:not(.is-phone).is-leaving { animation: welcome-dock-hide 260ms var(--ease-out) both; }
+}

@@ -1,0 +1,310 @@
+/* ==========================================================================
+   Launches (discover feed + chart dialog) and My Activity.
+   Builds on base.css primitives: .panel, tables, .segmented look, chips, buttons, skeleton.
+   ========================================================================== */
+
+/* ---------- Shared bits: token + chain avatars ---------- */
+
+
+
+
+
+/* No light coin behind chain logos: ChainLogo picks each logo's own dark- or light-theme version, as on PicoSafety (owner, 26 Nov). */
+
+/* Refresh pill shared by both pages: the icon turns on hover and spins while busy. */
+
+
+
+
+
+
+/* Pager (shared) */
+.pager { border-top: 1px solid var(--line); }
+.pager-status { font-variant-numeric: tabular-nums; }
+.pager button span { display: inline-block; transition: transform var(--t-base) var(--ease-out); }
+.pager-prev:not(:disabled):hover span { transform: translateX(-3px); }
+.pager-next:not(:disabled):hover span { transform: translateX(3px); }
+
+/* =========================== Launches =========================== */
+
+
+
+/* Filter toolbar: pill fields with an inline label and $ prefix */
+
+
+@keyframes launch-filters-in { from { opacity: 0; transform: translateY(-4px); } }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Feed tabs: segmented control (base.css) with count chips */
+
+
+
+
+
+
+
+/* Feed panel + table */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Row actions: quiet until the row is hovered; Trade is the mint one. */
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Skeleton rows */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.empty-table > span { color: var(--text-3); font-size: 13.5px; }
+
+.discovery-footnote { max-width: 70ch; margin: 18px auto 0; color: var(--text-3); font-size: 12.5px; text-align: center; }
+
+/* ---------- Chart dialog ---------- */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================== My Activity =========================== */
+
+/* Signed-out welcome */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@keyframes art-float {
+  0%, 100% { transform: translateX(var(--x)) rotate(var(--r)) translateY(0); }
+  50% { transform: translateX(var(--x)) rotate(var(--r)) translateY(-5px); }
+}
+@keyframes orb-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+
+/* Signed-in heading + wallet chips */
+
+
+
+
+
+
+
+
+/* History panel */
+
+
+
+/* Activity type tabs (All, Swaps, Limit orders, DCA, Perps) */
+.activity-kind-tabs { margin: 0 20px 12px; max-width: calc(100% - 40px); overflow-x: auto; scrollbar-width: none; }
+.activity-kind-tabs::-webkit-scrollbar { display: none; }
+.activity-kind-tabs > button { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.activity-kind-count { font-size: 11px; font-variant-numeric: tabular-nums; opacity: 0.6; }
+.activity-kind { display: inline-block; font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: color-mix(in srgb, var(--text) 8%, transparent); white-space: nowrap; }
+.activity-kind-limit { background: color-mix(in srgb, #5b8def 18%, transparent); }
+.activity-kind-dca { background: color-mix(in srgb, #b07cf0 18%, transparent); }
+.activity-kind-perp { background: color-mix(in srgb, #f0a050 18%, transparent); }
+.activity-venue-name { font-size: 13px; font-weight: 600; }
+/* A status that is also the link to its transaction */
+.activity-status-link { gap: 5px; text-decoration: none; cursor: pointer; transition: filter 0.15s ease, transform 0.15s ease; }
+.activity-status-link svg { width: 11px; height: 11px; opacity: 0.7; }
+.activity-status-link:hover { filter: brightness(1.15); }
+.activity-status-link:hover svg { opacity: 1; }
+.activity-status-link:focus-visible { outline: 2px solid var(--accent, currentColor); outline-offset: 2px; }
+
+
+
+
+
+
+
+
+
+
+.activity-chain-icons { display: flex; align-items: center; gap: 6px; }
+.activity-chain-entry { display: inline-flex; align-items: center; gap: 6px; }
+
+.activity-chain-arrow { color: var(--text-3); font-size: 12px; }
+
+.swap-value { display: flex; align-items: center; gap: 10px; }
+.swap-value > span:last-child { display: grid; }
+.swap-value strong { font-weight: 650; }
+.swap-value small { color: var(--text-3); font-size: 12px; }
+.swap-mark { display: grid; flex: 0 0 auto; place-items: center; width: 26px; height: 26px; border-radius: 50%; }
+.swap-mark svg { width: 13px; height: 13px; }
+.swap-value-sent .swap-mark { background: var(--down-soft); color: var(--down); }
+.swap-value-received .swap-mark { background: var(--up-soft); color: var(--up); }
+
+
+
+
+
+
+.activity-status { min-height: 24px; font-size: 12px; }
+.activity-status-pulse { position: relative; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.activity-status-pulse::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: inherit; animation: ping 1.6s var(--ease-out) infinite; }
+
+
+
+/* =========================== Responsive =========================== */
+
+/* Fit the table in its panel: no sideways scrolling on desktop. */
+
+
+
+
+
+
+
+
+/* Laptops and tablets: the stacked card layout instead of a squeezed table. */
+
+
+
+
+
+/* ---------- Boost strength: flame as a fuel gauge (no glow) ---------- */
+
+
+
+
+@keyframes fuel-rise { from { transform: translateY(20px); } }
+
+
+
+
+@keyframes boost-flicker { 0%, 100% { transform: scale(1) rotate(0); } 30% { transform: scale(1.05, .97) rotate(-2deg); } 60% { transform: scale(.97, 1.04) rotate(2deg); } }
+
+
+/* ---------- PicoSafety chips + hide-risky toggle ---------- */
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ---------- Token picker ---------- */
+.token-picker { position: relative; flex: 0 0 auto; }
+.token-picker-button { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px 0 8px; border: 0; border-radius: var(--r-pill); background: var(--bg-raised-2); color: var(--text); font: 650 14px var(--sans); cursor: pointer; box-shadow: inset 0 0 0 1px var(--line); transition: transform 60ms; }
+.token-picker-button:active { transform: scale(.96); }
+.token-picker-button img, .token-picker-menu img, .token-picker-dot { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; background: var(--bg-raised); }
+.token-picker-dot { display: grid; flex: none; place-items: center; background: var(--mint-soft); color: var(--mint); font: 700 11px var(--sans); text-transform: uppercase; }
+.token-picker-button svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; }
+.token-picker-menu { position: absolute; z-index: 30; right: 0; top: calc(100% + 6px); width: min(320px, 86vw); padding: 8px; border-radius: var(--r-md); background: var(--bg-raised); box-shadow: var(--shadow-pop), inset 0 0 0 1px var(--line-strong); }
+.token-picker-menu input { width: 100%; height: 38px; padding: 0 12px; border: 0; border-radius: var(--r-sm); background: var(--bg-inset); color: var(--text); font: 500 13.5px var(--sans); box-shadow: inset 0 0 0 1px var(--line); }
+.token-picker-menu ul { max-height: 280px; overflow: auto; margin: 6px 0 0; padding: 0; list-style: none; }
+.token-picker-menu li button { display: grid; grid-template-columns: 24px auto 1fr; align-items: center; gap: 10px; width: 100%; padding: 8px; border: 0; border-radius: var(--r-sm); background: none; color: var(--text); text-align: left; cursor: pointer; }
+.token-picker-menu li button:hover, .token-picker-menu li button[aria-selected="true"] { background: var(--mint-soft); }
+.token-picker-menu small { overflow: hidden; color: var(--text-3); text-overflow: ellipsis; white-space: nowrap; }
+.token-picker-empty { padding: 12px; color: var(--text-3); font-size: 13px; text-align: center; }
+.token-picker-menu li button:has(.token-picker-balance) { grid-template-columns: 24px auto minmax(0, 1fr) auto; }
+.token-picker-balance { display: grid; justify-items: end; gap: 1px; min-width: 0; font-size: 12.5px; }
+.token-picker-balance b { color: var(--text); font-weight: 600; }
+.token-picker-balance small { font-size: 11.5px; }
+.token-picker-group { padding: 10px 8px 4px; color: var(--text-3); font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+
+

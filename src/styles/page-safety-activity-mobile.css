@@ -1,0 +1,131 @@
+/* ==========================================================================
+   PicoSafety and My Activity on phones: full screen, no panels (same language as the rest of the app).
+   Desktop is untouched.
+   ========================================================================== */
+@media (max-width: 760px) {
+  /* ===================== PicoSafety ===================== */
+  .page-wrap:has(> .picosafety-page) { padding: 14px 0 0; }
+  .picosafety-page { gap: 0; }
+  .picosafety-page > .page-heading { margin: 0; padding: 0 16px 6px; }
+  .picosafety-page > .page-heading h1 { font-size: 26px; letter-spacing: -.03em; }
+  .picosafety-page > .page-heading p { margin-top: 4px; font-size: 14px; }
+  /* Search: the address on a line, then "Solana ⌄" and Check token. No pill box. */
+  .signal-check { gap: 0; padding: 0 16px; }
+  .signal-search { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; padding: 0; border-radius: 0; background: none; box-shadow: none; }
+  .signal-search:focus-within { box-shadow: none; }
+  .signal-search-input { grid-column: 1 / -1; grid-row: 1; padding: 0; box-shadow: inset 0 -1px 0 var(--line-strong); }
+  .signal-search:focus-within .signal-search-input { box-shadow: inset 0 -1px 0 var(--mint); }
+  .signal-search-input input, .signal-search-input input:hover, .signal-search-input input:focus { min-height: 50px; font-size: 15px; }
+  .signal-search-chain { grid-column: 1; grid-row: 2; }
+  .signal-search-chain select, .signal-search-chain select:focus { min-height: 50px; max-width: none; padding-left: 0; border-radius: 0; background-color: transparent; box-shadow: none; font-size: 15px; font-weight: 700; }
+  .signal-search .primary-button { grid-column: 2; grid-row: 2; align-self: center; min-height: 44px; padding: 0 22px; font-size: 14.5px; }
+  .tools-disclaimer { padding: 8px 0 0; font-size: 12.5px; }
+
+  /* Result: no card; sections on lines. */
+  .signal-result, .signal-result.panel { margin: 18px 0 0; padding: 18px 16px; border: 0; border-radius: 0; background: none; box-shadow: inset 0 1px 0 var(--line); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .signal-result::before, .signal-result::after { content: none; }
+  .signal-hero { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  /* Score first: gauge left, kicker + confidence + coverage right. */
+  .signal-score { order: -1; grid-template-columns: auto minmax(0, 1fr); justify-items: start; align-items: center; min-width: 0; gap: 4px 14px; padding: 0 0 16px; border: 0; text-align: left; box-shadow: inset 0 -1px 0 var(--line); }
+  .signal-score .signal-gauge { grid-row: 1 / span 3; width: 128px; height: 128px; }
+  .signal-score .signal-gauge-label strong { font-size: 38px; }
+  .signal-score .signal-status, .signal-score .signal-status.chip { min-height: 0; padding: 0; border-radius: 0; background: none !important; box-shadow: none !important; }
+  /* Links (View market, Website, X): mint text. */
+  .signal-share-links { gap: 4px 18px; }
+  .signal-share-links a { min-height: 32px; padding: 0; border-radius: 0; background: none; box-shadow: none; color: var(--mint); font-weight: 700; }
+  /* Chips → plain text: chain, price change, risk tags. */
+  .signal-token-meta .chip, .signal-price .chip { padding: 0; border-radius: 0; background: none !important; box-shadow: none !important; }
+  .signal-risks { gap: 0; }
+  .signal-risks li, .signal-risks li.risk-info, .signal-risks li.risk-medium, .signal-risks li.risk-high { width: 100%; padding: 10px 0; border-radius: 0; background: none; box-shadow: inset 0 -1px 0 var(--line); }
+  .signal-risks li > span { padding: 0; background: none; }
+  .signal-section { padding-inline: 0; }
+  /* Share: Copy and Share as mint text; the card preview full width. */
+  .signal-share { grid-template-columns: minmax(0, 1fr); }
+  .signal-card-icon-button, .signal-card-icon-button:not(:disabled):hover, .signal-card-icon-button[aria-expanded='true'] { min-height: 36px; padding: 0; border-radius: 0; background: none; box-shadow: none; color: var(--mint); font-weight: 700; transform: none; }
+  .signal-card-toolbar { gap: 20px; }
+
+  /* ===================== My Activity ===================== */
+  /* One open page: the kinds as text tabs, then one line with the period and Export, then the wallet line, then a
+     plain list where each record reads   [chains]  Swap ······ 20 Nov, 13:04
+                                                    − 1.64 USDC
+                                                    + 0.0226 SOL ········ Completed ↗                          */
+  .page-wrap:has(> .activity-page) { padding: 0; }
+  
+  
+  .app-shell .ax { --ax-pad: 16px; margin: 0; overflow: visible; border-radius: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; animation: none; }
+  .ax::before, .ax::after { content: none; }
+  
+
+  /* Kinds: text tabs with quiet counts; swipe sideways. */
+  .app-shell .ax .activity-kind-tabs { display: flex; gap: 22px; width: 100%; max-width: none; margin: 0; padding: 0 44px 0 16px; overflow-x: auto; border-radius: 0; background: none; box-shadow: inset 0 -1px 0 var(--line); scrollbar-width: none; -webkit-mask: linear-gradient(90deg, #000 calc(100% - 36px), transparent); mask: linear-gradient(90deg, #000 calc(100% - 36px), transparent); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .app-shell .ax .activity-kind-tabs::-webkit-scrollbar { display: none; }
+  .app-shell .ax .activity-kind-tabs > button { flex: 0 0 auto; min-height: 50px; padding: 0; border-radius: 0; background: none; box-shadow: none; color: var(--text-3); font-size: 15px; font-weight: 700; }
+  .app-shell .ax .activity-kind-tabs > button:is([aria-pressed='true'], [aria-selected='true']) { background: none; box-shadow: none; color: var(--mint); }
+  .app-shell .ax .activity-kind-tabs > button:is([aria-pressed='true'], [aria-selected='true'])::after { bottom: 0; width: 26px; height: 2px; margin-left: -13px; border-radius: 2px 2px 0 0; background: var(--mint); box-shadow: 0 0 12px var(--mint-glow); }
+  .app-shell .ax .activity-kind-tabs .activity-kind-count, .app-shell .ax .activity-kind-tabs > button[aria-selected='true'] .activity-kind-count { margin-left: 5px; padding: 0; border-radius: 0; background: none; color: inherit; font-size: 12.5px; font-weight: 600; opacity: .7; }
+
+  /* Period (left) and Export (right) on one line; a custom range puts its two dates on a second line. */
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+  /* Wallet and record count: one quiet line. */
+  
+  
+  
+  
+
+  /* Records: a plain list, no labels, no chips. */
+  .app-shell .ax .table-scroll { margin: 0; overflow: visible; border-radius: 0; background: none; box-shadow: none; }
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  /* Type as plain bold text. */
+  
+  /* Chains: one logo, or the two overlapped (from, then to). */
+  .app-shell .ax .activity-chain-icons { display: flex; align-items: center; }
+  .app-shell .ax .activity-chain-entry { display: flex; }
+  .app-shell .ax .activity-chain-entry + .activity-chain-entry { margin-top: 12px; margin-left: -12px; }
+  .app-shell .ax .activity-chain-arrow { display: none; }
+  .app-shell .ax .activity-chain-icon { width: 24px; height: 24px; border-radius: 50%; box-shadow: 0 0 0 2px var(--bg); }
+  .app-shell .ax .activity-venue-name { display: grid; place-items: center; width: 26px; height: 26px; font-size: 0; }
+  .app-shell .ax .activity-venue-name::before { content: 'HL'; color: var(--mint); font-size: 12px; font-weight: 800; letter-spacing: -.02em; }
+  /* Amounts: "− sent" quiet, "+ received" bright; no arrow badges. Swaps drop the "Sent / Received" captions. */
+  .app-shell .ax .swap-mark { display: none; }
+  .app-shell .ax .swap-value { display: block; }
+  .app-shell .ax .swap-value > span:last-child { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; }
+  .app-shell .ax .swap-value strong { overflow-wrap: anywhere; font-size: 14px; font-weight: 600; }
+  .app-shell .ax .swap-value-sent strong { color: var(--text-2); }
+  .app-shell .ax .swap-value-sent strong::before { content: '\2212\00a0'; color: var(--text-3); }
+  .app-shell .ax .swap-value-received strong { color: var(--text); font-size: 15px; font-weight: 700; }
+  .app-shell .ax .swap-value-received strong::before { content: '+\00a0'; color: var(--mint); }
+  .app-shell .ax .swap-value small { color: var(--text-3); font-size: 12px; }
+  
+  /* Status: plain text with the explorer arrow. */
+  .app-shell .ax .activity-status, .app-shell .ax .activity-status.chip { gap: 4px; min-height: 0; padding: 0; border-radius: 0; background: none !important; box-shadow: none !important; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+  .app-shell .ax .activity-status svg { width: 12px; height: 12px; }
+  
+  
+
+  .app-shell .ax .table-pagination { padding: 14px 16px; border: 0; }
+  .app-shell .ax .table-pagination button { min-height: 40px; padding: 0; border-radius: 0; background: none; box-shadow: none; color: var(--mint); font-weight: 700; }
+  .app-shell .ax .table-pagination button:disabled { color: var(--text-3); opacity: .55; }
+  
+}

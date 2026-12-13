@@ -1,0 +1,85 @@
+---
+import SwapWorkspace from '../components/SwapWorkspace';
+import AppLayout from '../layouts/AppLayout.astro';
+import { SWAP_FEES } from '../lib/fee-rules';
+import { INVITE_PERK } from '../lib/invite-copy';
+import { isInviteCode, normalizeInvite } from '../lib/invite-code';
+import { siteOrigins } from '../lib/site';
+import { scriptJson } from '../lib/movers';
+import { moversForPage } from '../server/movers';
+
+export const prerender = false;
+
+const STANDARD_FEE_TEXT = `${SWAP_FEES.otherBps / 100}%`;
+const MAJORS_FEE_TEXT = `${SWAP_FEES.majorBps / 100}%`;
+
+const pages: Record<string, { title: string; description: string }> = {
+  swap: { title: 'Swap', description: `Swap tokens on 50+ networks from your own wallet. Stablecoin swaps free, major pairs ${MAJORS_FEE_TEXT}, everything else ${STANDARD_FEE_TEXT}.` },
+  watchlist: { title: 'Watchlist', description: 'Keep tokens in lists with live prices, and trade any of them in one click.' },
+  tracker: { title: 'Tracker', description: 'Follow any wallet, see its trades as they happen and get an alert on your phone.' },
+  portfolio: { title: 'Portfolio', description: 'What your connected wallets hold across EVM networks and Solana, with profit and loss.' },
+  picosafety: { title: 'PicoSafety', description: 'A 0–100 safety score for tokens, higher is safer, with each risk in plain words.' },
+  activity: { title: 'My Activity', description: 'Swaps and orders from your connected wallets. Export them as CSV.' },
+  about: { title: 'About', description: 'PicoSwap: open-source swaps on 50+ networks, from wallets only you control.' },
+  wrapped: { title: 'Wrapped 2026', description: 'Your year on PicoSwap: swaps, networks and fees saved.' },
+};
+
+const home = 'swap';
+const origins = siteOrigins(Astro.url);
+const page = (Astro.params.page ?? '').toLowerCase().replace(/\/+$/, '') || home;
+// Old /swap links (alerts, share cards, invites) open "/" with their query (?chain=, ?token=, ?ref=).
+if ((Astro.params.page ?? '').replace(/\/+$/, '').toLowerCase() === 'swap') return Astro.redirect(`/${Astro.url.search}`, 301);
+// ?ref= is the inviter's code (PICO-…).
+const invite = normalizeInvite(Astro.url.searchParams.get('ref'));
+const inviteCode = invite && isInviteCode(invite) ? invite : null;
+const validInvite = Boolean(invite && inviteCode);
+// "/" is the landing page on a desktop (design v2, lib/landing.ts): link previews and search show its promise.
+const landingMeta = !(Astro.params.page ?? '').replace(/\/+$/, '')
+  ? { title: 'Swap any token on 50+ networks', description: `Swap tokens on 50+ chains from your own wallet. Stablecoin swaps free, major pairs ${MAJORS_FEE_TEXT}, everything else ${STANDARD_FEE_TEXT}.` }
+  : null;
+const metadata = landingMeta ?? pages[page];
+if (!metadata) Astro.response.status = 404;
+// An invite link previews as an invite (X, Telegram, Discord), and the shared URL keeps the code.
+const inviteMeta = validInvite && metadata
+  ? {
+      title: 'You’re invited',
+      description: `A friend sent you an ${INVITE_PERK}. Swap tokens on 50+ networks from your own wallet.`,
+      shareUrl: `${origins.swap}/${page === home ? '' : page}?ref=${invite}`,
+    }
+  : null;
+// Referral links (?ref=PICO-…) get a personal invite card, PicoSafety links (?chain=&token=) the token's score
+// card, and other pages their own preview image.
+const refCode = inviteCode ?? '';
+const safetyChain = Astro.url.searchParams.get('chain') || '';
+const safetyToken = Astro.url.searchParams.get('token') || '';
+const ogImage = page === 'wrapped' ? 'wrapped/year'
+  : /^PICO-[A-F0-9]{10}$/.test(refCode) ? `ref/${refCode}`
+  : page === 'picosafety' && /^[0-9]{1,12}$/.test(safetyChain) && /^[A-Za-z0-9]{32,44}$/.test(safetyToken) ? `safety/${safetyChain}/${safetyToken}`
+  : page === 'picosafety' ? 'picosafety'
+  : 'default';
+// The movers bar's lists, in the page itself so the bar is full on the first frame. Every app page carries them: the app
+// moves between pages without reloading. Cache reads only.
+const movers = metadata ? await moversForPage().catch(() => null) : null;
+---
+
+<AppLayout title={inviteMeta?.title ?? metadata?.title ?? 'Page not found'} description={inviteMeta?.description ?? metadata?.description ?? 'This PicoSwap page does not exist.'} canonicalPath={page === home ? '/' : `/${page}`} ogImage={ogImage} shareUrl={inviteMeta?.shareUrl}>
+  {metadata
+    ? <>{movers && <script is:inline type="application/json" id="pico-movers" set:html={scriptJson(movers)} />}<SwapWorkspace client:only="react">
+        <div slot="fallback" class="boot-shell" aria-busy="true">
+          <div class="boot-shell-bar"><a class="brand" href="/" aria-label="PicoSwap home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>picoswap<span class="brand-dot">.xyz</span></span></a></div>
+          <div class="boot-shell-main"><div class="page-lazy-fallback" role="status" aria-label="Loading PicoSwap"><span class="brand-mark lazy-mark" aria-hidden="true"><i></i><i></i><i></i></span></div></div>
+        </div>
+      </SwapWorkspace></>
+    : <main class="main-content nf">
+        <a class="brand" href="/" aria-label="PicoSwap home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>picoswap<span class="brand-dot">.xyz</span></span></a>
+        <div class="nf-body">
+          <p class="nf-code gradient-text" aria-hidden="true">404</p>
+          <h1>This page doesn’t exist</h1>
+          <p>The link may be old or mistyped.</p>
+          <div class="nf-actions">
+            <a class="primary-button" href="/">Go to Swap</a>
+            <a class="secondary-button" href="/docs" target="_blank" rel="noreferrer">Read the docs</a>
+          </div>
+        </div>
+      </main>}
+</AppLayout>

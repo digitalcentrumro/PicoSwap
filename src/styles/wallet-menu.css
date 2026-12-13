@@ -1,0 +1,112 @@
+/* ==========================================================================
+   Wallet menu (signed in, tap the wallet button). One surface, rows split by lines, actions as text — no boxes
+   inside it. Larger screens: a menu under the wallet button. Phones: the bottom sheet (MobileSheet).
+   ========================================================================== */
+.wallet-pop-layer { position: fixed; inset: 0; z-index: 90; }
+.wallet-pop-scrim { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; cursor: default; }
+.wallet-pop {
+  position: absolute;
+  top: calc(var(--header-h) + 4px);
+  right: max(16px, calc((100vw - var(--page-max, 1440px)) / 2 + var(--gutter, 24px)));
+  width: 340px;
+  max-height: calc(100dvh - var(--header-h) - var(--ring-bottom, 0px) - 24px);
+  overflow-y: auto;
+  padding: 4px 0;
+  border-radius: 18px;
+  background: var(--bg-raised);
+  box-shadow: 0 30px 70px -28px rgb(0 0 0 / 70%), inset 0 0 0 1px var(--line-strong);
+  transform-origin: top right;
+  animation: wallet-pop-in 200ms var(--ease-out) both;
+}
+@keyframes wallet-pop-in { from { opacity: 0; transform: translateY(-6px) scale(.98); } }
+@media (prefers-reduced-motion: reduce) { .wallet-pop { animation: none; } }
+
+.wallet-menu { --wm-pad: 18px; display: grid; }
+.wallet-sheet .wallet-menu { --wm-pad: 0px; }
+
+/* Who is signed in. */
+.wallet-menu-who { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 14px var(--wm-pad) 16px; }
+.wallet-menu-who .wallet-avatar { width: 40px; height: 40px; }
+.wallet-menu-id { display: grid; gap: 2px; min-width: 0; }
+.wallet-menu-id strong { overflow: hidden; color: var(--text); font: 700 17px var(--sans); letter-spacing: -.01em; text-overflow: ellipsis; white-space: nowrap; }
+.wallet-menu-id small { display: inline-flex; align-items: center; gap: 6px; color: var(--text-3); font-size: 12.5px; font-weight: 600; }
+.wallet-menu-id small i { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 8px var(--mint-glow); }
+
+/* Text buttons (Copy, Connect). */
+.wallet-menu-text { min-height: 36px; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--mint); font: 700 13.5px var(--sans); cursor: pointer; }
+.wallet-menu-text:hover { color: var(--text); }
+.wallet-menu-actions { display: inline-flex; align-items: center; gap: 14px; justify-self: end; }
+.wallet-menu-text.is-drop { color: var(--text-3); font-weight: 650; }
+.wallet-menu-text.is-drop:hover { color: var(--down, #ff8b84); }
+.wallet-menu-text:disabled { opacity: .6; cursor: progress; }
+
+/* Connected wallets: label · address · Copy. */
+.wallet-menu-wallets { display: grid; margin: 0; padding: 0; list-style: none; }
+.wallet-menu-wallets li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 46px; padding: 0 var(--wm-pad); box-shadow: inset 0 1px 0 var(--line); }
+.wallet-menu-chain { display: inline-flex; align-items: center; gap: 8px; color: var(--text-3); font-size: 13px; font-weight: 600; }
+.wallet-menu-chain :is(img, span) { flex: none; width: 18px; height: 18px; border-radius: 50%; }
+.wallet-menu-wallets code { overflow: hidden; color: var(--text); font-size: 13.5px; text-overflow: ellipsis; white-space: nowrap; }
+/* Address + copy icon right after it (owner, 27 Nov: the "Copy" word became an icon). */
+.wallet-menu-addr { display: inline-flex; align-items: center; gap: 4px; min-width: 0; }
+.wallet-menu-addr > :first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html:root .wallet-menu .wallet-menu-copy { flex: none; display: inline-grid; place-items: center; width: 22px; height: 22px; min-width: 0; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--text-3); cursor: pointer; transition: color var(--t-fast, .15s); }
+html:root .wallet-menu .wallet-menu-copy:hover, html:root .wallet-menu .wallet-menu-copy.is-done { color: var(--mint); }
+html:root .wallet-menu .wallet-menu-copy svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.wallet-menu-who small .wallet-menu-addr { vertical-align: middle; }
+/* "Not verified · Verify": the text button sits in the small status line (wallet model v3). */
+html:root .wallet-menu-who small .wallet-menu-text { min-height: 0; font-size: inherit; line-height: inherit; }
+.wallet-menu-none { color: var(--text-3); font-size: 13.5px; }
+/* Numbers that count up and roll to new values: a short mint (up) or red (down) flash on change. */
+.rolling-number { transition: color 900ms var(--ease-out, ease-out); }
+.rolling-number.is-up { color: var(--mint); transition-duration: 120ms; }
+.rolling-number.is-down { color: var(--down, #ff8b84); transition-duration: 120ms; }
+
+/* Key balances under each connected wallet: amounts in white, coins and the dollar total quiet. */
+.wallet-menu-wallets li.has-balance { row-gap: 2px; padding-block: 10px; }
+.wallet-menu-bal { grid-column: 2 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; color: var(--text-3); font-size: 12.5px; font-weight: 600; }
+.wallet-menu-bal b { color: var(--text); font-weight: 650; }
+.wallet-menu-bal > span, .wallet-menu-bal > em { animation: wallet-bal-rise 520ms var(--ease-out, ease-out) both; animation-delay: calc(120ms + var(--i, 2) * 70ms); }
+@keyframes wallet-bal-rise { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .wallet-menu-bal > span, .wallet-menu-bal > em { animation: none; } }
+.wallet-menu-bal em { margin-left: auto; color: var(--text-3); font-style: normal; }
+
+/* Shortcuts: icon · name and hint · chevron. */
+.wallet-menu-links { display: grid; margin-top: 8px; box-shadow: inset 0 1px 0 var(--line-strong); }
+.wallet-menu-links button { display: grid; grid-template-columns: 22px minmax(0, 1fr) 16px; align-items: center; gap: 14px; width: 100%; min-height: 58px; padding: 0 var(--wm-pad); border: 0; border-radius: 0; background: none; box-shadow: inset 0 -1px 0 var(--line); color: var(--text-2); text-align: left; cursor: pointer; transition: color var(--t-fast); }
+.wallet-menu-links button:hover { color: var(--text); }
+.wallet-menu-links button:hover .wallet-menu-chevron { color: var(--mint); transform: translateX(2px); }
+.wallet-menu-links button > svg:first-child { width: 22px; height: 22px; color: var(--mint); }
+.wallet-menu-links span { display: grid; gap: 1px; min-width: 0; }
+.wallet-menu-links strong { color: var(--text); font-size: 15px; font-weight: 650; }
+.wallet-menu-links small { color: var(--text-3); font-size: 12.5px; }
+.wallet-menu-chevron { width: 16px; height: 16px; color: var(--text-3); transition: transform var(--t-fast), color var(--t-fast); }
+
+/* Disconnect: red text at the bottom. */
+.wallet-menu-disconnect { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 56px; padding: 0 var(--wm-pad); border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--down, #ff8b84); font: 650 15px var(--sans); text-align: left; cursor: pointer; }
+.wallet-menu-disconnect svg { width: 22px; height: 22px; }
+.wallet-menu-disconnect:disabled { opacity: .6; cursor: progress; }
+
+/* Buy crypto sheet: one line saying where the crypto goes, then Meld's checkout filling the sheet. */
+.pa-dialog.buy-sheet { width: min(460px, 100%); }
+.buy-sheet-lead { margin: 0; color: var(--text-3); font-size: 13px; line-height: 1.45; }
+.buy-sheet-lead strong { color: var(--text); font-size: 13px; }
+.buy-sheet-frame { position: relative; height: min(620px, calc(100dvh - 230px)); margin: 0 -20px; box-shadow: inset 0 1px 0 var(--line), inset 0 -1px 0 var(--line); }
+.buy-sheet-frame iframe { display: block; width: 100%; height: 100%; border: 0; background: transparent; color-scheme: normal; }
+.buy-sheet-loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--text-3); font-size: 13.5px; }
+.buy-sheet-note { margin: 0; color: var(--text-3); font-size: 12px; line-height: 1.45; }
+@media (max-width: 760px) {
+  .pa-dialog.buy-sheet { max-height: 94dvh; }
+  .buy-sheet-frame { height: calc(94dvh - 176px); margin: 0 -16px; }
+}
+
+
+html:root .wallet-menu .wallet-menu-name { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+
+
+
+/* Connected wallets (owner, 4 Dec 2026): the name on top, the address and its copy icon under it. */
+.wallet-menu-label { display: grid; gap: 2px; min-width: 0; }
+.wallet-menu-wname { overflow: hidden; color: var(--text); font-size: 13.5px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+:root .wallet-menu-wallets .wallet-menu-label code { color: var(--text-3); font-size: 12.5px; }
+:root .wallet-pop .wallet-menu-wallets .wallet-menu-wname { color: var(--pv-fg, var(--text)); }
+:root .wallet-pop .wallet-menu-wallets .wallet-menu-label code { color: var(--pv-fg-3, var(--text-3)); }

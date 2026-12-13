@@ -1,0 +1,139 @@
+/* ==========================================================================
+   Deck: each product's interior, converted to the frame's language (see deck-kit.css for the shared pieces).
+   What a page had as cards, capsules and glass panels becomes open sections on the stage split by thin lines.
+   One block per product. Desktop widths, <html data-desk='deck'> only.
+   ========================================================================== */
+
+
+
+@media (min-width: 861px) {
+  /* ======================================================================
+     Portfolio and Tracker
+     ====================================================================== */
+  /* Capsule search bars (look up a wallet, follow a wallet): one underlined line with its action at the end. */
+  :root[data-desk='deck'] .app-shell :is(.pf-lookup, .tk-follow) { border-radius: 0; background: none; box-shadow: inset 0 -1px 0 var(--line-strong); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  :root[data-desk='deck'] .app-shell :is(.pf-lookup, .tk-follow):focus-within { box-shadow: inset 0 -1px 0 var(--mint), 0 12px 22px -18px var(--mint-glow); }
+  :root[data-desk='deck'] .app-shell :is(.pf-lookup, .tk-follow) :is(input, input:hover, input:focus) { border: 0; background: none; box-shadow: none; }
+  :root[data-desk='deck'] .app-shell .tk-follow-label { border-left: 1px solid var(--line) !important; }
+  :root[data-desk='deck'] .app-shell :is(.pf-lookup, .tk-follow) .primary-button::after { width: 70%; }
+  /* Tags and counts: plain coloured text. */
+  :root[data-desk='deck'] .app-shell :is(.tkf-side, .tk-count, .tk-alerts-count, .pf-tag, .pf-chain-tag) { padding: 0; border-radius: 0; background: none; box-shadow: none; }
+  :root[data-desk='deck'] .app-shell .tk-alerts-count { color: var(--text-3); }
+  /* Feed rows: a list split by lines. */
+  :root[data-desk='deck'] .app-shell .tkf-row { border-radius: 0; background: none; box-shadow: inset 0 -1px 0 var(--line); }
+  :root[data-desk='deck'] .app-shell .tkf-row:hover { background: linear-gradient(90deg, color-mix(in oklab, var(--text) 4%, transparent), transparent 70%); }
+  /* Notification channels (Telegram · Email · Browser): text with a dot, mint when on. */
+  :root[data-desk='deck'] .app-shell .tk-notify-card li { padding: 0; border-radius: 0; background: none; box-shadow: none; }
+  :root[data-desk='deck'] .app-shell :is(.tk-side-col, .tk-panel) { background: none; }
+  :root[data-desk='deck'] .app-shell .tk-side-col { border-left: 1px solid var(--line); }
+  :root[data-desk='deck'] .app-shell .pf-empty-icon { background: none; box-shadow: none; color: var(--mint); }
+}
+
+@media (min-width: 861px) {
+  :root[data-desk='deck'] .app-shell .pf-change { padding: 0; border-radius: 0; background: none; }
+  :root[data-desk='deck'] .app-shell .pf-search { padding-inline: 0; border-radius: 0; background: none; box-shadow: inset 0 -1px 0 var(--line-strong); }
+  :root[data-desk='deck'] .app-shell .pf-search:focus-within { box-shadow: inset 0 -1px 0 var(--mint); }
+  :root[data-desk='deck'] .app-shell .pf-search :is(input, input:hover, input:focus) { box-shadow: none; }
+}
+
+@media (min-width: 861px) {
+  /* ======================================================================
+     Earn
+     ====================================================================== */
+  :root[data-desk='deck'] .app-shell :is(.earn-terms, .earn-payout-guide, .earn-estimate-card, .earn-estimate-result, .earn-calculator, .earn-levels) { border-radius: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  
+  
+  /* Icon badges: the icon alone, in mint. */
+  :root[data-desk='deck'] .app-shell :is(.earn-term-icon, .earn-program-icon, .earn-step-index) { background: none; box-shadow: none; color: var(--mint); }
+  
+  /* "Your monthly swaps" field: an underline. */
+  
+  
+  
+  /* Notices (no-token, warnings): an icon and a line of text, no capsule. */
+  :root[data-desk='deck'] .app-shell .no-token-notice { padding-inline: 0; border-radius: 0; background: none; box-shadow: none; }
+  /* Signed-in dashboard pieces. */
+  :root[data-desk='deck'] .app-shell :is(.earn-dash, .earn-dash-card, .earn-stat, .earn-card, .rewards-card, .referral-card, .contest-card) { border-radius: 0; background: none; box-shadow: none; }
+}
+
+@media (min-width: 861px) {
+  /* ======================================================================
+     Treasury and Activity
+     ====================================================================== */
+  :root[data-desk='deck'] .app-shell :is(.tz-top, .tz-pane, .tz-wallet, .tz-footnote) { border-radius: 0; background: none; box-shadow: none; }
+  :root[data-desk='deck'] .app-shell :is(.tz-wallet-share, .tz-fee-chip, .tz-pane .chip) { padding: 0; border-radius: 0; background: none; box-shadow: none; }
+  
+  :root[data-desk='deck'] .app-shell :is(.ax, .ax-locked)::before { content: none; }
+
+  /* ---------- Footer: the full width under the frame (the spine stops above it). Flat, edge to edge, brand on the
+     same left line as the header logo; text links only, no pills. ---------- */
+  :root[data-desk='deck'] .site-footer {
+    position: relative;
+    z-index: 41;
+    margin: 0;
+    border-top: 1px solid var(--line);
+    background: radial-gradient(760px 340px at 0 100%, color-mix(in oklab, var(--mint) 7%, transparent), transparent 72%), var(--bg);
+  }
+  :root[data-desk='deck'] .site-footer > .integrations { padding: 30px 0 26px; }
+  :root[data-desk='deck'] .site-footer-inner {
+    grid-template-columns: minmax(300px, 1.5fr) minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: 48px;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 64px 32px 56px 24px;
+  }
+  /* The brand block is the footer's headline: a large wordmark, the promise in readable type. */
+  :root[data-desk='deck'] .site-footer-brand { gap: 22px; }
+  :root[data-desk='deck'] .site-footer .footer-logo { gap: 16px; font-size: 44px; letter-spacing: -.045em; line-height: 1; }
+  :root[data-desk='deck'] .site-footer .footer-logo .brand-mark { gap: 6px; }
+  :root[data-desk='deck'] .site-footer .footer-logo .brand-mark i { width: 7px; height: 30px; }
+  :root[data-desk='deck'] .site-footer .footer-logo .brand-mark i:nth-child(2) { height: 42px; }
+  :root[data-desk='deck'] .site-footer .footer-logo .brand-mark i:last-child { height: 22px; }
+  :root[data-desk='deck'] .site-footer-brand p { max-width: 40ch; font-size: 16px; line-height: 1.55; }
+  
+  
+  :root[data-desk='deck'] .footer-socials { gap: 24px; margin: 6px 0 0; }
+  /* Only the footer's own icons: the bug report sheet is rendered inside the footer and keeps its own buttons. */
+  :root[data-desk='deck'] .footer-socials > :is(.icon-button, button) { width: auto; height: auto; min-height: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--text-3); transition: color var(--t-base), transform 260ms var(--ease-spring); }
+  :root[data-desk='deck'] .footer-socials > :is(.icon-button, button):hover { background: none; color: var(--mint); transform: translateY(-2px); }
+  :root[data-desk='deck'] .footer-socials > :is(.icon-button, button) svg { width: 22px; height: 22px; }
+  :root[data-desk='deck'] .site-footer-column { gap: 12px; }
+  :root[data-desk='deck'] .site-footer-column h2 { margin-bottom: 6px; color: var(--text-3); font-size: 11px; letter-spacing: .14em; }
+  /* Narrower desktops (portrait monitors, owner 1 Dec): the two Products lists ran into Resources. The brand block
+     takes the top row and the three link columns share the row under it. */
+  @media (max-width: 1439px) {
+    :root[data-desk='deck'] .site-footer-inner { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); gap: 40px 40px; }
+    :root[data-desk='deck'] .site-footer-brand { grid-column: 1 / -1; }
+    :root[data-desk='deck'] .site-footer-split { column-gap: 40px; }
+  }
+  :root[data-desk='deck'] .site-footer-split { column-gap: 56px; }
+  :root[data-desk='deck'] .site-footer-split > div { gap: 12px; }
+  :root[data-desk='deck'] .site-footer-column a, :root[data-desk='deck'] .site-footer .footer-link-button { color: var(--text-2); font-size: 14px; }
+  :root[data-desk='deck'] .site-footer-column a:hover, :root[data-desk='deck'] .site-footer .footer-link-button:hover { color: var(--text); }
+  :root[data-desk='deck'] .site-footer button:not(dialog *) { padding: 0; border-radius: 0; background: none; box-shadow: none; }
+  :root[data-desk='deck'] .site-footer .footer-cookie-settings { margin-top: 2px; font-weight: 400; filter: none; }
+  :root[data-desk='deck'] .site-footer .footer-cookie-settings svg { color: var(--text-3); }
+  /* Status at the far left (under the brand and its icons), the copyright in the middle. */
+  :root[data-desk='deck'] .site-footer-bottom {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    justify-content: center;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 20px 32px 24px 24px;
+    font-size: 12.5px;
+  }
+  /* Featured: Telegram Bot and Become a partner, two of the strongest offers. Mint label with a glowing icon and a
+     light line that draws in under them on hover (no capsule). */
+  
+  
+  
+  
+  
+  
+  :root[data-desk='deck'] .site-footer-bottom > .site-footer-copy { justify-self: center; text-align: center; }
+}
+
+

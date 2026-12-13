@@ -1,0 +1,41 @@
+/* The movers bar (owner, 4 Dec 2026): fixed to the bottom of Swap and Perps. Best performers left, worst right, each
+   a slow scrolling line of clickable assets. Hairline on top, no boxes; the line stops under the pointer. Desktop only
+   (phones have the tab bar there). Components: MoversBar.tsx, SwapMovers.tsx, perps-app/PerpsApp.tsx. */
+.movers { position: fixed; inset: auto 0 0; z-index: 70; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); height: 40px; border-top: 1px solid var(--line); background: color-mix(in oklab, var(--bg) 90%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); font-size: 13px; animation: movers-in 500ms cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes movers-in { from { transform: translateY(100%); } }
+:root[data-movers] body { padding-bottom: 40px; }
+:root[data-movers] .toast-stack { bottom: 56px; }
+
+.movers-side { display: flex; align-items: center; min-width: 0; }
+.movers-side + .movers-side { border-left: 1px solid var(--line); }
+.movers-label { display: inline-flex; flex: none; align-items: center; gap: 7px; padding: 0 16px 0 20px; color: var(--text-3); font: 500 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+.movers-label svg { width: 10px; height: 10px; }
+.movers-side.is-up .movers-label svg { fill: var(--up, var(--mint)); }
+.movers-side.is-down .movers-label svg { fill: var(--down, #ff7a7a); }
+
+.movers-track { position: relative; flex: 1; min-width: 0; height: 100%; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 28px, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, transparent, #000 28px, #000 calc(100% - 28px), transparent); }
+.movers-belt { display: flex; width: max-content; height: 100%; animation: movers-scroll var(--movers-dur, 40s) linear infinite; }
+.movers-track:hover .movers-belt, .movers-track:focus-within .movers-belt { animation-play-state: paused; }
+/* Slide by exactly one copy (there are --movers-n of them), then start over: seamless. */
+@keyframes movers-scroll { to { transform: translateX(calc(-100% / var(--movers-n, 2))); } }
+.movers-run { display: flex; align-items: center; height: 100%; }
+.movers-run button { display: inline-flex; align-items: center; gap: 7px; height: 100%; padding: 0 14px; border: 0; background: none; color: var(--text-2); font: inherit; white-space: nowrap; cursor: pointer; transition: color 160ms; }
+.movers-run button:hover, .movers-run button:focus-visible { color: var(--text); }
+.movers-run button:focus-visible { outline: 1px solid var(--mint); outline-offset: -6px; }
+.movers-run button b { font-weight: 600; }
+.movers-run button > img, .movers-run .coin-icon, .movers-letter { flex: none; width: 16px !important; height: 16px !important; border-radius: 50%; }
+.movers-letter { display: inline-grid; place-items: center; background: color-mix(in oklab, var(--text) 14%, transparent); color: var(--text); font: 700 9px var(--sans); font-style: normal; }
+.movers-run .is-up { color: var(--up, var(--mint)); }
+.movers-run .is-down { color: var(--down, #ff7a7a); }
+.movers-empty { display: inline-flex; align-items: center; height: 100%; padding-left: 14px; color: var(--text-3); }
+
+@media (max-width: 760px) {
+  .movers { display: none; }
+  :root[data-movers] body { padding-bottom: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .movers { animation: none; }
+  .movers-belt { animation: none; }
+  .movers-track { overflow-x: auto; scrollbar-width: none; }
+  .movers-run[aria-hidden] { display: none; }
+}

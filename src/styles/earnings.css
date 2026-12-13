@@ -1,0 +1,47 @@
+/* Header earnings counter + its window (components/EarningsCounter.tsx; owner, 28 Nov 2026). Desktop only for now:
+   phones keep their header as is (mobile comes later). Text and lines, no capsule behind the number. */
+
+
+@keyframes ec-pulse { 50% { transform: scale(1.12); } }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Cash out (fees v10): a plain mint text action, no box (owner: no pills or boxed buttons). */
+
+
+
+
+
+
+/* Cashback on trade buttons (rewards v9 step 5): Simple's Open Long / Short and the terminal's order button. */
+
+
+
+/* Profile badges (/u/<handle>): words with a mint ring dot, no pills. */
+
+
+
+
+/* Wallet menu: signed in, wallet not back on this page yet (components/WalletMenu.tsx onReconnect). */
+.wallet-menu-reconnect { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 12px; padding: 10px 0; border-block: 1px solid var(--line); color: var(--text-2); font-size: 13.5px; }
+:is(.wallet-pop, .wallet-sheet) .wallet-menu-reconnect .text-button { min-height: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--mint); font-weight: 700; cursor: pointer; }
+:is(.wallet-pop, .wallet-sheet) .wallet-menu-reconnect .text-button:hover { color: var(--text); }

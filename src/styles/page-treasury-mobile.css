@@ -1,0 +1,49 @@
+/* ==========================================================================
+   Treasury on phones: full screen, no panels (same language as the rest of the mobile app).
+   No page title (the menu says Treasury): one quiet line with "● Live from the chain" and a refresh icon.
+   No frames, side bars or pills; sections split by thin lines. Desktop is untouched.
+   ========================================================================== */
+@media (max-width: 760px) {
+  .page-wrap:has(> .treasury-page) { padding: 0; }
+  
+
+  /* Heading → one line: live note left, refresh icon right. */
+  
+  
+  
+  
+  
+
+  /* Frames off: both big cards become sections on the page. */
+  
+  
+  
+  
+  
+  
+  
+
+  /* Fee wallets: the coloured dot carries the colour; no side bar, the rate as plain coloured text. */
+  
+  
+  
+  
+
+  /* Swap volume: 30 days / All-time as text tabs. */
+  
+  
+  
+  
+  
+  
+  
+  
+}
+
+/* Where every swap fee goes (phones): the three shares in one row, each under its own bar segment
+   (same 6 · 4 · 10 proportions and gap as the bar); the figure over the name. */
+
+
+
+/* DefiLlama line on phones: the page's 16px side margin and a hairline below, like the blocks around it. */
+

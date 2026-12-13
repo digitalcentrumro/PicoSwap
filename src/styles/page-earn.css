@@ -1,0 +1,644 @@
+/* ==========================================================================
+   Earn — signed-out overview (hero, terms, calculator, payout steps) and the
+   signed-in program views (Rewards, Referrals, Base payout wallet).
+   ========================================================================== */
+
+
+
+/* ---------- Hero: copy on the canvas, art bleeding in on the right ---------- */
+
+
+/* The glow the art sits in */
+
+
+/* On the light canvas: invert the art's lightness, keeping its hue. */
+
+
+@keyframes earn-art-in { from { opacity: 0; transform: translateX(28px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes earn-float { from { transform: translateY(0); } to { transform: translateY(-10px); } }
+@keyframes earn-glow { from { opacity: .4; transform: scale(.95); } to { opacity: .7; transform: scale(1.05); } }
+
+
+
+
+
+
+
+
+
+
+
+/* ---------- Key terms: three big numbers separated by hairlines ---------- */
+/* Sits on the canvas as a soft inset band: no outer border, inset hairline dividers. */
+
+
+
+
+
+
+
+
+
+
+
+
+/* ---------- Calculator ---------- */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Range slider: mint fill up to the value, a thumb that grows when grabbed. */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Result: the hero number of each card; it pops every time it changes. */
+
+
+
+/* Gradient text only paints inside its own box: the extra padding (cancelled by the negative margin) keeps the tops of
+   the digits and the tail of the $ inside it, so nothing looks cut. No blur in the tick: blurred text animations leave
+   seams on some phones. */
+
+@keyframes earn-tick { from { opacity: .35; transform: translateY(.18em) scale(.97); } to { opacity: 1; transform: none; } }
+
+
+
+
+
+/* ---------- How payouts work: a three-step timeline ---------- */
+
+
+
+
+/* the rail connecting the step markers */
+
+@keyframes earn-rail { from { transform: scaleX(0); } to { transform: none; } }
+
+
+
+
+
+
+
+
+
+@keyframes earn-rail-y { from { transform: scaleY(0); } to { transform: none; } }
+
+
+/* ==========================================================================
+   Signed-in Earn
+   ========================================================================== */
+
+
+
+
+
+
+/* Program tabs: a large segmented control with a one-line hint under each label */
+
+
+
+
+
+
+
+
+
+/* Module (Rewards / Referrals) */
+
+
+
+
+
+
+
+
+
+
+/* Metrics: a row of big numbers split by hairlines. */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Calm inline notices */
+
+
+
+
+
+
+
+/* Summary panel */
+
+
+
+
+/* Disclosures (rules, snapshots) */
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Leaderboards & tables */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Rank: medals for the podium, a quiet number for the rest */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Snapshots */
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ---------- Referrals ---------- */
+
+
+
+
+
+
+
+
+
+
+
+
+/* ---------- Base payout wallet: stepper + editor ---------- */
+
+
+
+
+
+
+
+
+
+/* connector to the next step; it fills mint once this step is done */
+
+
+
+
+@keyframes earn-check { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
+
+
+@keyframes earn-pulse { 0%, 100% { box-shadow: inset 0 0 0 2px var(--mint), 0 0 0 3px var(--mint-soft); } 50% { box-shadow: inset 0 0 0 2px var(--mint), 0 0 0 8px transparent; } }
+
+
+
+
+
+
+
+
+
+
+
+
+/* The confirm step: an inset well with a mint ring, the one thing asking for action */
+
+
+
+
+
+
+/* Visibility preference as a switch */
+
+
+
+
+.earn-switch {
+  position: relative;
+  flex: 0 0 auto;
+  width: 40px;
+  height: 24px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border-radius: var(--r-pill);
+  background: var(--bg-raised-2);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: background-color var(--t-base) var(--ease-out), box-shadow var(--t-base);
+}
+.earn-switch::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: var(--r-pill);
+  background: var(--text-2);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 35%);
+  transition: transform 260ms var(--ease-spring), background-color var(--t-base), width var(--t-fast);
+}
+.earn-switch:checked { background: var(--mint); box-shadow: none; }
+.earn-switch:checked::after { background: var(--mint-ink); transform: translateX(16px); }
+.earn-switch:not(:disabled):active::after { width: 22px; }
+.earn-switch:checked:not(:disabled):active::after { transform: translateX(12px); }
+.earn-switch:hover, .earn-switch:focus { box-shadow: inset 0 0 0 1px var(--mint-glow); }
+.earn-switch:checked:hover, .earn-switch:checked:focus { box-shadow: none; }
+.earn-switch:disabled { opacity: .45; cursor: not-allowed; }
+
+
+
+
+
+
+
+/* ---------- Admin (operator only): deliberately quiet ---------- */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ---------- Signed-in responsive ---------- */
+
+
+
+
+/* ---------- Referral boost ---------- */
+
+
+
+
+
+
+
+/* ---------- Signed-in summary band ---------- */
+
+
+
+
+
+
+
+
+
+
+
+
+@keyframes season-grow { from { width: 0; } }
+
+/* ---------- Payout wallet, compact (set up) ---------- */
+
+
+
+
+
+
+
+
+
+/* ---------- Leaderboard: your row ---------- */
+
+
+
+
+
+
+
+/* ---------- Referral overview ---------- */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+/* ---------- Public payouts ---------- */
+
+
+
+
+
+
+.payouts-skeleton-row { display: block; height: 18px; }
+.empty-table button.text-link { padding: 0; border: 0; background: none; cursor: pointer; }
+
+/* ---------- Levels ---------- */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* "This season" card: swap streak, weekly quests, team. */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* "PicoSwap has no token" as one centred line under the payout steps; the warning row stays on one line on desktop. */
+
+
+
+
+/* Weekly contest */
+
+
+
+
+
+
+/* More yield */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Copy, Check it in my browser, Download: text actions, no pill fills. */
+
+
+
+
+
+
+
+/* Inside the Earn panel (no padding of its own), match the 20px inset of the table headings. */
+
+
+
+
+
+
+
+/* Partner program */
+
+
+
+
+
+
+/* Referrals: "How do I get paid?" opens the payout rules as a bubble (hover or focus on desktop, tap on phones). */
+
+
+
+
+
+
+
+/* Promo cards (Partner program on Referrals, Telegram bot on the other Earn pages): bottom-left, gradient edge,
+   soft glow, a large faint watermark icon, stats row and two actions. */
+
+
+/* Desktop centres promo cards over a dimmed page (deck-floors.css); elsewhere the layer adds no box. */
+
+
+
+
+
+@keyframes promo-pop-in { from { opacity: 0; transform: translate(-28px, 12px) scale(.96); } }
+@keyframes promo-sheen { from { background-position: -60% 0; } to { background-position: 160% 0; } }
+
+@keyframes promo-drift { to { transform: rotate(-4deg) translate(-8px, -6px); } }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Phones: a sheet that slides up from the bottom, resting on the tab bar (owner: every phone pop-up is a bottom sheet),
+   with no boxes inside it (the stats are plain figures, the eyebrow plain text). */
+@media (max-width: 760px) {
+  
+  
+  
+  
+  @keyframes promo-sheet-up { from { transform: translateY(100%); } to { transform: none; } }
+}
+
+
+/* Referral board: where you stand when you're not on it yet. */
+
+
+/* Signed-out Earn: the community calculator under the two estimates. A line above, no card. */
+
+
+
+
+
+/* Referrals: the earnings calculator under the headline (ReferralCalculator.tsx). One big monthly figure, a friends
+   slider and three activity words (text only, no pills), then perps and swaps side by side split by a hairline. */
+
+
+
+
+
+
+/* Friends: label left, the count right in big type, then a thin track that fills up to a glowing thumb, and five
+   quick-pick numbers sitting exactly under their spot on the track (thumb is 20px: centre = 10px + share of the rest). */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* The end marks stay inside the track: 1 leans right, 100 leans left. */
+
+
+/* How much each friend trades: a small label, then three words; the chosen one is underlined (no pills). */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

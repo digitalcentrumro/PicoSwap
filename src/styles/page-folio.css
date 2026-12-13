@@ -1,0 +1,405 @@
+/* ==========================================================================
+   Portfolio and Tracker — each page is one product in one glass frame.
+   Loaded after page-portfolio.css and overrides its separate cards.
+   ========================================================================== */
+
+.pf-frame, .tk-frame {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  border-radius: 30px;
+  background: linear-gradient(180deg, color-mix(in oklab, var(--bg-raised) 92%, transparent), color-mix(in oklab, var(--bg-raised) 78%, var(--bg)));
+  box-shadow: var(--shadow-card);
+  -webkit-backdrop-filter: blur(20px) saturate(1.3);
+  backdrop-filter: blur(20px) saturate(1.3);
+  animation: rise-in 520ms var(--ease-out) backwards;
+}
+.pf-frame::before, .tk-frame::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  padding: 1px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--angle), transparent 0deg, var(--mint-glow) 40deg, transparent 100deg, transparent 200deg, rgb(63 214 192 / 26%) 260deg, transparent 320deg), var(--line-strong);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: orbit 14s linear infinite;
+  pointer-events: none;
+}
+/* Inside a frame nothing is its own card any more. */
+.pf-frame > .pf-summary, .pf-frame > .pf-holdings, .pf-frame .pf-empty,
+.tk-frame > .tk-follow, .tk-frame .tk-panel { border-radius: 0; background: none; box-shadow: none; animation: none; }
+
+/* ==================== Portfolio: a statement ==================== */
+.pf-page { gap: 22px; }
+.pf-frame > .pf-summary {
+  position: relative;
+  grid-template-columns: max-content minmax(0, 1fr) auto;
+  gap: 22px 24px;
+  padding: clamp(22px, 2.8vw, 36px) clamp(20px, 2.8vw, 36px) clamp(20px, 2.4vw, 28px);
+  overflow: hidden;
+  border-radius: 30px 30px 0 0;
+}
+/* A soft light behind the headline number */
+.pf-frame > .pf-summary::before { content: ''; position: absolute; z-index: -1; top: -40%; left: -8%; width: 56%; height: 150%; border-radius: 50%; background: radial-gradient(closest-side, rgb(164 242 202 / 13%), transparent); filter: blur(24px); pointer-events: none; }
+.pf-frame .pf-total { font-size: clamp(38px, 4.4vw, 60px); white-space: nowrap; padding-right: .06em; letter-spacing: -.055em; background: linear-gradient(180deg, var(--text), color-mix(in oklab, var(--text) 72%, var(--mint))); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pf-frame .pf-total .skeleton { -webkit-background-clip: border-box; background-clip: border-box; }
+.pf-frame .pf-pnl dd { font-size: clamp(17px, 1.6vw, 22px); }
+.pf-frame .pf-pnl div { padding: 2px 16px; }
+.pf-frame .pf-allocation-bar { height: 10px; }
+
+.pf-frame > .pf-holdings { padding: 6px 12px 10px; border-top: 1px solid var(--line); border-radius: 0 0 30px 30px; }
+.pf-frame .pf-holdings-head { padding: 16px 16px 12px; }
+.pf-frame .pf-table th.num, .pf-frame .pf-table td.num { text-align: right; }
+.pf-frame .pf-table tbody tr td:first-child { border-radius: 14px 0 0 14px; }
+.pf-frame .pf-table tbody tr td:last-child { border-radius: 0 14px 14px 0; }
+.pf-frame .pf-table td { border-bottom-color: transparent; }
+.pf-frame .pf-table tbody tr + tr td { box-shadow: inset 0 1px 0 var(--line); }
+.pf-frame .pf-table tbody tr:hover td, .pf-frame .pf-table tbody tr:hover + tr td { box-shadow: none; }
+
+/* Signed out */
+.pf-frame-empty { overflow: hidden; }
+.pf-frame .pf-empty { position: relative; gap: 14px; padding: clamp(48px, 8vw, 88px) 24px clamp(28px, 4vw, 40px); }
+.pf-frame .pf-empty::before { content: ''; position: absolute; z-index: -1; top: -30%; left: 50%; width: min(720px, 90%); height: 110%; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, rgb(164 242 202 / 12%), transparent); filter: blur(30px); pointer-events: none; }
+.pf-frame .pf-empty h2 { font-size: clamp(24px, 3.2vw, 34px); letter-spacing: -.035em; }
+.pf-frame .pf-empty .primary-button { min-height: 48px; padding: 0 28px; font-size: 15px; }
+.pf-empty-points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: min(100%, 860px); margin: clamp(24px, 4vw, 44px) 0 0; padding: 22px 0 0; border-top: 1px solid var(--line); list-style: none; text-align: left; }
+.pf-empty-points li { display: grid; gap: 3px; padding: 0 22px; }
+.pf-empty-points li + li { border-left: 1px solid var(--line); }
+.pf-empty-points strong { font-size: 14.5px; font-weight: 650; }
+.pf-empty-points span { color: var(--text-3); font-size: 13px; }
+
+/* ==================== Tracker: a live radar ==================== */
+.tk-page { gap: 22px; }
+.tk-frame { display: flex; flex-direction: column; overflow: hidden; }
+
+/* Follow bar: one pill holding the address, the name and the button */
+.tk-frame > .tk-follow { display: block; padding: 20px 22px; border-radius: 0; background: radial-gradient(70% 220% at 0% 0%, color-mix(in oklab, var(--mint) 10%, transparent), transparent 60%); }
+.tk-frame > .tk-follow {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0;
+  margin: 20px 22px;
+  padding: 6px 6px 6px 20px;
+  border-radius: var(--r-pill);
+  background: var(--bg-inset);
+  box-shadow: inset 0 0 0 1px var(--line-strong), 0 14px 40px -24px var(--mint-glow);
+  transition: box-shadow var(--t-base);
+}
+.tk-frame > .tk-follow:focus-within { box-shadow: inset 0 0 0 1px var(--mint), 0 0 0 4px var(--mint-soft), 0 14px 40px -22px var(--mint-glow); }
+.tk-frame > .tk-follow svg { flex: 0 0 auto; width: 20px; height: 20px; padding: 0; border-radius: 0; background: none; box-shadow: none; stroke: var(--mint); stroke-width: 1.7; stroke-linejoin: round; }
+.tk-frame > .tk-follow input { height: 48px; padding: 0 16px; border-radius: 0; background: none; box-shadow: none; font-size: 15px; }
+.tk-frame > .tk-follow input:focus { box-shadow: none; }
+.tk-frame .tk-follow-address { flex: 3 1 0; font-family: var(--sans) !important; font-size: 15px !important; }
+.tk-frame .tk-follow-label { flex: 1 1 0; max-width: 240px; border-left: 1px solid var(--line-strong) !important; border-radius: 0 !important; }
+.tk-frame > .tk-follow .primary-button { flex: 0 0 auto; min-height: 48px; padding: 0 30px; font-size: 15px; }
+
+/* Who you follow: the first section of the side column, above Alerts. Each wallet also filters the feed. */
+.tk-frame .tk-following-head h2 { font-size: 16px; }
+.tk-frame .tk-following .tk-count { padding: 2px 9px; border-radius: var(--r-pill); background: var(--mint-soft); color: var(--mint); font-size: 12px; font-weight: 650; }
+.tk-frame .tk-following .tk-limit-note, .tk-frame .tk-following .tk-muted { margin: 0; color: var(--text-3); font-size: 12.5px; line-height: 1.5; }
+.tk-frame .tk-wallets { display: grid; gap: 8px; margin: 0; }
+.tk-frame .tk-wallets li { grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 10px; padding: 8px 10px 8px 8px; border-top: 0; border-radius: 18px; background: var(--bg-inset); box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow var(--t-base); }
+.tk-frame .tk-wallets li:hover { box-shadow: inset 0 0 0 1px var(--mint-glow); }
+.tk-frame .tk-avatar { border-radius: 50%; }
+.tk-frame > .tk-follow + .tk-layout { border-top: 1px solid var(--line); }
+
+/* Feed + alerts */
+.tk-frame > .tk-layout { gap: 0; align-items: stretch; grid-template-columns: minmax(0, 1.7fr) minmax(330px, 1fr); }
+.tk-frame .tk-panel { gap: 14px; padding: 22px 22px 20px; }
+.tk-frame .tk-feed { position: relative; min-height: 520px; }
+.tk-frame .tk-side-col { gap: 0; border-left: 1px solid var(--line); background: linear-gradient(180deg, color-mix(in oklab, var(--mint) 3%, transparent), transparent 40%); }
+.tk-frame .tk-side-col > .tk-panel + .tk-panel { border-top: 1px solid var(--line); }
+.tk-frame .tk-panel-head h2 { font-size: 16px; }
+.tk-frame .tk-feed > .tk-panel-head h2 { display: inline-flex; align-items: center; gap: 10px; font-size: 20px; }
+.tk-frame .tk-feed > .tk-panel-head h2::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 4px var(--mint-soft), 0 0 14px var(--mint-glow); animation: tk-pulse 2.4s var(--ease-out) infinite; }
+@keyframes tk-pulse { 50% { box-shadow: 0 0 0 7px transparent, 0 0 14px var(--mint-glow); } }
+.tk-frame .tk-feed-list li { margin: 0 -10px; padding: 12px 10px; border-top: 0; border-radius: 16px; transition: background-color var(--t-base); }
+.tk-frame .tk-feed-list li + li { box-shadow: inset 0 1px 0 var(--line); }
+.tk-frame .tk-feed-list li:hover { background: color-mix(in oklab, var(--mint) 5%, transparent); box-shadow: none; }
+.tk-frame .tk-feed-list li:hover + li { box-shadow: none; }
+.tk-frame .tk-feed-token img, .tk-frame .tk-feed-token .portfolio-token-fallback { width: 40px; height: 40px; }
+
+/* Example feed behind the empty-state message */
+.tk-preview { position: relative; flex: 1 1 auto; }
+.tk-preview > .tk-feed-list { opacity: .5; filter: saturate(.6); pointer-events: none; user-select: none; -webkit-mask: linear-gradient(180deg, #000 0%, rgb(0 0 0 / 55%) 38%, transparent 82%); mask: linear-gradient(180deg, #000 0%, rgb(0 0 0 / 55%) 38%, transparent 82%); }
+
+.tk-preview-note { position: absolute; right: 0; bottom: 8%; left: 0; display: grid; justify-items: center; gap: 8px; padding: 0 20px; text-align: center; }
+.tk-preview-note strong { font-size: clamp(20px, 2.4vw, 26px); font-weight: 650; letter-spacing: -.03em; }
+.tk-preview-note > span:last-child { max-width: 46ch; color: var(--text-2); font-size: 14px; }
+
+/* Alert channels: plain rows, no box inside the frame */
+.tk-frame .tk-channels { margin: 0 -8px; border-radius: 0; background: none; box-shadow: none; overflow: visible; }
+.tk-frame .tk-channel { padding: 12px 8px; border-radius: 16px; transition: background-color var(--t-base); }
+.tk-frame .tk-channel + .tk-channel { border-top: 0; box-shadow: inset 0 1px 0 var(--line); }
+.tk-frame .tk-channel:hover { background: color-mix(in oklab, var(--mint) 4%, transparent); }
+.tk-frame .tk-channel-icon { width: 42px; height: 42px; background: var(--bg-inset); box-shadow: inset 0 0 0 1px var(--line); }
+.tk-frame .tk-channel.is-on .tk-channel-icon { background: var(--mint-soft); box-shadow: inset 0 0 0 1px var(--mint-glow); }
+.tk-frame .tk-channel-text strong { font-size: 15px; }
+.tk-frame .tk-channel-text small { font-size: 12.5px; white-space: normal; }
+
+@media (max-width: 960px) {
+  .tk-frame > .tk-layout { grid-template-columns: minmax(0, 1fr); }
+  .tk-frame .tk-side-col { border-top: 1px solid var(--line); border-left: 0; border-radius: 0; }
+  .tk-frame .tk-feed { min-height: 0; }
+}
+@media (max-width: 640px) {
+  .pf-frame, .tk-frame { border-radius: 24px; }
+  .pf-frame > .pf-summary { border-radius: 24px 24px 0 0; }
+  .pf-empty-points { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .pf-empty-points li { padding: 0; }
+  .pf-empty-points li + li { padding-top: 14px; border-top: 1px solid var(--line); border-left: 0; }
+  .tk-frame > .tk-follow { padding: 12px; border-radius: 24px 24px 0 0; }
+  .tk-frame .tk-panel { padding: 18px 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .pf-frame::before, .tk-frame::before { animation: none; } }
+
+@media (max-width: 960px) { .pf-frame > .pf-summary { grid-template-columns: minmax(0, 1fr) auto; } .pf-frame .pf-total { white-space: normal; } }
+@media (max-width: 560px) { .pf-frame > .pf-summary { grid-template-columns: minmax(0, 1fr); } }
+
+@media (max-width: 640px) {
+  .tk-frame > .tk-follow { flex-wrap: wrap; margin: 14px; padding: 8px; border-radius: 22px; }
+  .tk-frame > .tk-follow svg { margin-left: 10px; }
+  .tk-frame .tk-follow-address { flex: 1 1 0; min-width: 0; }
+  .tk-frame .tk-follow-label { flex: 1 1 100%; max-width: none; border-top: 1px solid var(--line) !important; border-left: 0 !important; }
+  .tk-frame > .tk-follow .primary-button { flex: 1 1 100%; }
+}
+
+/* Tracker: notifications summary card + settings dialog */
+.tk-notify-status { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 14px; padding: 0; list-style: none; }
+.tk-notify-status li { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: var(--r-pill); background: color-mix(in oklab, var(--bg-raised) 70%, transparent); box-shadow: inset 0 0 0 1px var(--line); color: var(--text-3); font-size: 12.5px; font-weight: 600; }
+.tk-notify-status li i { width: 7px; height: 7px; border-radius: 50%; background: var(--text-3); opacity: .5; }
+.tk-notify-status li.is-on { color: var(--text); }
+.tk-notify-status li.is-on i { background: var(--mint); opacity: 1; box-shadow: 0 0 10px var(--mint); }
+.tk-notify-actions { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.tk-notify-actions .primary-button, .tk-notify-actions .secondary-button { min-height: 40px; }
+.tk-notify-dialog { width: min(640px, calc(100vw - 24px)); }
+.tk-notify-body { display: grid; align-content: start; gap: 16px; min-height: 0; overflow-y: auto; padding: 18px 24px 24px; }
+.tk-notify-tabs { justify-self: start; }
+.tk-notify-hint { margin: 0; color: var(--text-3); font-size: 13px; }
+.alerts-signin { gap: 10px; }
+.alerts-signin > strong { font-size: 15px; }
+.alerts-signin > .primary-button { margin-top: 6px; }
+.tk-notify-dialog .tk-panel, .tk-notify-dialog .tk-push { padding: 0; background: none; box-shadow: none; border: 0; }
+.tk-notify-dialog .tk-channels { margin: 0; }
+/* Token alerts */
+@media (max-width: 560px) { .tk-notify-actions { grid-template-columns: 1fr; } .tk-notify-body { padding: 16px; } }
+.tk-notify-card .tk-panel-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.tk-notify-card .tk-panel-head > div { display: grid; gap: 4px; min-width: 0; }
+.tk-notify-card .tk-panel-head > div > span { color: var(--text-3); font-size: 12.5px; font-weight: 400; line-height: 1.45; }
+
+
+/* Alerts hub: header icons, the token alerts dialog, and icon-only alert buttons on token rows. */
+.header-alerts svg { width: 18px; height: 18px; }
+
+
+
+
+.secondary-button.icon-only { width: 38px; padding: 0; justify-content: center; }
+.secondary-button.icon-only svg { width: 16px; height: 16px; margin: 0; }
+
+
+/* ---------- Token alerts (v2): token card, condition tabs, value, how often + where, summary/Add, your alerts ---------- */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@keyframes ta2-in { from { opacity: 0; transform: translateY(4px); } }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* The big value fields read as plain text, not boxes (beats the dialog's default input styling). */
+
+
+
+
+/* Keep every block inside the dialog width on phones (an input's natural width was pushing the grid wider). */
+
+
+
+
+
+/* ---------- Token alerts: fewer boxes (owner feedback) ----------
+   Chain + address are ONE field: the chain reads as an inline label, a thin divider, then the address.
+   The value area and the alert groups lose their own boxes; spacing and hairlines separate them instead. */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ---------- Tracker live feed: each row reads as a sentence ("Smart trader bought $12,400 of SOL"), with a clear
+   Buy / Sell / Sent / In label, then Trade and icon actions. No boxes per row, just hairlines. ---------- */
+.tkf-title { display: grid; gap: 2px; min-width: 0; }
+.tkf-title span { color: var(--text-3); font-size: 12.5px; font-weight: 400; }
+.tk-frame .tk-feed-list li.tkf-row { display: grid; grid-template-columns: 52px 34px minmax(0, 1fr) auto; align-items: center; gap: 12px; }
+.tkf-side { justify-self: start; min-width: 44px; padding: 4px 8px; border-radius: var(--r-pill); background: var(--bg-raised-2); color: var(--text-2); font-size: 11px; font-weight: 750; letter-spacing: .04em; text-align: center; text-transform: uppercase; }
+.tkf-row.is-buy .tkf-side { background: color-mix(in oklab, var(--up, #7ff0b4) 14%, transparent); color: var(--up, #7ff0b4); }
+.tkf-row.is-sell .tkf-side { background: color-mix(in oklab, var(--down, #ff8b84) 14%, transparent); color: var(--down, #ff8b84); }
+.tkf-row .tk-feed-token img, .tkf-row .tk-feed-token .portfolio-token-fallback { width: 34px; height: 34px; }
+.tkf-text { display: grid; gap: 2px; min-width: 0; }
+.tkf-text p { margin: 0; overflow: hidden; color: var(--text-2); font-size: 14px; line-height: 1.35; text-overflow: ellipsis; white-space: nowrap; }
+.tkf-text p strong { color: var(--text); font-weight: 700; }
+.tkf-row.is-buy .tkf-text p strong.num { color: var(--up, #7ff0b4); }
+.tkf-row.is-sell .tkf-text p strong.num { color: var(--down, #ff8b84); }
+.tkf-text .tk-who { padding: 0; border: 0; background: none; color: var(--text); font: 650 14px var(--sans); cursor: pointer; text-decoration: underline dotted color-mix(in oklab, var(--text-3) 60%, transparent); text-underline-offset: 3px; }
+.tkf-text small { color: var(--text-3); font-size: 12px; }
+.tkf-actions { display: inline-flex; align-items: center; gap: 4px; }
+.tkf-trade { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 12px; font-size: 13px; }
+.tkf-trade svg { width: 15px; height: 15px; }
+.tkf-icon { width: 34px; height: 34px; }
+.tkf-icon svg { width: 16px; height: 16px; }
+@media (max-width: 640px) {
+  .tk-frame .tk-feed-list li.tkf-row { grid-template-columns: 34px minmax(0, 1fr) auto; grid-template-areas: "token text side" "token actions actions"; row-gap: 8px; }
+  .tkf-row .tk-feed-token { grid-area: token; align-self: start; }
+  .tkf-text { grid-area: text; }
+  .tkf-side { grid-area: side; justify-self: end; }
+  .tkf-actions { grid-area: actions; }
+  .tkf-text p { white-space: normal; }
+}
+
+/* ==========================================================================
+   Tracker live feed on desktop: detailed columns across the full width (phones keep the compact sentence row).
+   Type · Token · Value · Wallet + transaction (opens Solscan / the chain's explorer) · When (and chain) · actions
+   ========================================================================== */
+.tk-frame .tk-feed-list li:is(.tkf-head, .tkf-row-wide) {
+  display: grid;
+  grid-template-columns: 56px minmax(120px, 1.5fr) minmax(84px, .8fr) minmax(120px, 1.3fr) minmax(76px, .7fr) 214px;
+  align-items: center;
+  gap: 16px;
+}
+/* Narrower stages: Trade becomes its icon, so every column still fits. */
+@media (max-width: 1699px) {
+  .tk-frame .tk-feed-list li:is(.tkf-head, .tkf-row-wide) { grid-template-columns: 48px minmax(110px, 1.5fr) minmax(80px, .8fr) minmax(110px, 1.3fr) minmax(70px, .7fr) 150px; gap: 12px; }
+  .tkf-row-wide .tkf-trade { width: 34px; padding: 0; justify-content: center; font-size: 0; }
+  .tkf-row-wide .tkf-trade svg { margin: 0; }
+}
+.tk-frame .tk-feed-list li.tkf-head > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tk-frame .tk-feed-list li.tkf-head { margin-bottom: 2px; padding-block: 0 10px; border-radius: 0; background: none; box-shadow: inset 0 -1px 0 var(--line); color: var(--text-3); font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+.tk-frame .tk-feed-list li.tkf-head:hover { background: none; }
+.tk-frame .tk-feed-list li.tkf-head + li { box-shadow: none; }
+.tk-frame .tk-feed-list li.tkf-head .num, .tkf-row-wide .tkf-value { text-align: right; }
+.tk-frame .tk-feed-list li.tkf-row-wide { min-height: 60px; padding-block: 8px; border-radius: 0; }
+.tkf-row-wide .tkf-side { min-width: 0; padding: 0; border-radius: 0; background: none !important; font-size: 12px; font-weight: 750; letter-spacing: .04em; text-transform: uppercase; }
+.tkf-row-wide.is-buy .tkf-side, .tkf-row-wide.is-receive .tkf-side { color: var(--up, #7ff0b4); }
+.tkf-row-wide.is-sell .tkf-side, .tkf-row-wide.is-send .tkf-side { color: var(--down, #ff8b84); }
+.tkf-token { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.tkf-token img, .tkf-token .portfolio-token-fallback { flex: none; width: 32px; height: 32px; border-radius: 50%; }
+.tkf-token > span { display: grid; gap: 1px; min-width: 0; }
+.tkf-token strong { overflow: hidden; color: var(--text); font-size: 14.5px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.tkf-token small { overflow: hidden; color: var(--text-3); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.tkf-row-wide .tkf-value { color: var(--text); font-size: 14.5px; font-weight: 700; }
+.tkf-wallet { display: grid; gap: 1px; min-width: 0; color: var(--text); text-decoration: none; }
+.tkf-wallet strong { overflow: hidden; font-size: 13.5px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; text-decoration: underline; text-decoration-color: var(--line-strong); text-decoration-style: dotted; text-underline-offset: 3px; }
+.tkf-wallet small { color: var(--text-3); font-size: 11.5px; }
+.tkf-wallet:hover strong, .tkf-wallet:focus-visible strong { color: var(--mint); text-decoration-color: var(--mint); }
+.tkf-wallet:hover small { color: var(--mint); }
+.tkf-row-wide .tkf-time { display: grid; gap: 1px; min-width: 0; color: var(--text-2); font-size: 13px; white-space: nowrap; }
+.tkf-row-wide .tkf-time small { overflow: hidden; color: var(--text-3); font-size: 11.5px; text-overflow: ellipsis; }
+.tkf-row-wide .tkf-actions { justify-content: flex-end; }

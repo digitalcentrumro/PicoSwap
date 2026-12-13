@@ -1,0 +1,197 @@
+/* ==========================================================================
+   Portfolio and Tracker on phones: full screen, no panels (same language as the tab bar, Swap and Launches).
+   Edge to edge, sections split by thin lines; active choices are mint text with a short mint light line;
+   no frames, pills or boxes behind buttons. Desktop is untouched.
+   ========================================================================== */
+@media (max-width: 760px) {
+  .page-wrap:has(> .pf-page), .page-wrap:has(> .tk-page) { padding: 0 0 28px; }
+  /* Section switch (Portfolio / Tracker, Earn's sections…): text tabs, edge to edge. */
+  .app-shell .sub-nav, .app-shell .sub-nav.is-centered {
+    display: flex;
+    gap: 24px;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0 16px;
+    border-radius: 0;
+    background: none;
+    box-shadow: inset 0 -1px 0 var(--line);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .app-shell .sub-nav > button { min-height: 50px; padding: 0; border-radius: 0; background: none; box-shadow: none; color: var(--text-3); font-size: 16px; font-weight: 700; }
+  .app-shell .sub-nav > button:is([aria-pressed='true'], [aria-selected='true'], [aria-current]) { background: none; box-shadow: none; color: var(--mint); }
+  .app-shell .sub-nav > button:is([aria-pressed='true'], [aria-selected='true'], [aria-current])::after { content: ''; position: absolute; bottom: 0; left: 50%; width: 30px; height: 2px; margin-left: -15px; border-radius: 2px 2px 0 0; background: var(--mint); box-shadow: 0 0 12px var(--mint-glow); }
+
+  /* ---------- Heading + lookup: one short line, then a flat field ---------- */
+  :is(.pf-page, .tk-page) .pf-head { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; margin: 0; padding: 14px 16px 0; }
+  :is(.pf-page, .tk-page) .pf-head .eyebrow { margin: 0; font-size: 11px; }
+  :is(.pf-page, .tk-page) .pf-head h1 { font-size: 24px; letter-spacing: -.03em; }
+  :is(.pf-page, .tk-page) .pf-head p { display: none; }
+  
+  
+  
+  
+
+  /* ---------- Portfolio: no frame ---------- */
+  .pf-frame, .pf-frame-empty { margin: 0; padding: 0; border-radius: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .pf-frame::before, .pf-frame::after { content: none; }
+  .pf-frame > .pf-summary { display: grid; gap: 14px; padding: 18px 16px; border-radius: 0; background: none; box-shadow: inset 0 -1px 0 var(--line); }
+  /* Wallets: text tabs. */
+  
+  
+  
+  .pf-total { font-size: 38px; }
+  .pf-change { padding: 0; border-radius: 0; background: none !important; box-shadow: none; font-weight: 700; }
+  .pf-pnl { gap: 0; margin: 0; padding: 0; border-radius: 0; background: none; box-shadow: none; }
+  .pf-pnl > div { padding: 10px 0; border-radius: 0; background: none; box-shadow: inset 0 -1px 0 var(--line); }
+  
+  
+
+  /* Holdings: search and Hide small on flat lines; tokens as a list split by lines. */
+  .pf-holdings { padding: 0; }
+  .pf-holdings-head { display: grid; gap: 6px; padding: 18px 16px 6px; }
+  .pf-holdings-tools { display: flex; align-items: center; gap: 16px; }
+  .pf-search { flex: 1 1 auto; min-width: 0; padding: 0; border-radius: 0; background: none; box-shadow: inset 0 -1px 0 var(--line-strong); }
+  .pf-search:focus-within { box-shadow: inset 0 -1px 0 var(--mint); }
+  .pf-search input { min-height: 42px; padding: 0; background: none; box-shadow: none; }
+  .pf-list { margin: 0; padding: 0; list-style: none; }
+  .pf-item { box-shadow: inset 0 -1px 0 var(--line); }
+  .pf-item-main { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; padding: 14px 16px 4px; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; }
+  .pf-item-main:active { background: color-mix(in oklab, var(--text) 4%, transparent); }
+  .pf-item-main > img, .pf-item-main > .portfolio-token-fallback { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
+  .pf-item-name { display: grid; min-width: 0; }
+  .pf-item-name strong { overflow: hidden; font-size: 15.5px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+  .pf-item-name small { overflow: hidden; color: var(--text-3); font-size: 12.5px; text-overflow: ellipsis; white-space: nowrap; }
+  .pf-item-value { display: grid; justify-items: end; }
+  .pf-item-value strong { font-size: 15.5px; font-weight: 700; }
+  .pf-item-value small { font-size: 12.5px; font-weight: 650; }
+  .pf-item-meta { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 0 16px 14px 64px; color: var(--text-3); font-size: 12.5px; }
+  .pf-item.is-open .pf-item-meta { padding-bottom: 6px; }
+  /* Actions under an opened token: mint text, no buttons boxes. */
+  .pf-item-actions { padding: 0 16px 12px 64px; animation: pf-open 200ms var(--ease-out) both; }
+  @keyframes pf-open { from { opacity: 0; transform: translateY(-4px); } }
+  .app-shell .pf-item-actions .pf-row-actions { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+  .app-shell .pf-item-actions .secondary-button { min-height: 36px; padding: 0; border-radius: 0; background: none; box-shadow: none; color: var(--mint); font-size: 14px; font-weight: 700; }
+  .app-shell .pf-item-actions .secondary-button:disabled { color: var(--text-3); opacity: .6; }
+  .app-shell .pf-item-actions .secondary-button svg { width: 16px; height: 16px; }
+
+  /* Signed out: an open invitation, no card. */
+  .pf-frame-empty .pf-empty { padding: 36px 16px 28px; border-radius: 0; background: none; box-shadow: none; }
+  .pf-empty-icon { background: none; box-shadow: none; color: var(--mint); }
+  .pf-empty-points li { border-radius: 0; background: none; box-shadow: inset 0 -1px 0 var(--line); }
+
+  /* ---------- Tracker ---------- */
+  .tk-frame { margin: 0; padding: 0; border-radius: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .tk-frame::before, .tk-frame::after { content: none; }
+  /* Follow: flat fields on lines, Follow as the one mint button. */
+  .tk-follow { display: grid; gap: 0; margin: 0; padding: 4px 16px 16px; border-radius: 0; background: none; box-shadow: inset 0 -1px 0 var(--line); }
+  .tk-follow > svg { display: none; }
+  .tk-follow input { min-height: 48px; padding: 0; border-radius: 0; background: none; box-shadow: inset 0 -1px 0 var(--line-strong); font-size: 15px; }
+  .tk-follow input:focus { box-shadow: inset 0 -1px 0 var(--mint); }
+  .tk-follow .primary-button { margin-top: 14px; min-height: 50px; border-radius: 16px; }
+  .tk-layout { display: block; gap: 0; }
+  .tk-panel { margin: 0; padding: 18px 16px; border-radius: 0; background: none; box-shadow: inset 0 -1px 0 var(--line); }
+  .tk-panel-head { gap: 10px; }
+  .app-shell .tk-filter { gap: 20px; padding: 0; border-radius: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .app-shell .tk-filter > button { min-height: 38px; padding: 0; border-radius: 0; background: none; box-shadow: none; color: var(--text-3); font-weight: 700; }
+  .app-shell .tk-filter > button[aria-pressed='true'] { background: none; box-shadow: none; color: var(--text); }
+  .app-shell .tk-filter > button[aria-pressed='true']::after { bottom: 0; width: 20px; height: 2px; margin-left: -10px; border-radius: 2px 2px 0 0; background: var(--mint); box-shadow: 0 0 10px var(--mint-glow); }
+  /* Feed rows: lines, side as coloured text, Trade as mint text. */
+  .tk-feed-list { gap: 0; }
+  .tkf-row { padding: 14px 0; border-radius: 0; background: none; box-shadow: inset 0 -1px 0 var(--line); }
+  .tkf-side { padding: 0; background: none; box-shadow: none; }
+  .app-shell .tkf-trade { min-height: 34px; padding: 0; border-radius: 0; background: none; box-shadow: none; color: var(--mint); font-weight: 700; }
+  .app-shell .tkf-icon { background: none; box-shadow: none; }
+  .tk-preview-note .chip { background: none; box-shadow: none; padding: 0; color: var(--mint); }
+  .tk-chip, .tk-alerts-count { background: none; box-shadow: none; padding: 0; }
+  .tk-notify-actions .chip, .tk-notify-actions button:not(.primary-button) { border-radius: 0; background: none; box-shadow: none; }
+
+  /* ---------- Fixes for the shared desktop rules (stronger selectors) ---------- */
+  
+  
+  .pf-frame > .pf-summary { background: none; box-shadow: inset 0 -1px 0 var(--line); }
+  .pf-frame > .pf-summary::before { content: none; }
+  .pf-frame .pf-pnl div { padding: 10px 0; }
+  .pf-switch span, .pf-switch { white-space: nowrap; }
+  .pf-frame > .pf-holdings { padding: 0; border-top: 0; border-radius: 0; }
+  .pf-holdings-tools { flex-wrap: nowrap; }
+  .pf-holdings-head { padding-inline: 16px; }
+  .app-shell .pf-item-actions .pf-row-actions { justify-content: flex-start; }
+
+  .tk-frame > .tk-follow { display: grid; gap: 0; margin: 0; padding: 4px 16px 16px; border-radius: 0; background: none; box-shadow: inset 0 -1px 0 var(--line); }
+  .tk-frame > .tk-follow:focus-within { box-shadow: inset 0 -1px 0 var(--line); }
+  .tk-frame > .tk-follow svg { display: none; }
+  .tk-frame > .tk-follow input, .tk-frame .tk-follow-label { min-height: 48px; padding: 0; border: 0 !important; border-radius: 0 !important; background: none; box-shadow: inset 0 -1px 0 var(--line-strong) !important; }
+  .tk-frame > .tk-follow input:focus { box-shadow: inset 0 -1px 0 var(--mint) !important; }
+  .tk-frame .tk-follow-label { max-width: none; }
+  .tk-frame > .tk-follow .primary-button { margin-top: 14px; min-height: 50px; border-radius: 16px; }
+  .tk-frame > .tk-follow + .tk-layout { border-top: 0; }
+  .tk-frame .tk-panel { padding: 18px 16px; box-shadow: inset 0 -1px 0 var(--line); }
+  /* BUY / SELL / IN: coloured text, no pill. */
+  .tkf-side, .tkf-row.is-buy .tkf-side, .tkf-row.is-sell .tkf-side { min-width: 0; padding: 0; border-radius: 0; background: none; }
+  .tk-frame .tk-following .tk-count { padding: 0; border-radius: 0; background: none; }
+  /* Notification channels: a dot and a name, no pills. */
+  .tk-notify-status { gap: 6px 18px; }
+  .tk-notify-status li { padding: 0; border-radius: 0; background: none; box-shadow: none; }
+  .pf-frame .pf-empty::before { content: none; }
+  .pf-frame-empty { overflow: visible; }
+
+  /* ---------- No page titles on phones: the tabs already say where you are ---------- */
+  :is(.pf-page, .tk-page) > .pf-head { display: none; }
+  /* Portfolio lookup: a search icon on the tab row, opening a small sheet. */
+  .pf-page { position: relative; }
+  
+  
+  
+  .pf-frame > .pf-summary { padding-top: 12px; }
+
+  /* ---------- Tracker, minimal ---------- */
+  /* Follow: one address line with "Follow" at its end; the name field shows once an address is typed. */
+  .tk-frame > .tk-follow { grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding: 2px 16px 0; }
+  .tk-frame > .tk-follow input, .tk-frame .tk-follow-label { box-shadow: none !important; }
+  .tk-frame .tk-follow-address { grid-column: 1; grid-row: 1; }
+  .tk-frame > .tk-follow .primary-button { grid-column: 2; grid-row: 1; margin: 0; min-height: 50px; padding: 0 0 0 14px; border-radius: 0; background: none; box-shadow: none; color: var(--mint); font-size: 15px; font-weight: 700; }
+  .tk-frame .tk-follow-label { display: none; grid-column: 1 / -1; box-shadow: inset 0 1px 0 var(--line) !important; }
+  .tk-frame > .tk-follow:has(.tk-follow-address:not(:placeholder-shown)) .tk-follow-label { display: block; }
+  /* Live feed: title and filters on one line, no description. */
+  .tk-feed .tk-panel-head { display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; }
+  .tk-feed .tkf-title span { display: none; }
+  .tk-feed .tkf-title h2 { font-size: 17px; }
+  .tk-frame .tk-feed-list li, .tk-frame .tk-feed-list li:hover { margin: 0; padding: 13px 0; border-radius: 0; background: none; box-shadow: inset 0 -1px 0 var(--line); }
+  .tk-frame .tk-feed-list li + li, .tk-frame .tk-feed-list li:hover + li { box-shadow: inset 0 -1px 0 var(--line); }
+  /* Signed out / nothing yet: one short line instead of example rows. */
+  .tk-preview > ul, .tk-preview-note .chip { display: none; }
+  .tk-preview-note { position: static; display: grid; gap: 4px; padding: 16px 0 6px; text-align: left; background: none; }
+  /* Pages: plain text. */
+  .app-shell .tk-pager button { min-height: 40px; padding: 0; border-radius: 0; background: none; box-shadow: none; color: var(--mint); font-weight: 700; }
+  .app-shell .tk-pager button:disabled { color: var(--text-3); opacity: .5; }
+  .tk-pager { justify-content: space-between; padding: 12px 0 0; }
+  /* Following: rows on lines, no cards. */
+  .tk-frame .tk-wallets { gap: 0; }
+  .tk-frame .tk-wallets li, .tk-frame .tk-wallets li:hover { padding: 10px 0; border-radius: 0; background: none; box-shadow: inset 0 -1px 0 var(--line); }
+  .tk-limit-note, .tk-muted { font-size: 12.5px; }
+  /* Notifications: title, status, and the action as mint text. */
+  .tk-notify-card .tk-panel-head > div > span, .tk-notify-status { display: none; }
+  .tk-alerts-count, .tk-alerts-count.is-on { padding: 0; border-radius: 0; background: none; box-shadow: none; font-size: 12.5px; }
+  .tk-notify-actions { margin-top: 2px; }
+  .app-shell .tk-notify-actions .primary-button { justify-self: start; min-height: 36px; padding: 0; border-radius: 0; background: none; box-shadow: none; color: var(--mint); font-size: 14px; font-weight: 700; }
+  .tk-preview-note, .tk-preview-note strong { justify-items: start; text-align: left; }
+  .tk-frame .tk-side-col, .tk-side-col { border: 0; border-radius: 0; background: none; box-shadow: none; }
+
+  /* ---------- Tracker: Following and Notifications on the tab row ---------- */
+  .tk-page { position: relative; }
+  .tk-top-actions { position: absolute; top: -50px; right: 8px; z-index: 3; display: flex; align-items: center; height: 50px; }
+  .tk-top-actions button { display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 8px; border: 0; background: none; color: var(--text-2); font: 700 14px var(--sans); cursor: pointer; }
+  .tk-top-actions button:active { color: var(--mint); }
+  .tk-top-actions svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .tk-top-following .num { color: var(--text); }
+}
+
+/* The page-name row of Portfolio and Tracker (separate pages since 26 Nov): phones only. It keeps the
+   50px row the page's own controls sit on, with the name in plain text (no tabs). */
+.app-shell .page-title-row { display: none; }
+@media (max-width: 760px) {
+  .app-shell .page-title-row { display: flex; align-items: center; min-height: 50px; }
+  .app-shell .page-title-row h1 { margin: 0; color: var(--text); font-size: 17px; font-weight: 700; letter-spacing: -.02em; }
+}

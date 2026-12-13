@@ -1,0 +1,173 @@
+/* ==========================================================================
+   Watchlist: like Portfolio without its dock. Title row, the add form (chain on its own centred row, the address
+   underneath, as in Token alerts), then the tokens as lines split by hairlines. Actions are icon + word; the only
+   filled shape is the mint Add.
+   ========================================================================== */
+.wl-page { display: grid; align-content: start; width: 100%; }
+.wl-head { display: flex; align-items: center; min-height: 58px; box-shadow: inset 0 -1px 0 var(--line); }
+.app-shell .page-wrap .wl-head h1 { display: inline-flex; align-items: baseline; gap: 10px; margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; }
+.wl-head h1 .num { color: var(--text-3); font-size: 14px; font-weight: 600; }
+.wl-head { gap: 6px 14px; flex-wrap: wrap; }
+.wl-head p { margin: 0; color: var(--text-3); font-size: 13.5px; line-height: 1.4; }
+
+/* ---------- Lists: one word per list (the open one in mint over a 2px line), its actions on the right ---------- */
+.wl-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 20px; min-height: 52px; box-shadow: inset 0 -1px 0 var(--line); }
+.wl-tabs { display: flex; align-items: stretch; gap: 22px; min-width: 0; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.wl-tabs::-webkit-scrollbar { display: none; }
+.app-shell .wl-tabs > button {
+  display: inline-flex; flex: 0 0 auto; align-items: center; gap: 6px; min-height: 52px; padding: 0; border: 0; border-radius: 0; background: none;
+  border-bottom: 2px solid transparent; box-shadow: none; color: var(--text-2); font: inherit; font-size: 14px; font-weight: 600; white-space: nowrap; cursor: pointer;
+  transition: color var(--t-fast), border-color var(--t-fast);
+}
+.app-shell .wl-tabs > button .num { color: var(--text-3); font-size: 12px; font-weight: 600; }
+.app-shell .wl-tabs > button:hover { color: var(--text); }
+.app-shell .wl-tabs > button[aria-selected='true'] { border-bottom-color: var(--mint); color: var(--mint); }
+.app-shell .wl-tabs > button.wl-new { color: var(--text-3); }
+.app-shell .wl-tabs > button.wl-new:hover { color: var(--mint); }
+.wl-tabs svg { width: 16px; height: 16px; }
+.app-shell .wl-tabs > .wl-rename {
+  flex: 0 0 auto; width: 160px; min-height: 0; margin: 12px 0; padding: 4px 0; border: 0 !important; border-bottom: 1px solid var(--mint) !important;
+  border-radius: 0; background: none; box-shadow: none; color: var(--text); font: inherit; font-size: 14px; font-weight: 600; outline: 0;
+}
+.wl-shared-name { display: inline-flex; align-items: center; gap: 8px; min-height: 52px; color: var(--text); font-size: 14px; font-weight: 650; }
+.wl-shared-name svg { width: 16px; height: 16px; color: var(--mint); }
+.wl-bar-actions { display: flex; align-items: center; gap: 18px; }
+.wl-confirm { color: var(--text-2); font-size: 13.5px; }
+.app-shell .wl-act.wl-quiet { color: var(--text-3); }
+.app-shell .wl-act.wl-quiet:hover { color: var(--text); }
+.app-shell .wl-act.wl-danger { color: var(--down); }
+
+/* ---------- Launches: the bare star on each token row (filled mint once it's on the open list) ---------- */
+
+
+
+
+
+
+
+
+/* ---------- Add ---------- */
+.wl-add { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; width: min(100%, 420px); margin: 28px auto 32px; }
+
+
+
+
+
+.wl-add > input {
+  width: 100%; min-height: 44px; padding: 0; border: 0 !important; border-bottom: 1px solid var(--line-strong) !important; border-radius: 0; background: transparent; box-shadow: none;
+  color: var(--text); font: 500 13px var(--mono, ui-monospace, monospace); text-align: center; outline: 0;
+}
+.wl-add > input:focus { border-bottom-color: var(--mint) !important; }
+.wl-add > input::placeholder { color: var(--text-3); font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+.wl-add > .primary-button { gap: 8px; width: 100%; min-height: 44px; margin-top: 10px; }
+.wl-add > .primary-button svg { width: 16px; height: 16px; }
+
+/* ---------- Token mark: logo with its chain at the corner ---------- */
+.wl-mark { position: relative; flex: 0 0 auto; width: 32px; height: 32px; }
+.wl-logo { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
+.wl-logo-fallback { display: grid; place-items: center; color: var(--text-2); font-size: 13px; font-weight: 700; box-shadow: inset 0 0 0 1px var(--line-strong); }
+.wl-mark .wl-mark-chain { position: absolute; right: -3px; bottom: -3px; width: 14px; height: 14px; border-radius: 50%; box-shadow: 0 0 0 2px var(--bg); }
+.wl-name { display: grid; min-width: 0; }
+.wl-name strong { overflow: hidden; font-size: 14.5px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.wl-name small { overflow: hidden; color: var(--text-3); font-size: 12.5px; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------- Desktop: a plain table, rows split by hairlines ---------- */
+.wl-scroll { overflow-x: auto; }
+.wl-table { width: 100%; border-collapse: separate; border-spacing: 0; }
+.wl-table .wl-flow, .wl-meta dd { font-variant-numeric: tabular-nums; }
+.wl-slash { margin: 0 3px; color: var(--text-3); }
+.wl-table th { position: static; padding: 0 12px 10px; border-bottom: 1px solid var(--line); background: none; box-shadow: none; color: var(--text-3); font-size: 12px; font-weight: 600; text-align: left; }
+.wl-table td { padding: 12px; border-bottom: 1px solid var(--line); background: none; box-shadow: none; vertical-align: middle; font-size: 14px; }
+.wl-table :is(th, td).num { text-align: right; white-space: nowrap; }
+.wl-table :is(th, td):first-child { padding-left: 0; }
+.wl-table :is(th, td):last-child { padding-right: 0; }
+.wl-token { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.wl-actions-td { width: 1%; white-space: nowrap; }
+.wl-actions { display: flex; align-items: center; justify-content: flex-end; gap: 4px 18px; }
+.app-shell .wl-act {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none;
+  color: var(--mint); font: inherit; font-size: 13.5px; font-weight: 650; cursor: pointer; transition: color var(--t-fast);
+}
+.app-shell .wl-act svg { width: 16px; height: 16px; }
+.app-shell .wl-act:not(:disabled):hover { color: var(--mint-strong); }
+.app-shell .wl-act:disabled { color: var(--text-3); opacity: .55; cursor: not-allowed; }
+.app-shell .wl-act.wl-remove { color: var(--text-3); }
+.app-shell .wl-act.wl-remove:hover { color: var(--down); }
+
+/* ---------- Empty ---------- */
+.wl-empty { display: grid; justify-items: center; gap: 6px; padding: 48px 16px; color: var(--text-3); font-size: 13.5px; text-align: center; }
+.wl-empty svg { width: 28px; height: 28px; margin-bottom: 6px; color: var(--mint); }
+.wl-empty strong { color: var(--text); font-size: 15px; font-weight: 650; }
+.wl-locked { padding-top: clamp(56px, 12vh, 120px); }
+.wl-locked .primary-button { min-height: 44px; margin-top: 14px; padding: 0 28px; }
+
+/* ---------- Phones (and the loading rows): a list; tapping a token shows its actions under it ---------- */
+.wl-list { margin: 0; padding: 0; list-style: none; }
+.wl-item { box-shadow: inset 0 -1px 0 var(--line); }
+.wl-item > .skeleton { display: block; margin: 14px 0; }
+.wl-meta { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 0; padding: 0 16px 12px 60px; color: var(--text-2); font-size: 12.5px; }
+.wl-meta div { display: inline-flex; gap: 4px; }
+.wl-meta dt { color: var(--text-3); }
+.wl-meta dd { margin: 0; }
+.wl-item.is-open .wl-meta { padding-bottom: 4px; }
+.wl-item-main { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; padding: 14px 16px 6px;border: 0; border-radius: 0; background: none; box-shadow: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.wl-item-main:active { background: color-mix(in oklab, var(--text) 4%, transparent); }
+.wl-nums { display: grid; justify-items: end; }
+.wl-nums strong { font-size: 15px; font-weight: 700; }
+.wl-nums small { color: var(--text-3); font-size: 12.5px; font-weight: 650; }
+.wl-nums small.positive { color: var(--up); }
+.wl-nums small.negative { color: var(--down); }
+.wl-item-actions { padding: 0 16px 12px 60px; }
+.wl-item-actions .wl-actions { justify-content: flex-start; flex-wrap: wrap; gap: 4px 22px; }
+.app-shell .wl-item-actions .wl-act { min-height: 36px; font-size: 14px; }
+
+/* Swipe a token left: the row slides over and Remove (red icon + word, no box) shows in the space it leaves. JS sets
+   --swipe (px) and --swipe-p (0..1) while the finger drags; the row then settles open (-96px) or closed. */
+.wl-swipe { position: relative; overflow: hidden; touch-action: pan-y; }
+.wl-swipe-face { transform: translateX(var(--swipe, 0px)); transition: transform var(--t-fast) var(--ease-out); }
+.wl-swipe-remove {
+  position: absolute; inset: 0 0 1px auto; display: grid; place-content: center; justify-items: center; gap: 4px; width: 96px; padding: 0;
+  border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--down); font: inherit; font-size: 13px; font-weight: 650;
+  opacity: var(--swipe-p, 0); pointer-events: none; cursor: pointer; transition: opacity var(--t-fast) var(--ease-out);
+}
+.wl-swipe-remove svg { width: 20px; height: 20px; }
+.wl-swipe.is-swiped .wl-swipe-remove { pointer-events: auto; }
+.wl-swipe.is-dragging .wl-swipe-face, .wl-swipe.is-dragging .wl-swipe-remove { transition: none; }
+@media (prefers-reduced-motion: reduce) { .wl-swipe-face, .wl-swipe-remove { transition: none; } }
+
+/* The desktop frame: the page fills the stage (no dock), with the stage's padding. */
+@media (min-width: 861px) {
+  :root[data-desk='deck'] .page-wrap[data-floor='watchlist'] { padding: 0 0 48px; }
+  :root[data-desk='deck'] .wl-page { min-height: calc(100dvh - var(--header-h) - var(--ring-bottom, 0px)); padding: 0 32px; }
+  :root[data-desk='deck'] .app-shell .page-wrap .wl-head h1 { font-size: 17px; }
+}
+@media (max-width: 760px) {
+  /* The list runs edge to edge and sets its own 16px; the page's padding doubled it (title at 32px). */
+  .page-wrap:has(> .wl-page) { padding-inline: 0; }
+  .wl-head { min-height: 0; padding: 14px 16px 12px; }
+  .app-shell .page-wrap .wl-head h1 { font-size: 24px; letter-spacing: -.03em; }
+  .wl-bar { padding: 0 16px; }
+  .wl-bar-actions { gap: 16px; }
+  .wl-add { width: auto; margin: 18px 16px 22px; }
+  .wl-list .wl-item > .skeleton { margin: 14px 16px; }
+}
+
+/* At the level's list limit (Bronze 1 … Diamond 10): the + dims; tapping it says what the next level gives. */
+.wl-new.is-limit { color: var(--text-3); }
+
+/* Paste a token address to add (owner, 4 Dec 2026): the Swap ticket's paste row as a quiet line with a hairline under
+   it, no box. The network list opens under it. */
+.wl-paste { display: block; width: min(100%, 520px); }
+.wl-paste .ptk-bar { height: 52px; padding: 0 4px; border-radius: 0; background: none; box-shadow: inset 0 -1px 0 var(--line-strong); backdrop-filter: none; }
+.wl-paste .ptk-bar:focus-within { box-shadow: inset 0 -1px 0 var(--mint); }
+.wl-paste .ptk-note { left: 4px; }
+.wl-paste .ptk-bar input { font-size: 15px; }
+
+/* Header row (owner, 4 Dec 2026): "Watchlist" left, the paste field centred, the description on the right. Phones keep
+   the stacked layout. */
+@media (min-width: 761px) {
+  .wl-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, auto) minmax(0, 1fr); align-items: center; column-gap: 24px; }
+  .wl-head > h1 { justify-self: start; }
+  .wl-head > p { grid-column: 3; justify-self: end; text-align: right; }
+  .wl-head > .wl-paste { grid-column: 2; width: min(520px, 40vw); margin: 0; }
+}

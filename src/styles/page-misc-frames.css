@@ -1,0 +1,59 @@
+/* ==========================================================================
+   Payouts and PicoSafety — the same glass frame as the rest of the app (Status
+   has its own open layout in page-status.css).
+   Loaded last; overrides the separate cards in the older page stylesheets.
+   ========================================================================== */
+
+.picosafety-page .signal-result {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  border: 0;
+  border-radius: 32px;
+  background: linear-gradient(180deg, color-mix(in oklab, var(--bg-raised) 92%, transparent), color-mix(in oklab, var(--bg-raised) 78%, var(--bg)));
+  box-shadow: var(--shadow-card), inset 0 0 0 1px var(--line-strong);
+  -webkit-backdrop-filter: blur(20px) saturate(1.3);
+  backdrop-filter: blur(20px) saturate(1.3);
+}
+
+
+/* ---------- Payouts ---------- */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ---------- PicoSafety ---------- */
+.picosafety-page { width: min(100%, 1200px); }
+.picosafety-page .signal-result { padding: clamp(22px, 3vw, 38px); }
+/* One background for the whole page (owner, 26 Nov): the report used to paint a mint glow from its top-left corner,
+   so the "Check another token" row above it looked darker. */
+.picosafety-page .signal-result::before { content: none; }
+
+@media (max-width: 760px) {
+  .picosafety-page .signal-result { border-radius: 24px; }
+  
+  
+}
+
+/* ---------- Page not found ---------- */
+.nf { display: grid; grid-template-rows: auto 1fr; justify-items: center; min-height: 100svh; padding: 28px var(--gutter) 64px; }
+.nf > .brand { justify-self: start; }
+.nf-body { display: grid; align-content: center; justify-items: center; gap: 14px; max-width: 560px; text-align: center; animation: rise-in 520ms var(--ease-out) backwards; }
+.nf-code { font-size: clamp(96px, 20vw, 200px); font-weight: 650; letter-spacing: -.07em; line-height: .9; }
+.nf-body h1 { font-size: clamp(26px, 4vw, 40px); letter-spacing: -.04em; }
+.nf-body > p:not(.nf-code) { color: var(--text-2); font-size: 16px; }
+.nf-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 12px; }
+.nf-actions > * { min-height: 48px; padding: 0 26px; font-size: 15px; }
+
+/* PicoSafety: token links sit above the logo and name */
+.picosafety-page .signal-identity > .signal-share-links { margin-bottom: 14px; }

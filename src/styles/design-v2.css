@@ -1,0 +1,91 @@
+/* ==========================================================================
+   Design v2 (2 Dec 2026). See DESIGN.md.
+
+   One file, loaded last (global.css), so the whole pass can be judged and rolled back by removing one @import.
+   What it does:
+     1. Type: Geist for the interface (crisper, calmer than Instrument Sans at small sizes); Instrument Sans stays
+        on the picoswap.xyz wordmark only. Tighter, consistent scale; weights 450 / 550 / 650, no 700–800 shouting.
+     2. Colour: a neutral ink canvas instead of the green-washed one. Mint stays the only accent, so it means
+        something again (main action, active item, live). Lines are neutral hairlines.
+     3. Numbers: tabular figures everywhere data is shown, big prices toned down (they were 80px and shouted).
+   ========================================================================== */
+
+:root {
+  --sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --wordmark: 'Instrument Sans', 'Geist', ui-sans-serif, system-ui, sans-serif;
+
+  /* Ink, not green: the canvas and its two layers. */
+  --bg: #0a0b0b;
+  --bg-raised: #111312;
+  --bg-raised-2: #171a19;
+  --bg-inset: #0d0f0e;
+  --glass: rgb(17 19 18 / 78%);
+  --line: rgb(255 255 255 / 6.5%);
+  --line-strong: rgb(255 255 255 / 11.5%);
+  --highlight: rgb(255 255 255 / 4%);
+
+  --text: #f3f5f4;
+  --text-2: #a4aba8;
+  --text-3: #707875;
+
+  /* Up/down a touch less neon: easier to read in long tables. */
+  --up: #5fe3a1;
+  --down: #ff7a73;
+
+  /* Type scale (use these in new work). */
+  --fs-11: 11px;
+  --fs-12: 12px;
+  --fs-13: 13px;
+  --fs-14: 14px;
+  --fs-16: 16px;
+  --fs-20: 20px;
+  --fs-28: 28px;
+  --fs-40: 40px;
+  --track-tight: -.02em;
+  --track-display: -.04em;
+}
+
+:root[data-theme='light'] {
+  --bg: #f6f7f6;
+  --bg-raised: #ffffff;
+  --bg-raised-2: #f1f3f2;
+  --bg-inset: #eceeed;
+  --glass: rgb(255 255 255 / 80%);
+  --line: rgb(10 20 15 / 8%);
+  --line-strong: rgb(10 20 15 / 14%);
+  --text: #0c0f0d;
+  --text-2: #4b524f;
+  --text-3: #626a66;
+}
+
+html { font-family: var(--sans); }
+body { font-feature-settings: 'cv11', 'ss03'; letter-spacing: -.003em; }
+
+/* The wordmark keeps its own face: the logo doesn't change. */
+.brand, .footer-logo, .boot-shell .brand { font-family: var(--wordmark); }
+
+/* Calmer headings: Geist is wider than Instrument Sans, so the very tight tracking that suited it now crowds letters. */
+h1, h2, h3 { letter-spacing: var(--track-tight); }
+.page-heading h1 { letter-spacing: var(--track-display); font-weight: 600; }
+
+
+/* Data reads as data. */
+td, th, output, .num, [class*='price'], [class*='-px'], [class*='value'], [class*='amount'] { font-variant-numeric: tabular-nums; }
+
+/* The ambient aurora behind every page was the main source of the "green haze": quieter and neutral now. */
+body::before {
+  background:
+    radial-gradient(40vmax 26vmax at 50% -4%, rgb(164 242 202 / 6%), transparent 70%),
+    radial-gradient(30vmax 24vmax at 96% 20%, rgb(120 160 255 / 3.5%), transparent 70%);
+}
+
+/* ---------- Terminal: calmer numbers (desktop) ----------
+   The Swap and Runners stage led with an 72–80px price; it shouted over the ticket. A trading screen reads better when
+   the price is large but not the loudest thing on it. */
+@media (min-width: 861px) {
+  :root[data-desk='deck'] .sh-market .sh-price { font-size: clamp(40px, 3.4vw, 56px); font-weight: 600; letter-spacing: -.045em; }
+  :root[data-desk='deck'] .sh-market .sh-token h2 { font-weight: 600; }
+  :root[data-desk='deck'] .sh-market .sh-change { font-size: 15px; font-weight: 600; }
+  /* Uppercase labels: quieter, so the numbers under them lead. */
+  :root[data-desk='deck'] .eyebrow { font-weight: 600; letter-spacing: .1em; }
+}

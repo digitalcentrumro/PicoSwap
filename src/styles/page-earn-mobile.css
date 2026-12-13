@@ -1,0 +1,231 @@
+/* ==========================================================================
+   Earn on phones: full screen, no panels (same language as the tab bar, Swap, Launches, Portfolio).
+   Edge to edge, sections split by thin lines; tabs are text with the mint light line; no frames, tiles,
+   pills or boxed fields. No page title (the menu already says Earn). Desktop is untouched.
+   ========================================================================== */
+@media (max-width: 760px) {
+  .page-wrap:has(> .earn-page), .page-wrap:has(> .earn-tabs-top) { padding: 0; }
+  
+
+  /* ---------- Tabs: text, edge to edge, swipe sideways when they don't fit ---------- */
+  .app-shell :is(.earn-tabs, .earn-tabs-top) {
+    display: flex;
+    gap: 22px;
+    width: 100%;
+    margin: 0;
+    padding: 0 16px;
+    overflow-x: auto;
+    border-radius: 0;
+    background: none;
+    box-shadow: inset 0 -1px 0 var(--line);
+    scrollbar-width: none;
+    -webkit-mask: linear-gradient(90deg, #000 calc(100% - 36px), transparent);
+    mask: linear-gradient(90deg, #000 calc(100% - 36px), transparent);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .app-shell :is(.earn-tabs, .earn-tabs-top)::-webkit-scrollbar { display: none; }
+  .app-shell :is(.earn-tabs, .earn-tabs-top) > button { position: relative; flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 50px; padding: 0; border-radius: 0; background: none; box-shadow: none; color: var(--text-3); }
+  .app-shell :is(.earn-tabs, .earn-tabs-top) > button span { font-size: 15.5px; font-weight: 700; white-space: nowrap; }
+  .app-shell :is(.earn-tabs, .earn-tabs-top) > button small { display: none; }
+  .app-shell :is(.earn-tabs, .earn-tabs-top) > button[aria-pressed='true'] { background: none; box-shadow: none; color: var(--mint); }
+  .app-shell :is(.earn-tabs, .earn-tabs-top) > button[aria-pressed='true']::after { content: ''; position: absolute; bottom: 0; left: 50%; width: 30px; height: 2px; margin-left: -15px; border-radius: 2px 2px 0 0; background: var(--mint); box-shadow: 0 0 12px var(--mint-glow); }
+  
+
+  /* ---------- No frame: sections on lines ---------- */
+  
+  
+  
+  
+  
+  
+
+  /* ---------- Signed out: hero, then terms as rows (no icon tiles) ---------- */
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+  /* Levels: one swipeable row, edge to edge, nothing cut off mid-number. */
+  
+  
+  
+  
+  
+  
+  
+
+  /* Calculator: flat fields on a line. */
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+  /* ---------- Weekly contest ---------- */
+  
+
+  /* ---------- More yield: apps as rows; "Open Kamino ↗" as mint text; assets as plain text ---------- */
+  
+  
+  
+  
+  
+
+  /* ---------- Payouts ---------- */
+  
+
+  /* ---------- Fixes for the signed-in / public-tab frame (stronger selectors) ---------- */
+  
+  
+  
+  
+  
+  
+  /* Payouts filter (All / Rewards / Referrals / Contest): text tabs. */
+  
+  
+  
+  
+  
+  
+  /* Content lines up with the tabs (16px). */
+  
+  /* Rules and Verify sit on the page edge to edge like the rows above them (no inset card). */
+  
+  
+  
+  
+  /* Room after the last tab so it can scroll clear of the fade. */
+  .app-shell :is(.earn-tabs, .earn-tabs-top) { padding-right: 44px; scroll-padding-inline: 16px 44px; }
+
+  /* ===================== Signed-in dashboard ===================== */
+  /* Earnings: a compact 2 × 2 grid instead of four full-width blocks. */
+  
+  
+  
+  
+  
+  
+  
+  /* No box around a tab after tapping it. */
+  .app-shell :is(.earn-tabs, .earn-tabs-top) > button:focus:not(:focus-visible) { outline: none; }
+
+  /* Payout wallet, like the Account sheet's rows:
+       Payouts go to                      Change
+       0x24c0…c45c
+       ● Confirmed · USDC on Base
+     ───────────────────────────────────────────
+       Public on leaderboard              ( o) */
+  
+  
+  
+  
+  
+  
+  
+  
+
+  /* Setting up the Base payout wallet (signed in, no address yet): open section with side padding, the three
+     steps as a short vertical list, the address on an underline and Save as mint text. */
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+  /* No card inside the page: the panel content sits on the page, sections split by lines. */
+  
+  
+  
+  
+  
+  
+
+  /* 30-day / All-time / Payout history: text tabs. */
+  
+  
+  
+  
+  
+  
+
+  /* Leaderboard rows: tight label · value lines, the name in the app font, boost as mint text. */
+  
+  
+  
+  
+  
+  
+
+  /* Pagination: "1–1 of 1 · Previous  Page 1 of 1  Next" as text. */
+  
+  
+  
+  
+
+  /* Level, notes, refresh: text, no chips. */
+  
+  
+  
+
+  /* Referral link: one flat line with Copy as mint text. */
+  
+  
+  
+  
+  
+  
+
+  /* ===================== Signed out: hero and levels ===================== */
+  /* The artwork is its own band above the headline (nothing written over it). */
+  
+  
+  
+  
+  
+  
+  /* Levels: a list (name and who it's for · multiplier), no bars, nothing cut off. */
+  
+  
+  
+  
+  
+  
+  
+}

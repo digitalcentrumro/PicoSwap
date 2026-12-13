@@ -1,0 +1,519 @@
+/* ==========================================================================
+   Centred windows (owner, 26 Nov): every right-edge panel (wallet menu, Sounds, Notifications, Token alerts, report a
+   bug, partner, trading keys, profile, receive) opens centred, like Privy's windows: a 360px
+   card, 24px corners, a soft shadow, the page behind only blurred (3px, no dim), Privy's colours in both themes.
+   INSIDE: no boxes, ever (owner, same day: "I hate panel style / boxed designs… Never again… minimalist, sleek, modern,
+   no panels, no boxes"). Rows are lines split by hairlines, fields are underlines, actions are text; the only filled
+   shape is the main mint action. Fewer words and fewer controls: the app is for newcomers.
+   Desktop only (≥761px); phones keep their bottom sheets. Loaded last, so it wins over the older right-edge sheet rules
+   (dialogs-desktop.css, deck-ring.css).
+   ========================================================================== */
+:root {
+  --pv-bg: hsl(180 14% 5%);
+  --pv-fg: #f8f8f8;
+  --pv-fg-2: #9ba2ae;
+  --pv-fg-3: #7b8491;
+  --pv-line: rgb(255 255 255 / 7%);
+  --pv-accent: hsl(149 75% 80%);
+  --pv-accent-fg: hsl(246 84% 5%);
+  --pv-shadow: 0 8px 36px rgb(55 65 81 / 15%);
+  --pv-font: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+:root[data-theme='light'] {
+  --pv-bg: #ffffff;
+  --pv-fg: #040217;
+  --pv-fg-2: #64668b;
+  --pv-fg-3: #9498b8;
+  --pv-line: rgb(4 2 23 / 8%);
+  --pv-accent: hsl(156 83% 26%);
+  --pv-accent-fg: #ffffff;
+}
+@keyframes pv-in { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+
+/* ---------- Privy's Export wallet window, every screen size: the Copy key / Copy phrase buttons are Privy's own page in
+   a frame, and that page clips them ~13px short of the frame's right edge (Privy's dark loading block showed through,
+   so the buttons looked cut). The frame is widened past that gap and clipped to the buttons' rounded shape. ---------- */
+div:has(> iframe[src*='auth.privy.io'][src*='/embedded-wallets/export']) { overflow: hidden; border-radius: 12px; }
+iframe[src*='auth.privy.io'][src*='/embedded-wallets/export'] { width: calc(100% + 16px); max-width: none; }
+
+/* ---------- Token alerts, every screen size: the chain on its own centred row with its logo, the address field below
+   (owner, 26 Nov). The native select lies invisibly over the row, so tapping opens the system list. ---------- */
+
+
+
+
+
+
+
+
+
+
+
+/* ---------- Sounds, every screen size (phones: inside their bottom sheet): a switch per category; a category opens to
+   its sounds, each with ▶ and its own switch. Lines and text only. ---------- */
+.sound-menu { --snd-fg: var(--text); --snd-fg-2: var(--text-2); --snd-fg-3: var(--text-3); --snd-line: var(--line); --snd-accent: var(--mint); --snd-pad: 20px; }
+.sound-menu-body { padding-bottom: 16px; }
+.sound-menu .snd-line {
+  box-sizing: border-box; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; margin: 0; padding: 12px var(--snd-pad);
+  border: 0; border-bottom: 1px solid var(--snd-line); border-radius: 0; background: none; box-shadow: none; color: var(--snd-fg); font-size: 14px; text-align: left;
+}
+.sound-menu .snd-line strong { color: inherit; font-size: 14px; font-weight: 500; }
+.sound-menu .snd-line small { color: var(--snd-fg-2); font-size: 12px; line-height: 17px; }
+.snd-copy { display: grid; flex: 1; gap: 2px; min-width: 0; text-align: left; }
+.snd-line > input[type='checkbox'] { flex: 0 0 auto; }
+.snd-volume .snd-copy { flex: 0 0 auto; }
+.snd-volume input[type='range'] { flex: 1; width: auto; min-width: 0; height: 20px; min-height: 0 !important; margin: 0; padding: 0 !important; border: 0 !important; border-radius: 0; background: none; box-shadow: none; accent-color: var(--snd-accent); cursor: pointer; }
+.snd-volume b { flex: 0 0 auto; min-width: 38px; color: var(--snd-fg-2); font-size: 13px; font-weight: 500; text-align: right; }
+.sound-menu .snd-toggle { min-height: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: inherit; font: inherit; cursor: pointer; }
+.snd-toggle strong { display: inline-flex; align-items: center; gap: 4px; }
+.sound-menu .snd-chevron { flex: 0 0 auto; width: 14px; height: 14px; fill: none; stroke: var(--snd-fg-3); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 200ms var(--ease-out); }
+.snd-group.is-open .snd-chevron { transform: rotate(90deg); }
+.snd-group.is-off > .snd-line, .snd-volume.is-off { opacity: .5; }
+.snd-group.is-open > .snd-line { border-bottom-color: transparent; }
+.snd-items { display: grid; margin: 0; padding: 2px var(--snd-pad) 8px calc(var(--snd-pad) + 2px); list-style: none; border-bottom: 1px solid var(--snd-line); animation: pv-in 180ms var(--ease-out) both; }
+.snd-items li { display: flex; align-items: center; gap: 10px; padding: 8px 0; }
+.snd-items .snd-copy > span { color: var(--snd-fg); font-size: 13.5px; }
+.snd-items .snd-copy small { color: var(--snd-fg-3); font-size: 12px; line-height: 16px; }
+.sound-menu .snd-play { display: grid; place-items: center; flex: 0 0 auto; width: 22px; height: 22px; min-height: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--snd-fg-3); cursor: pointer; transition: color 120ms; }
+.sound-menu .snd-play:hover:not(:disabled) { color: var(--snd-accent); }
+.sound-menu .snd-play svg { width: 13px; height: 13px; fill: currentColor; }
+.sound-menu .sound-menu-note { margin: 12px var(--snd-pad) 0; color: var(--snd-fg-3); font-size: 12px; text-align: center; }
+@media (prefers-reduced-motion: reduce) { .snd-items { animation: none; } }
+
+@media (min-width: 761px) {
+  /* ---------- The window (same specificity as deck-ring.css's sheet rule, loaded later, so it wins) ---------- */
+  :root :is(dialog.bug-dialog[open], .wallet-pop),
+  :root[data-desk='deck'] :is(dialog.bug-dialog[open], .wallet-pop) {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    width: min(360px, calc(100vw - 32px));
+    max-width: min(360px, calc(100vw - 32px));
+    height: fit-content;
+    max-height: min(620px, calc(100dvh - 48px));
+    margin: auto;
+    padding: 0;
+    overflow-y: auto;
+    border: 0;
+    border-radius: 24px;
+    background: var(--pv-bg);
+    box-shadow: var(--pv-shadow);
+    clip-path: none;
+    color: var(--pv-fg);
+    font-family: var(--pv-font);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    animation: pv-in 220ms var(--ease-out) both;
+    scrollbar-width: thin;
+    scrollbar-color: var(--pv-line) transparent;
+  }
+  :root dialog.bug-dialog:is(.token-alerts-dialog, .partner-dialog, .bug-report-dialog)[open],
+  :root[data-desk='deck'] dialog.bug-dialog:is(.token-alerts-dialog, .partner-dialog, .bug-report-dialog)[open] { width: min(400px, calc(100vw - 32px)); max-width: min(400px, calc(100vw - 32px)); }
+  :root .wallet-pop:not(.sound-menu) { width: min(380px, calc(100vw - 32px)) !important; max-width: min(380px, calc(100vw - 32px)) !important; }
+  
+  :root dialog.bug-dialog[open]:not(:modal) { z-index: 120 !important; }
+
+  /* ---------- Behind the window: blurred, not dimmed ---------- */
+  :root dialog.bug-dialog::backdrop,
+  :root[data-desk='deck'] dialog.bug-dialog::backdrop { inset: 0; border-radius: 0; background: transparent; -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+  :root :is(.wallet-pop-scrim, .side-panel-scrim) {
+    position: fixed; inset: 0 !important; width: 100% !important; height: 100% !important; border-radius: 0 !important;
+    background: transparent; -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); animation: none;
+  }
+  :root .side-panel-scrim { z-index: 113 !important; }
+  :root .wallet-pop-layer, :root[data-desk='deck'] .wallet-pop-layer { position: fixed; inset: 0; z-index: 119; pointer-events: auto; }
+  
+  :root[data-desk='deck'] body:is(:has(dialog.bug-dialog[open]), :has(.wallet-pop-layer)) .toast-stack { right: var(--ring-gap, 20px); }
+
+  /* ---------- Header: a plain ✕ top right, the title centred ---------- */
+  :root :is(dialog.bug-dialog, .wallet-pop) :is(.bug-dialog-heading, .wallet-pop-head),
+  :root[data-desk='deck'] :is(dialog.bug-dialog, .wallet-pop) :is(.bug-dialog-heading, .wallet-pop-head) {
+    position: relative; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) !important; justify-content: stretch !important;
+    justify-items: center; gap: 4px; width: 100%; min-height: 0; padding: 40px 28px 14px; border: 0; background: none; text-align: center;
+  }
+  :root :is(dialog.bug-dialog, .wallet-pop) :is(.bug-dialog-heading, .wallet-pop-head) :is(h2, h3) {
+    justify-self: center !important; margin: 0; color: var(--pv-fg); font-family: var(--pv-font); font-size: 19px; font-weight: 600; line-height: 28px; letter-spacing: -.3px; text-align: center !important;
+  }
+  :root :is(dialog.bug-dialog, .wallet-pop) :is(.bug-dialog-heading, .wallet-pop-head) p { max-width: 32ch; margin: 0; color: var(--pv-fg-2); font-size: 13.5px; line-height: 20px; }
+  :root :is(dialog.bug-dialog, .wallet-pop) .bug-dialog-heading > div { display: grid; justify-items: center; gap: 4px; }
+  :root :is(dialog.bug-dialog, .wallet-pop) .bug-dialog-icon { display: none; }
+  :root :is(dialog.bug-dialog, .wallet-pop) :is(.bug-dialog-close, .wallet-pop-close),
+  :root[data-desk='deck'] :is(dialog.bug-dialog, .wallet-pop) :is(.bug-dialog-close, .wallet-pop-close) {
+    position: absolute; top: 14px; right: 14px; display: grid; place-items: center; width: 28px; height: 28px; min-width: 0; min-height: 0;
+    padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--pv-fg-3); font-size: 15px; line-height: 1; cursor: pointer; transition: color 120ms;
+  }
+  :root :is(dialog.bug-dialog, .wallet-pop) :is(.bug-dialog-close, .wallet-pop-close):hover { background: none; color: var(--pv-fg); }
+  :root :is(dialog.bug-dialog, .wallet-pop) :is(.bug-dialog-close, .wallet-pop-close) svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+
+  /* ---------- Body: lines and text ---------- */
+  :root :is(dialog.bug-dialog, .wallet-pop) :is(p, small, label, li, span, button) { font-family: var(--pv-font); }
+  :root :is(dialog.bug-dialog, .wallet-pop) :is(.bug-dialog-fields, .tk-notify-body, .profile-sheet-body, .bug-dialog-actions, .wallet-menu, .sound-menu-body) { padding: 0 24px 20px; }
+  :root :is(dialog.bug-dialog, .wallet-pop) :is(.wallet-menu-links, .tk-channels) { display: grid; gap: 0; margin: 0; padding: 0; border: 0; list-style: none; }
+  /* A row: no border, no corners, no fill; a hairline between rows. */
+  :root :is(dialog.bug-dialog, .wallet-pop) :is(.wallet-menu-links > button, .tk-channel, .notify-token-link, .snd-line),
+  :root[data-desk='deck'] :is(dialog.bug-dialog, .wallet-pop) :is(.wallet-menu-links > button, .tk-channel, .notify-token-link, .snd-line) {
+    box-sizing: border-box; display: flex; align-items: center; gap: 12px; width: 100%; max-width: 100%; min-height: 52px; margin: 0; padding: 12px 0;
+    border: 0; border-bottom: 1px solid var(--pv-line); border-radius: 0; background: none; box-shadow: none;
+    color: var(--pv-fg); font-size: 14px; font-weight: 400; text-align: left;
+  }
+  :root :is(dialog.bug-dialog, .wallet-pop) :is(.wallet-menu-links > button, .notify-token-link):hover { background: none; color: var(--pv-accent); }
+  :root :is(dialog.bug-dialog, .wallet-pop) :is(.wallet-menu-links > button, .tk-channel, .snd-line, .wallet-menu-wallets li) strong { color: inherit; font-size: 14px; font-weight: 500; }
+  :root :is(dialog.bug-dialog, .wallet-pop) :is(.wallet-menu-links > button, .tk-channel, .snd-line, .wallet-menu-wallets li) small { color: var(--pv-fg-2); font-size: 12px; line-height: 17px; }
+  :root :is(dialog.bug-dialog, .wallet-pop) :is(.wallet-menu-links > button, .tk-channel, .notify-token-link) svg { color: var(--pv-fg-3); }
+
+  /* Fields: one underline. */
+  :root :is(dialog.bug-dialog, .wallet-pop) :is(input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']), textarea, select) {
+    box-sizing: border-box; min-height: 44px; padding: 0; border: 0; border-bottom: 1px solid var(--pv-line); border-radius: 0; background: transparent;
+    box-shadow: none; color: var(--pv-fg); font-family: var(--pv-font); font-size: 14px; outline: 0;
+  }
+  :root :is(dialog.bug-dialog, .wallet-pop) textarea { padding: 10px 0; }
+  :root :is(dialog.bug-dialog, .wallet-pop) :is(input:not([type='checkbox']):not([type='radio']):not([type='range']), textarea, select):focus { border-bottom-color: var(--pv-accent); box-shadow: none; outline: 0; }
+  :root :is(dialog.bug-dialog, .wallet-pop) :is(input, textarea)::placeholder { color: var(--pv-fg-3); }
+
+  /* The main action: solid mint (the one filled shape). Everything else is text. */
+  :root :is(dialog.bug-dialog, .wallet-pop) .primary-button { min-height: 46px; border-radius: 10px; background: var(--pv-accent); color: var(--pv-accent-fg); font-family: var(--pv-font); font-size: 14px; font-weight: 600; }
+  :root :is(dialog.bug-dialog, .wallet-pop) :is(.profile-sheet-body, .partner-form, .tk-notify-body) > .primary-button { width: 100%; justify-content: center; }
+  :root :is(dialog.bug-dialog, .wallet-pop) :is(.ghost-button, .secondary-button, .tk-channel-btn, .chip) {
+    min-height: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--pv-accent); font-family: var(--pv-font); font-size: 13px; font-weight: 600;
+  }
+  :root :is(dialog.bug-dialog, .wallet-pop) .chip { color: var(--pv-fg-3); font-weight: 500; }
+  :root :is(dialog.bug-dialog, .wallet-pop) :is(.tk-notify-hint, .sound-menu-note, .bug-context-note, .payout-pop-note, .partner-form-note) { color: var(--pv-fg-3); font-size: 12px; line-height: 18px; }
+  :root :is(dialog.bug-dialog, .wallet-pop) .sound-menu-note { margin: 12px 0 0; text-align: center; }
+  :root :is(dialog.bug-dialog, .wallet-pop) hr { border: 0; border-top: 1px solid var(--pv-line); }
+
+  /* Text tabs (Notifications' Channels / Phone & desktop): mint text and a short mint line, no pill. */
+  :root :is(dialog.bug-dialog, .wallet-pop) .segmented { display: flex; gap: 20px; padding: 0; border: 0; border-bottom: 1px solid var(--pv-line); border-radius: 0; background: none; box-shadow: none; }
+  :root :is(dialog.bug-dialog, .wallet-pop) .segmented > button { position: relative; padding: 0 0 10px; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--pv-fg-3); font-size: 13.5px; font-weight: 600; }
+  :root :is(dialog.bug-dialog, .wallet-pop) .segmented > button[aria-selected='true'] { color: var(--pv-accent); }
+  :root :is(dialog.bug-dialog, .wallet-pop) .segmented > button[aria-selected='true']::after { content: ''; position: absolute; right: 0; bottom: -1px; left: 0; height: 2px; border-radius: 2px; background: var(--pv-accent); }
+  :root :is(dialog.bug-dialog, .wallet-pop) .segmented::before, :root :is(dialog.bug-dialog, .wallet-pop) .segmented > ::before { display: none; }
+
+  /* ---------- Notifications: channel icons without tiles ---------- */
+  :root dialog.tk-notify-dialog .tk-channel-icon { width: auto; height: auto; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--pv-fg-3); }
+  :root dialog.tk-notify-dialog .tk-channel-icon svg { width: 18px; height: 18px; }
+  :root dialog.tk-notify-dialog .tk-channel-text { display: grid; flex: 1; gap: 2px; min-width: 0; }
+  :root dialog.tk-notify-dialog .tk-notify-hint { margin: 0 0 4px; }
+  
+
+  /* ---------- Wallet menu ---------- */
+  :root .wallet-pop .wallet-menu, :root[data-desk='deck'] .wallet-pop .wallet-menu { --wm-pad: 0px; display: grid; gap: 0; }
+  :root .wallet-pop .wallet-menu-who,
+  :root[data-desk='deck'] .wallet-pop .wallet-menu-who { display: flex; align-items: center; gap: 12px; margin: 0; padding: 0 0 14px; border: 0; border-bottom: 1px solid var(--pv-line); background: none; box-shadow: none; }
+  :root .wallet-pop .wallet-menu-id { display: grid; flex: 1; gap: 2px; min-width: 0; }
+  :root .wallet-pop .wallet-menu-wallets { display: grid; gap: 0; margin: 0; padding: 0; border: 0; list-style: none; }
+  /* A wallet: chain, address, then Copy and Back up key on the first line; its balances on the second. */
+  :root .wallet-pop .wallet-menu-wallets li,
+  :root[data-desk='deck'] .wallet-pop .wallet-menu-wallets li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: 10px; row-gap: 4px; padding: 12px 0; margin: 0; border: 0; border-bottom: 1px solid var(--pv-line); border-radius: 0; background: none; box-shadow: none; color: var(--pv-fg); font-size: 14px; }
+  :root .wallet-pop .wallet-menu-wallets li code { overflow: hidden; color: var(--pv-fg); font-family: var(--mono, ui-monospace, monospace); font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
+  :root .wallet-pop .wallet-menu-chain { display: inline-flex; align-items: center; gap: 8px; color: var(--pv-fg-2); font-size: 13px; white-space: nowrap; }
+  :root .wallet-pop .wallet-menu-actions { display: inline-flex; gap: 14px; white-space: nowrap; }
+  :root .wallet-pop .wallet-menu-bal,
+  :root[data-desk='deck'] .wallet-pop .wallet-menu-bal { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 0; padding: 0 0 0 30px; border: 0; background: none; color: var(--pv-fg-3); font-size: 12.5px; }
+  :root .wallet-pop .wallet-menu-bal b { color: var(--pv-fg); font-weight: 500; }
+  :root .wallet-pop .wallet-menu-bal em { margin-left: auto; color: var(--pv-fg-2); font-style: normal; }
+  :root .wallet-pop .wallet-menu-text { padding: 0; border: 0; background: none; color: var(--pv-accent); font-size: 13px; font-weight: 600; }
+  :root .wallet-pop .wallet-menu-links > button { border-bottom: 1px solid var(--pv-line); }
+  :root .wallet-pop .wallet-menu-links > button > span { display: grid; flex: 1; gap: 2px; min-width: 0; }
+  :root .wallet-pop .wallet-menu-links > button > svg { flex: 0 0 auto; width: 18px; height: 18px; }
+  :root .wallet-pop .wallet-menu-links > button > .wallet-menu-chevron { width: 15px; height: 15px; }
+  :root .wallet-pop .wallet-menu-disconnect { min-height: 48px; margin-top: 6px; padding: 0; border: 0; border-radius: 0; background: none; color: var(--down, #f87171); font-size: 14px; font-weight: 600; justify-content: center; }
+
+  /* Sounds: the window's colours (the lines themselves are set up for every screen size, below the media query). */
+  :root .wallet-pop.sound-menu { --snd-fg: var(--pv-fg); --snd-fg-2: var(--pv-fg-2); --snd-fg-3: var(--pv-fg-3); --snd-line: var(--pv-line); --snd-accent: var(--pv-accent); --snd-pad: 0px; }
+
+  /* ---------- Token alerts: newcomer-simple ---------- */
+  
+  
+  
+  /* Chain and address: one underline. */
+  /* Chain row + address: see the every-size block above the media query. */
+  
+  /* Alert types: text tabs. */
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  /* Quick picks and choices: plain text, the chosen one in mint. */
+  
+  
+  
+  
+  /* How often + where it goes: one quiet line. */
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  /* Your alerts: lines. */
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+  /* ---------- Partner form: one column, labels above underline fields ---------- */
+  
+  
+  
+  
+  
+
+  /* ---------- Receive: the copy action as text ---------- */
+  
+  
+}
+@media (min-width: 761px) and (prefers-reduced-motion: reduce) {
+  :root :is(dialog.bug-dialog[open], .wallet-pop), .snd-items { animation: none; }
+}
+
+/* ==========================================================================
+   Phone pop-ups look like the More sheet (owner, 26 Nov): its surface (almost the page background, not the lighter
+   raised grey), one hairline on top and a soft shadow; list rows with its type, icon size and row height. Covers the
+   shared MobileSheet (wallet, sounds…), every Perps sheet and the dialog sheets (notifications, token alerts, bug
+   report, partner, share). Loaded last, so it wins over the older sheet colours.
+   ========================================================================== */
+@media (max-width: 760px) {
+  :root { --sheet-bg: color-mix(in oklab, var(--bg) 96%, var(--bg-raised)); --sheet-shadow: inset 0 1px 0 var(--line), 0 -20px 40px -24px rgb(0 0 0 / 70%); }
+  :root .pa-dialog,
+  :root dialog:is(.bug-dialog, .share-dialog, .chart-modal)[open] { background: var(--sheet-bg); box-shadow: var(--sheet-shadow); }
+  :root .pa-dialog > .pa-head,
+  :root dialog.bug-dialog :is(.bug-dialog-body, .bug-dialog-heading) { background: var(--sheet-bg); }
+
+  /* Rows: the More sheet's sizes. */
+  :root .mobile-sheet .wallet-menu-links > button,
+  :root dialog.bug-dialog :is(.tk-channel, .notify-token-link) { min-height: 58px; }
+  :root .mobile-sheet .wallet-menu-links > button strong,
+  :root dialog.bug-dialog .tk-channel strong { color: var(--text); font-size: 15.5px; font-weight: 700; }
+  :root .mobile-sheet .wallet-menu-links > button small,
+  :root dialog.bug-dialog .tk-channel small { color: var(--text-3); font-size: 12.5px; font-weight: 600; }
+  :root .mobile-sheet .wallet-menu-links > button > svg:first-child,
+  :root dialog.bug-dialog .tk-channel-icon svg { width: 24px; height: 24px; color: var(--text-2); }
+  
+}
+
+/* Relay's token picker and its other windows on phones (owner, 26 Nov: "I don't want that rounded pop-up"): a flat,
+   full-screen page in the More sheet's colour. No rounded corners or border, search as an underline, chain and token
+   chips as text, plain rows; the chosen row gets a short mint line, as on desktop. */
+@media (max-width: 760px) {
+  :root [role='dialog'][class*='relay-colors-modal-background'] {
+    border: 0 !important; border-radius: 0 !important; background: var(--sheet-bg) !important; box-shadow: none !important;
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+  :root [role='dialog'][class*='relay-colors-modal-background'] [class*='relay:bg-[var(--relay-colors-modal-background)]'][class*='relay:w-full']:not([class*='relay:cursor-pointer']) { background: var(--sheet-bg); }
+  :root [role='dialog'][class*='relay-colors-modal-background'] input:not([type='checkbox'], [type='radio']) { border: 0; border-radius: 0; background: none; box-shadow: inset 0 -1px 0 var(--line-strong); }
+  :root [role='dialog'][class*='relay-colors-modal-background'] input:not([type='checkbox'], [type='radio']):focus { outline: 0; box-shadow: inset 0 -1px 0 var(--mint); }
+  :root [role='dialog'][class*='relay-colors-modal-background'] :is([class*='relay:rounded-[12px]'], [class*='relay:rounded-lg'], [class*='relay:rounded-xl'], [class*='relay:rounded-[100px]'], [class*='relay:rounded-full']):not(img):not([class*='relay:h-[18px]']):not([class*='relay:w-8']) { border-radius: 0; }
+  /* Suggested tokens (SOL, USDC, USDT) and tags (Gas Token): text, no pills. */
+  :root [role='dialog'][class*='relay-colors-modal-background'] [class*='relay:rounded-[100px]'],
+  :root [role='dialog'][class*='relay-colors-modal-background'] [class*='relay:bg-[var(--relay-colors-gray2)]'],
+  :root [role='dialog'][class*='relay-colors-modal-background'] [class*='relay:border-[var(--relay-colors-gray5)]'] { border: 0 !important; background: none !important; box-shadow: none !important; }
+  :root [role='dialog'][class*='relay-colors-modal-background'] [class*='relay:hover:bg-[rgba(var(--relay-colors-gray-rgb']:hover { background: none; box-shadow: inset 2px 0 0 var(--mint); }
+  :root [role='dialog'][class*='relay-colors-modal-background'] [style*='relay-colors-gray6'] { background: none !important; box-shadow: inset 2px 0 0 var(--mint) !important; }
+  :root [role='dialog'][class*='relay-colors-modal-background'] [class*='relay:max-w-[212px]'][class*='relay:bg-[var(--relay-colors-gray3)]'] { border-radius: 0; background: none; box-shadow: inset -1px 0 0 var(--line); }
+}
+
+/* Disabled main buttons, every screen size (owner, 26 Nov: "buttons that are not active … not matching ours"): the
+   desktop standard everywhere — a faint grey fill, grey text, no border, glow or fade. Covers our mint buttons (Add
+   alert, Set up trading…) and Relay's swap button ("Insufficient Balance", "Enter an amount"). */
+:root .relay-widget-shell [data-testid='swap-button']:disabled {
+  border: 0 !important;
+  background: color-mix(in oklab, var(--text) 7%, transparent) !important;
+  box-shadow: none !important;
+  color: var(--text-3) !important;
+  text-shadow: none !important;
+  filter: none !important;
+  opacity: 1 !important;
+}
+:root :is(.primary-button, .pa-go):disabled::before { display: none; }
+/* Phones: main buttons inside pop-ups have the swap button's corners (16px), not a full pill. */
+@media (max-width: 760px) {
+  :root :is(dialog.bug-dialog, .pa-dialog, .mobile-sheet) .primary-button { border-radius: 16px; }
+}
+
+/* ---------- Perps Simple · Confirm trade / Protect (TP/SL) / Add money · Take out (owner, 26 Nov):
+   NOT a centred window. On the desktop frame the step takes the trade panel's place on the right, in the panel itself:
+   the ticket (and the note under it) step aside while it's open and come back as they were when it closes. Nothing
+   floats over the page, so nothing can show through it. Selectors carry `.ps` to outrank the older right-edge sheet
+   rules in deck-ring.css and deck-overlays.css. Phones keep their bottom sheet. ---------- */
+
+
+/* Portfolio inside the Account window (owner, 4 Dec): on that tab the window widens for the holdings table and scrolls. */
+@media (min-width: 861px) {
+  :root .wallet-pop[data-wide]:not(.sound-menu) { width: min(1200px, calc(100vw - 64px)) !important; max-width: min(1200px, calc(100vw - 64px)) !important; }
+  :root .wallet-pop[data-wide] { max-height: min(86dvh, 980px) !important; overflow-y: auto; }
+  .wallet-menu-portfolio { min-width: 0; padding-top: 8px; }
+}
+
+/* Portfolio in the Wallets window (owner, 4 Dec 2026): the totals as ONE horizontal header (net worth · P&L · share),
+   wallets and the chain split under it, then the holdings at full width. The /portfolio page keeps its own layout. */
+@media (min-width: 861px) {
+  :root .wallet-menu-portfolio .pf-page { display: flex !important; flex-direction: column; gap: 0; min-height: 0; padding: 0 !important; }
+  :root .wallet-menu-portfolio .pf-page .pf-head { display: flex; justify-content: flex-end; margin: 0 0 14px; padding: 0; }
+  :root .wallet-menu-portfolio .pf-page .pf-head > div:first-child { display: none; }
+  
+  :root .wallet-menu-portfolio .pf-page .pf-frame:not(.pf-frame-empty) { display: flex !important; flex-direction: column; border: 0; }
+
+  :root .wallet-menu-portfolio .pf-page .pf-frame > .pf-summary {
+    display: grid; grid-column: auto; grid-row: auto;
+    grid-template-columns: minmax(200px, auto) minmax(0, 1fr) auto;
+    grid-template-areas: 'main pnl actions' 'wallets wallets alloc';
+    align-items: center; gap: 18px 36px; margin: 0; padding: 22px 0; border: 0; border-block: 1px solid var(--line); border-radius: 0; background: none; box-shadow: none;
+  }
+  :root .wallet-menu-portfolio .pf-summary .pf-summary-main { grid-area: main; display: flex; flex-direction: column; gap: 4px; width: auto; }
+  :root .wallet-menu-portfolio .pf-summary .pf-total { font-size: 40px; line-height: 1; white-space: nowrap; }
+  :root .wallet-menu-portfolio .pf-summary .pf-pnl { grid-area: pnl; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; width: auto; margin: 0; padding: 0; border: 0; }
+  :root .wallet-menu-portfolio .pf-summary .pf-pnl div { padding: 0 0 0 24px; border-left: 1px solid var(--line); }
+  :root .wallet-menu-portfolio .pf-summary .pf-pnl dd { font-size: 22px; }
+  
+  
+  
+  :root .wallet-menu-portfolio .pf-summary .pf-allocation { grid-area: alloc; width: min(440px, 40vw); margin: 0; }
+  :root .wallet-menu-portfolio .pf-summary .pf-allocation-legend { justify-content: flex-end; }
+
+  :root .wallet-menu-portfolio .pf-page .pf-holdings { grid-column: auto; grid-row: auto; width: 100%; margin: 0; padding: 18px 0 8px; border: 0; }
+  :root .wallet-menu-portfolio .pf-page .pf-holdings .pf-table { width: 100%; }
+}
+@media (min-width: 861px) and (max-width: 1100px) {
+  :root .wallet-menu-portfolio .pf-page .pf-frame > .pf-summary { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'main actions' 'pnl pnl' 'wallets wallets' 'alloc alloc'; }
+  :root .wallet-menu-portfolio .pf-summary .pf-pnl div:first-child { padding-left: 0; border-left: 0; }
+  :root .wallet-menu-portfolio .pf-summary .pf-allocation { width: 100%; }
+}
+@media (min-width: 861px) {
+  /* No column divider from the page layout in the window; the look-up sits on the right. */
+  :root .wallet-menu-portfolio .pf-page::after { content: none !important; }
+  
+}
+@media (min-width: 861px) {
+  :root .wallet-menu-portfolio .pf-page .pf-head { width: 100%; align-self: stretch; }
+  
+}
+
+/* Portfolio in the Wallets window, redesigned (owner, 4 Dec 2026: "fix this"). Full window width. Row 1: four equal
+   figures split by hairlines (Net worth with today's change as plain coloured text · Total PnL · Realized · Unrealized).
+   Row 2: the wallets on the left, the chain split on the right. Then the holdings. No boxes, no pills. */
+@media (min-width: 861px) {
+  :root .wallet-menu-portfolio { width: 100%; }
+  :root .wallet-menu-portfolio .pf-page, :root .wallet-menu-portfolio .pf-page .pf-frame:not(.pf-frame-empty) { width: 100%; }
+  :root .wallet-menu-portfolio .pf-page .pf-head { display: none !important; }
+  :root .wallet-menu-portfolio .pf-page .pf-frame > .pf-summary {
+    grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 1fr)) !important;
+    grid-template-areas: none !important;
+    grid-template-rows: auto auto;
+    align-items: stretch; gap: 0 !important; padding: 26px 0 0 !important; border: 0 !important; border-bottom: 1px solid var(--line) !important;
+  }
+  :root .wallet-menu-portfolio .pf-summary .pf-summary-main { grid-area: auto !important; grid-column: 1; grid-row: 1; justify-content: center; gap: 6px; padding: 0 24px 24px 0; }
+  :root .wallet-menu-portfolio .pf-summary .pf-label { font-size: 11.5px; letter-spacing: .08em; }
+  :root .wallet-menu-portfolio .pf-summary .pf-total { font-size: 44px; font-weight: 650; letter-spacing: -.035em; }
+  :root .wallet-menu-portfolio .pf-summary .pf-change { margin: 0; padding: 0; border-radius: 0; background: none !important; font-size: 13.5px; }
+  :root .wallet-menu-portfolio .pf-summary .pf-pnl { display: contents !important; }
+  :root .wallet-menu-portfolio .pf-summary .pf-pnl > div { grid-row: 1; display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 0 24px 24px !important; border: 0 !important; border-left: 1px solid var(--line) !important; }
+  :root .wallet-menu-portfolio .pf-summary .pf-pnl dt { color: var(--text-3); font-size: 11.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+  :root .wallet-menu-portfolio .pf-summary .pf-pnl dd { margin: 0; font-size: 26px !important; font-weight: 650; letter-spacing: -.02em; }
+  :root .wallet-menu-portfolio .pf-summary .pf-pnl small { color: var(--text-3); font-size: 12.5px; }
+  
+  :root .wallet-menu-portfolio .pf-summary .pf-allocation { grid-area: auto !important; grid-column: 3 / 5; grid-row: 2; width: auto !important; display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 18px 0 18px 24px; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+  :root .wallet-menu-portfolio .pf-summary .pf-allocation-legend { justify-content: flex-start !important; gap: 6px 16px; }
+  
+  :root .wallet-menu-portfolio .pf-page .pf-holdings { padding-top: 24px !important; }
+  :root .wallet-menu-portfolio .discovery-footnote { margin: 18px auto 4px; text-align: center; }
+}
+@media (min-width: 861px) and (max-width: 1100px) {
+  :root .wallet-menu-portfolio .pf-page .pf-frame > .pf-summary { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+@media (min-width: 861px) {
+  /* Explicit places (row / column), so nothing auto-flows. */
+  :root .wallet-menu-portfolio .pf-summary .pf-summary-main { grid-area: 1 / 1 / 2 / 2 !important; }
+  :root .wallet-menu-portfolio .pf-summary .pf-pnl > div:nth-child(1) { grid-area: 1 / 2 / 2 / 3 !important; }
+  :root .wallet-menu-portfolio .pf-summary .pf-pnl > div:nth-child(2) { grid-area: 1 / 3 / 2 / 4 !important; }
+  :root .wallet-menu-portfolio .pf-summary .pf-pnl > div:nth-child(3) { grid-area: 1 / 4 / 2 / 5 !important; }
+  
+  :root .wallet-menu-portfolio .pf-summary .pf-allocation { grid-area: 2 / 3 / 3 / 5 !important; }
+}
+@media (min-width: 861px) and (max-width: 1100px) {
+  :root .wallet-menu-portfolio .pf-summary .pf-summary-main { grid-area: 1 / 1 / 2 / 3 !important; }
+  :root .wallet-menu-portfolio .pf-summary .pf-pnl > div:nth-child(1) { grid-area: 2 / 1 / 3 / 2 !important; border-left: 0 !important; padding-left: 0 !important; }
+  :root .wallet-menu-portfolio .pf-summary .pf-pnl > div:nth-child(2) { grid-area: 2 / 2 / 3 / 3 !important; }
+  :root .wallet-menu-portfolio .pf-summary .pf-pnl > div:nth-child(3) { grid-area: 3 / 1 / 4 / 2 !important; border-left: 0 !important; padding-left: 0 !important; }
+  
+  :root .wallet-menu-portfolio .pf-summary .pf-allocation { grid-area: 5 / 1 / 6 / 3 !important; border-left: 0 !important; padding-left: 0 !important; }
+}
+
+/* Portfolio without the wallet list (owner, 4 Dec 2026): the chain split takes the whole second row; the header holds
+   "Connect additional wallet" as plain mint text, no box. */
+@media (min-width: 861px) {
+  :root .wallet-menu-portfolio .pf-summary .pf-allocation { grid-area: 2 / 1 / 3 / 5 !important; padding-left: 0 !important; border-left: 0 !important; }
+}
+:root .wallet-pop .wallet-menu-who .wallet-menu-add {
+  display: inline-flex; align-items: center; gap: 6px; margin-left: auto; padding: 6px 0; border: 0; border-radius: 0; background: none; box-shadow: none;
+  color: var(--mint); font: inherit; font-size: 13.5px; font-weight: 600; white-space: nowrap; cursor: pointer;
+}
+:root .wallet-pop .wallet-menu-who .wallet-menu-add:hover { color: var(--text); }
+:root .wallet-pop .wallet-menu-who .wallet-menu-add svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+@media (max-width: 860px) {
+  :root .wallet-pop .wallet-menu-who .wallet-menu-add { font-size: 0; gap: 0; }
+  :root .wallet-pop .wallet-menu-who .wallet-menu-add::after { content: 'Add wallet'; font-size: 13.5px; margin-left: 6px; }
+}
+
+/* ---------- Account dashboard (owner, 4 Dec 2026: "a unified account panel, no more tabs… modern, professional").
+   One wide window: who you are with the money actions on the right; the portfolio as the main column; a hairline; the
+   wallets, the account links and Sign out in a side column. Plain text and hairlines, no boxes or pills. ---------- */
+.wallet-dash-label { margin: 0 0 6px; color: var(--pv-fg-3, var(--text-3)); font: 500 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.wallet-dash-actions { display: flex; align-items: center; gap: 22px; }
+.wallet-dash-actions button { display: inline-flex; align-items: center; gap: 7px; padding: 6px 0; border: 0; background: none; color: var(--pv-fg, var(--text)); font: 500 13.5px var(--pv-font, var(--sans, inherit)); white-space: nowrap; cursor: pointer; transition: color .16s ease; }
+.wallet-dash-actions button:hover, .wallet-dash-actions button:focus-visible { color: var(--pv-accent, var(--mint)); }
+.wallet-dash-actions svg { width: 18px; height: 18px; color: var(--pv-accent, var(--mint)); }
+.wallet-dash-side { display: grid; align-content: start; gap: 22px; min-width: 0; }
+.wallet-dash-side .wallet-menu-note { margin: 8px 0 0; }
+
+@media (min-width: 861px) {
+  :root .wallet-pop.is-dash[data-wide]:not(.sound-menu) { width: min(1180px, calc(100vw - 64px)) !important; max-width: min(1180px, calc(100vw - 64px)) !important; }
+  :root .wallet-pop.is-dash .wallet-menu.is-dash { display: grid; gap: 0; padding: 0 28px 24px; }
+  :root .wallet-pop.is-dash .wallet-menu-who { display: flex; align-items: center; gap: 14px; padding: 18px 0 18px; border-bottom: 1px solid var(--pv-line, var(--line)); }
+  :root .wallet-pop.is-dash .wallet-menu-who .wallet-avatar { width: 44px; height: 44px; }
+  :root .wallet-pop.is-dash .wallet-menu-name { font-size: 18px; }
+  .wallet-dash { display: grid; grid-template-columns: minmax(0, 1fr) 320px; align-items: start; }
+  .wallet-dash.is-single { grid-template-columns: minmax(0, 1fr); }
+  .wallet-dash-main { min-width: 0; padding: 20px 28px 0 0; }
+  .wallet-dash:not(.is-single) .wallet-dash-side { position: sticky; top: 0; padding: 20px 0 0 28px; border-left: 1px solid var(--pv-line, var(--line)); }
+  .wallet-dash.is-single .wallet-dash-side { padding-top: 18px; }
+  :root .wallet-pop.is-dash .wallet-menu-disconnect { justify-content: flex-start; min-height: 40px; margin: 0; }
+}
+
+/* Phones: the same pieces in one column; the four money actions as one even row, icon over word. */
+@media (max-width: 860px) {
+  .wallet-menu.is-dash .wallet-menu-who { flex-wrap: wrap; }
+  .wallet-menu.is-dash .wallet-dash-actions { order: 3; display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; gap: 0; width: 100%; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .wallet-menu.is-dash .wallet-dash-actions button { flex-direction: column; gap: 6px; padding: 6px 0; font-size: 12.5px; }
+  .wallet-menu.is-dash .wallet-dash-actions svg { width: 20px; height: 20px; }
+  .wallet-dash { display: grid; gap: 26px; padding-top: 16px; }
+}
+@media (max-width: 860px) {
+  :root .wallet-menu.is-dash { grid-template-columns: minmax(0, 1fr); min-width: 0; }
+  :root .wallet-menu.is-dash .wallet-menu-who { grid-template-columns: auto minmax(0, 1fr); }
+  :root .wallet-menu.is-dash .wallet-dash-actions { grid-column: 1 / -1; }
+  :root .wallet-menu.is-dash .wallet-dash, :root .wallet-menu.is-dash .wallet-dash > * { min-width: 0; }
+}
+@media (max-width: 860px) {
+  :root .wallet-menu.is-dash .pf-holdings-tools { flex-wrap: wrap; min-width: 0; max-width: 100%; }
+  :root .wallet-menu.is-dash .pf-holdings-tools > * { min-width: 0; }
+}

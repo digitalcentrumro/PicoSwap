@@ -1,0 +1,126 @@
+/* ==========================================================================
+   One control language for the whole app. Loaded last, so every page's
+   switches, option chips, small buttons and toggles end up looking the same
+   as the header menu, whatever their own stylesheet said.
+
+   - Switch (pick one view):   glass container, dark glossy pill, mint dot.
+   - Option chip (pick a value): quiet pill; the chosen one is the glossy pill with mint text.
+   - Small button:              the secondary button, smaller.
+   - Toggle (on / off):         one size, mint when on.
+   ========================================================================== */
+
+/* ---------- Switches ---------- */
+.app-shell :is(.segmented, .swap-mode-switch, .swap-slippage-modes, .treasury-volume-tabs, .rewards-tabs, .launch-feed-tabs) {
+  background: color-mix(in oklab, var(--bg-raised) 70%, transparent);
+  box-shadow: inset 0 0 0 1px var(--line), inset 0 1px 0 var(--highlight);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.app-shell :is(.segmented, .swap-mode-switch, .swap-slippage-modes, .treasury-volume-tabs, .rewards-tabs, .launch-feed-tabs) > button { position: relative; }
+.app-shell :is(.segmented, .swap-mode-switch, .swap-slippage-modes, .treasury-volume-tabs, .rewards-tabs, .launch-feed-tabs) > button:is([aria-pressed='true'], [aria-selected='true']) {
+  background: var(--bg-raised-2);
+  color: var(--text);
+  box-shadow: inset 0 1px 0 var(--highlight), 0 0 0 1px var(--line-strong), 0 4px 12px -8px rgb(0 0 0 / 50%);
+}
+.app-shell :is(.segmented, .swap-mode-switch, .swap-slippage-modes, .treasury-volume-tabs, .rewards-tabs, .launch-feed-tabs) > button:is([aria-pressed='true'], [aria-selected='true'])::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  width: 3px;
+  height: 3px;
+  margin-left: -1.5px;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 8px var(--mint);
+}
+
+/* ---------- Option chips: expiry, interval, leverage, slippage, contact topic, wallet scope ---------- */
+.app-shell :is(.pf-wallet, .tk-chip) {
+  min-height: 30px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--bg-inset);
+  color: var(--text-2);
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition: color var(--t-base), background-color var(--t-base), box-shadow var(--t-base), transform var(--t-fast) var(--ease-out);
+}
+.app-shell button:is(.pf-wallet, .tk-chip):hover {
+  background: var(--bg-inset);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+.app-shell .tk-chip { color: var(--mint); }
+
+/* ---------- Small buttons: the secondary button, smaller ---------- */
+.app-shell :is(.tk-channel-btn, .st-refresh, .lt-buy),
+.app-shell :is(.table-pagination, .rewards-pagination) button {
+  min-height: 30px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--bg-raised-2);
+  color: var(--text);
+  font-weight: 650;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  filter: none;
+  transition: color var(--t-base), background-color var(--t-base), box-shadow var(--t-base), transform var(--t-fast) var(--ease-out);
+}
+.app-shell :is(.tk-channel-btn, .st-refresh, .lt-buy):not(:disabled):hover,
+.app-shell :is(.table-pagination, .rewards-pagination) button:not(:disabled):hover {
+  background: color-mix(in oklab, var(--bg-raised-2) 70%, var(--mint) 8%);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--mint-glow);
+  filter: none;
+  transform: translateY(-1px);
+}
+.app-shell :is(.tk-channel-btn, .st-refresh, .lt-buy):not(:disabled):active,
+.app-shell :is(.table-pagination, .rewards-pagination) button:not(:disabled):active { transform: translateY(0) scale(.96); transition-duration: 60ms; }
+
+.app-shell .tk-channel-btn.is-quiet { background: transparent; color: var(--text-2); box-shadow: none; }
+.app-shell .tk-channel-btn.is-quiet:not(:disabled):hover { background: color-mix(in oklab, var(--bg-raised-2) 70%, var(--mint) 8%); color: var(--text); box-shadow: none; }
+
+/* ---------- Toggles ---------- */
+:is(.app-shell, .mobile-sheet-layer) input[type='checkbox'][role='switch'] {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  flex: 0 0 auto;
+  width: 38px;
+  height: 22px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--bg-raised-2);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  cursor: pointer;
+  transition: background-color var(--t-base), box-shadow var(--t-base);
+}
+:is(.app-shell, .mobile-sheet-layer) input[type='checkbox'][role='switch']::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--text-2);
+  transition: transform var(--t-base) var(--ease-spring), background-color var(--t-base), width var(--t-base);
+}
+:is(.app-shell, .mobile-sheet-layer) input[type='checkbox'][role='switch']:hover { box-shadow: inset 0 0 0 1px var(--mint-glow); }
+:is(.app-shell, .mobile-sheet-layer) input[type='checkbox'][role='switch']:checked { background: var(--mint); box-shadow: none; }
+:is(.app-shell, .mobile-sheet-layer) input[type='checkbox'][role='switch']:checked::after { background: var(--mint-ink); transform: translateX(16px); }
+:is(.app-shell, .mobile-sheet-layer) input[type='checkbox'][role='switch']:disabled { opacity: .45; cursor: not-allowed; }
+
+/* ---------- Empty tables on a phone: the message stays in view while the table scrolls sideways ---------- */
+@media (max-width: 760px) {
+  .app-shell .table-scroll .empty-table {
+    position: sticky;
+    left: 0;
+    box-sizing: border-box;
+    width: calc(100vw - 72px);
+    max-width: 100%;
+  }
+}

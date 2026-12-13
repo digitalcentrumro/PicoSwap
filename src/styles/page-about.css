@@ -1,0 +1,71 @@
+/* /about (components/AboutPage.tsx; owner, 28 Nov 2026). Content on the canvas, thin lines between parts, no cards;
+   solid mint only on the main action. Desktop first; narrow windows stack. */
+.about-page { width: min(1080px, 100%); margin: 0 auto; padding: 56px 32px 96px; color: var(--text-2); }
+.about-page h1, .about-page h2, .about-page h3 { color: var(--text); letter-spacing: -.02em; }
+
+.about-hero { display: grid; gap: 18px; max-width: 760px; padding-bottom: 48px; }
+.about-kicker { margin: 0; color: var(--mint); font: 700 12.5px var(--sans); letter-spacing: .02em; }
+.about-hero h1 { margin: 0; font-size: clamp(36px, 5vw, 60px); font-weight: 750; line-height: 1.02; }
+.about-lede { margin: 0; max-width: 560px; font-size: 18px; line-height: 1.5; }
+.about-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; margin-top: 8px; }
+.about-actions .primary-button { min-height: 46px; padding: 0 26px; font-size: 15px; }
+.about-link { display: inline-flex; align-items: center; gap: 6px; color: var(--mint); font: 700 14px var(--sans); text-decoration: none; }
+.about-link span { transition: transform var(--t-base, .2s); }
+.about-link:hover span { transform: translateX(3px); }
+
+.about-numbers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; border-block: 1px solid var(--line); }
+.about-numbers > div { display: grid; gap: 4px; padding: 24px 20px 24px 0; }
+.about-numbers > div + div { padding-left: 20px; border-left: 1px solid var(--line); }
+.about-numbers dt { color: var(--text-3); font-size: 12.5px; font-weight: 650; }
+.about-numbers dd { margin: 0; color: var(--text); font-size: 34px; font-weight: 750; letter-spacing: -.02em; }
+.about-numbers small { color: var(--text-3); font-size: 12.5px; }
+
+.about-section { display: grid; gap: 18px; padding: 56px 0 0; }
+.about-section h2 { margin: 0; font-size: 26px; font-weight: 750; }
+
+.about-sites { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+.about-site { display: grid; align-content: start; gap: 10px; padding: 24px 32px 8px 0; }
+.about-site + .about-site { padding-left: 32px; border-left: 1px solid var(--line); }
+.about-host { margin: 0; color: var(--text-3); font: 600 12.5px var(--mono); }
+.about-site h3 { margin: 0; font-size: 20px; }
+.about-site p { margin: 0; }
+.about-site ul { display: grid; gap: 7px; margin: 4px 0 8px; padding: 0; list-style: none; }
+.about-site li { position: relative; padding-left: 16px; font-size: 14px; }
+.about-site li::before { content: ''; position: absolute; top: .6em; left: 0; width: 6px; height: 6px; border-radius: 50%; background: var(--mint); opacity: .7; }
+
+.about-split { width: 100%; max-width: 640px; border-collapse: collapse; font-size: 15px; }
+.about-split th, .about-split td { padding: 14px 12px 14px 0; border-bottom: 1px solid var(--line); text-align: left; }
+.about-split thead th { color: var(--text-3); font-size: 12.5px; font-weight: 650; }
+.about-split tbody th { color: var(--text); font-weight: 700; }
+.about-split td { color: var(--text); font-size: 20px; font-weight: 750; }
+.about-split td:nth-child(2) { color: var(--mint); }
+.about-note { max-width: 640px; margin: 0; font-size: 14px; line-height: 1.55; }
+
+.about-trust { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; border-top: 1px solid var(--line); list-style: none; }
+.about-trust li { border-bottom: 1px solid var(--line); }
+.about-trust li:not(:nth-child(3n + 1)) { border-left: 1px solid var(--line); }
+.about-trust a { display: grid; gap: 6px; height: 100%; padding: 20px; color: inherit; text-decoration: none; transition: background var(--t-base, .2s); }
+.about-trust li:nth-child(3n + 1) a { padding-left: 0; }
+.about-trust a:hover { background: color-mix(in oklab, var(--mint) 4%, transparent); }
+.about-trust strong { color: var(--text); font-size: 15px; }
+.about-trust a:hover strong { color: var(--mint); }
+.about-trust span { font-size: 13.5px; line-height: 1.5; }
+
+.about-faq { display: grid; max-width: 760px; border-top: 1px solid var(--line); }
+.about-faq details { border-bottom: 1px solid var(--line); }
+.about-faq summary { display: flex; justify-content: space-between; gap: 16px; padding: 18px 0; color: var(--text); font-size: 15.5px; font-weight: 650; cursor: pointer; list-style: none; }
+.about-faq summary::-webkit-details-marker { display: none; }
+.about-faq summary::after { content: '+'; color: var(--text-3); font-weight: 500; transition: transform var(--t-base, .2s); }
+.about-faq details[open] summary::after { transform: rotate(45deg); color: var(--mint); }
+.about-faq details p { margin: 0 0 18px; max-width: 680px; font-size: 14.5px; line-height: 1.6; }
+
+@media (max-width: 860px) {
+  .about-page { padding: 32px 18px 72px; }
+  .about-numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .about-numbers > div:nth-child(3) { padding-left: 0; border-left: 0; }
+  .about-numbers > div:nth-child(n + 3) { border-top: 1px solid var(--line); }
+  .about-sites, .about-trust { grid-template-columns: 1fr; }
+  .about-site + .about-site { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+  .about-trust li:not(:nth-child(3n + 1)) { border-left: 0; }
+  .about-trust a, .about-trust li:nth-child(3n + 1) a { padding-inline: 0; }
+}

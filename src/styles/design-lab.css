@@ -1,0 +1,162 @@
+/* ==========================================================================
+   Desktop frame, shared form styles (<html data-desk="deck">, set in AppLayout.astro; desktop widths only).
+   This file: the trade form without boxes (open sections split by lines, text tabs with the
+   mint light line, the text-and-light main action) for any desktop variant. The frame itself is in deck.css.
+   Earlier Swap-only layouts (open stage, split, terminal C1–C3, arc) were rejected on 21 Nov and removed.
+   ========================================================================== */
+
+
+@media (min-width: 861px) {
+  /* ======================================================================
+     Shared by every variant
+     ====================================================================== */
+
+  /* The glow behind the form may spread past the window edge; clip it (clip, not hidden, so sticky still works). */
+  
+
+  /* Swap / Limit & DCA: text tabs, the active one mint with a short light line and a soft glow. */
+  
+  
+  
+  
+  
+  
+  
+
+  /* Form header: Mainnet and Slippage as plain text, the value in mint. */
+  :root[data-desk] .swap-settings-trigger { min-height: 34px; padding: 0; background: none; box-shadow: none; }
+  :root[data-desk] .swap-settings-trigger:hover, :root[data-desk] .swap-settings-trigger[aria-expanded='true'] { box-shadow: none; }
+  :root[data-desk] .swap-settings-current { padding: 0; background: none; font-size: 13px; }
+
+  /* Single chain / Cross-chain as text tabs; the network as a plain "Solana ⌄" on the same line. */
+  :root[data-desk] .swap-mode-controls { flex-wrap: nowrap; gap: 22px; margin: 0; box-shadow: inset 0 -1px 0 var(--line); }
+  :root[data-desk] .app-shell .console-main .swap-mode-switch { flex: none; gap: 22px; padding: 0; border-radius: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  :root[data-desk] .app-shell .console-main .swap-mode-switch > button { min-height: 46px; padding: 0; border-radius: 0; background: none; box-shadow: none; color: var(--text-3); font-size: 14px; font-weight: 700; }
+  :root[data-desk] .app-shell .console-main .swap-mode-switch > button:hover { color: var(--text); }
+  :root[data-desk] .app-shell .console-main .swap-mode-switch > button[aria-pressed='true'] { background: none; box-shadow: none; color: var(--text); }
+  :root[data-desk] .app-shell .console-main .swap-mode-switch > button[aria-pressed='true']::after { bottom: 0; width: 22px; height: 2px; margin-left: -11px; border-radius: 2px 2px 0 0; background: var(--mint); box-shadow: 0 0 10px var(--mint-glow); }
+  :root[data-desk] .swap-mode-controls select { flex: 1 1 0; min-width: 0; min-height: 46px; max-width: none; margin-inline-start: auto; padding: 0 22px 0 0; border: 0; border-radius: 0; background-color: transparent; background-position: right 0 center; box-shadow: none; color: var(--text); font-size: 14px; font-weight: 700; text-align: right; text-align-last: right; cursor: pointer; }
+
+  /* Relay's form: Sell and Buy as open sections split by a line, big numbers. */
+  :root[data-desk] .relay-widget-shell .relay-kit-reset :is(#from-token-section, #to-token-section) {
+    gap: 10px !important;
+    padding: 22px 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: none !important;
+    box-shadow: inset 0 -1px 0 var(--line) !important;
+  }
+  :root[data-desk] .relay-widget-shell .relay-kit-reset #to-token-section { margin-bottom: 0 !important; }
+  :root[data-desk] .relay-widget-shell .relay-kit-reset :is(#from-token-section, #to-token-section):focus-within { box-shadow: inset 0 -1px 0 var(--mint) !important; }
+  :root[data-desk] .relay-widget-shell .relay-kit-reset :is(#from-token-section, #to-token-section) input { font-size: 40px !important; font-weight: 650 !important; letter-spacing: -.035em; }
+  :root[data-desk] .relay-widget-shell .relay-kit-reset :is([data-testid='origin-token-select-button'], [data-testid='destination-token-select-button']) {
+    height: auto !important;
+    padding: 4px 0 4px 6px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+  }
+  :root[data-desk] .relay-widget-shell .relay-kit-reset #from-token-section button:not([data-testid]) {
+    min-height: 28px;
+    padding: 0 2px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+    color: var(--text-2) !important;
+    font-weight: 700 !important;
+  }
+  :root[data-desk] .relay-widget-shell .relay-kit-reset #from-token-section button:not([data-testid]):hover { color: var(--mint) !important; }
+  :root[data-desk] .relay-widget-shell .relay-kit-reset #from-token-section + div > button {
+    border: 0 !important;
+    border-radius: 50% !important;
+    background: var(--bg) !important;
+    box-shadow: 0 0 0 1px var(--line) !important;
+    color: var(--text-2) !important;
+  }
+  :root[data-desk] .relay-widget-shell .relay-kit-reset #to-token-section ~ [class*='border-widget-card'] {
+    margin-bottom: 16px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: none !important;
+    box-shadow: inset 0 -1px 0 var(--line) !important;
+  }
+  :root[data-desk] .relay-widget-shell .relay-kit-reset #to-token-section ~ [class*='border-widget-card'] [class~='relay:p-3'] { padding-inline: 0 !important; }
+  :root[data-desk] .relay-widget-shell .relay-kit-reset #to-token-section ~ [class*='border-widget-card'] button { border: 0 !important; background: none !important; box-shadow: none !important; }
+  /* The main action (Swap, Connect wallet, Insufficient balance, Place order): no filled block (owner hates panel
+     style). Mint text over a glowing mint light line; the line stretches across on hover; grey when it can't act. */
+  :root[data-desk] .relay-widget-shell :is([data-testid='swap-button'], [data-testid='widget-connect-wallet-button']),
+  :root[data-desk] .console-main .trade-submit {
+    position: relative;
+    min-height: 60px !important;
+    margin-top: 6px;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: radial-gradient(55% 90% at 50% 100%, color-mix(in oklab, var(--mint) 13%, transparent), transparent) !important;
+    box-shadow: none !important;
+    color: var(--mint) !important;
+    font-size: 17px !important;
+    font-weight: 700 !important;
+    letter-spacing: -.01em;
+    text-shadow: 0 0 18px color-mix(in oklab, var(--mint) 45%, transparent);
+    transition: color var(--t-base), background var(--t-base), transform var(--t-fast) var(--ease-out) !important;
+  }
+  :root[data-desk] .console-main .trade-submit::before { content: none; }
+  :root[data-desk] .relay-widget-shell :is([data-testid='swap-button'], [data-testid='widget-connect-wallet-button'])::after,
+  :root[data-desk] .console-main .trade-submit::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 46%;
+    height: 2px;
+    translate: -50% 0;
+    border-radius: 2px;
+    background: linear-gradient(90deg, transparent, var(--mint) 20%, var(--mint) 80%, transparent);
+    box-shadow: 0 0 16px var(--mint-glow);
+    transition: width 520ms var(--ease-spring), opacity var(--t-base);
+  }
+  :root[data-desk] .relay-widget-shell :is([data-testid='swap-button'], [data-testid='widget-connect-wallet-button']):hover:not(:disabled)::after,
+  :root[data-desk] .console-main .trade-submit:hover:not(:disabled)::after { width: 100%; }
+  :root[data-desk] .relay-widget-shell :is([data-testid='swap-button'], [data-testid='widget-connect-wallet-button']):hover:not(:disabled),
+  :root[data-desk] .console-main .trade-submit:hover:not(:disabled) { color: var(--text) !important; background: radial-gradient(70% 110% at 50% 100%, color-mix(in oklab, var(--mint) 20%, transparent), transparent) !important; }
+  :root[data-desk] .relay-widget-shell :is([data-testid='swap-button'], [data-testid='widget-connect-wallet-button']):active:not(:disabled),
+  :root[data-desk] .console-main .trade-submit:active:not(:disabled) { transform: scale(.98); }
+  :root[data-desk] .relay-widget-shell [data-testid='swap-button']:disabled,
+  :root[data-desk] .console-main .trade-submit:disabled { background: none !important; color: var(--text-3) !important; text-shadow: none; opacity: 1 !important; }
+  :root[data-desk] .relay-widget-shell [data-testid='swap-button']:disabled::after,
+  :root[data-desk] .console-main .trade-submit:disabled::after { background: var(--line-strong); box-shadow: none; }
+  :root[data-desk] .console-main .spotlight::after { content: none; }
+
+  /* Limit & DCA: the same open sections as the Swap form. */
+  :root[data-desk] .console-main .trade-card { display: grid; gap: 0; }
+  
+  
+  
+  
+  
+  
+  :root[data-desk] .console-main .trade-field { padding: 22px 0; border-radius: 0; background: none; box-shadow: inset 0 -1px 0 var(--line); }
+  :root[data-desk] .console-main .trade-field:focus-within { box-shadow: inset 0 -1px 0 var(--mint); }
+  :root[data-desk] .console-main .trade-field-main input, :root[data-desk] .console-main .trade-output { font-size: 40px; font-weight: 650; letter-spacing: -.035em; }
+  :root[data-desk] .console-main .token-picker-button, :root[data-desk] .console-main .token-picker-button.is-empty { height: auto; padding: 4px 0 4px 6px; border-radius: 0; background: none; box-shadow: none; color: var(--text); }
+  :root[data-desk] .console-main .token-picker-button.is-empty { color: var(--mint); }
+  :root[data-desk] .console-main .trade-pill { height: auto; padding: 0; border-radius: 0; background: none; box-shadow: none; color: var(--text-2); }
+  :root[data-desk] .console-main .trade-flip { position: relative; z-index: 2; justify-self: center; width: 34px; height: 34px; margin: -17px 0; border: 0; border-radius: 50%; background: var(--bg); box-shadow: 0 0 0 1px var(--line); color: var(--text-2); }
+  :root[data-desk] .app-shell .console-main .trade-quick { gap: 20px; }
+  :root[data-desk] .app-shell .console-main .trade-quick button { min-height: 34px; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--text-2); font-size: 14px; font-weight: 700; }
+  :root[data-desk] .app-shell .console-main .trade-quick button:hover:not(:disabled) { background: none; color: var(--text); }
+  :root[data-desk] .app-shell .console-main .trade-quick button[aria-pressed='true'] { background: none; box-shadow: inset 0 -2px 0 var(--mint); color: var(--mint); }
+  :root[data-desk] .console-main .trade-options { border-radius: 0; background: none; box-shadow: inset 0 -1px 0 var(--line); }
+  :root[data-desk] .console-main .trade-option { min-height: 56px; padding: 12px 0; }
+  :root[data-desk] .console-main .trade-count { width: 56px; min-height: 34px; padding: 0; border-radius: 0; background: none; box-shadow: inset 0 -1px 0 var(--line-strong); }
+  :root[data-desk] .console-main .trade-submit { margin-top: 14px; }
+  :root[data-desk] .console-main .trade-note { padding: 0; }
+  :root[data-desk] .console-main .trade-output.is-empty { padding: 10px 0; color: var(--text-3); font-size: 17px; font-weight: 600; letter-spacing: 0; }
+
+  /* Side info: open sections; "Start earning" as a mint text link, not a button box. */
+  
+  
+
+}

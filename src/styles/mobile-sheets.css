@@ -1,0 +1,97 @@
+/* ==========================================================================
+   Phone pop-ups: every one opens as the Perps Advanced bottom sheet (slides up, title + ✕, scrolls inside).
+   - MobileSheet (src/components/MobileSheet.tsx) reuses `.pa-layer` / `.pa-dialog.pam-sheet`.
+   - Native <dialog>s (share, bug report, notifications, token alerts, partner, chart) get the same look here.
+   Inside a sheet: rows and text, no boxes; the chosen option is mint with a short light line.
+   ========================================================================== */
+@media (max-width: 760px) {
+  /* ---------- Native dialogs as bottom sheets ---------- */
+  dialog:is(.bug-dialog, .share-dialog, .chart-modal)[open] {
+    inset: auto 0 0 0;
+    width: 100%;
+    max-width: 100%;
+    max-height: 88dvh;
+    margin: 0;
+    border-radius: 18px 18px 0 0;
+    box-shadow: inset 0 1px 0 var(--line-strong);
+    animation: pa-up 300ms var(--ease-out) both;
+  }
+  dialog:is(.bug-dialog, .share-dialog, .chart-modal)::backdrop { background: rgb(0 0 0 / 50%); }
+  dialog.share-dialog[open] { overflow-y: auto; }
+  dialog.share-dialog .share-dialog-body { padding: 16px 16px calc(16px + env(safe-area-inset-bottom)); }
+  dialog.bug-dialog .bug-dialog-heading { padding: 16px 16px 14px; background: none; }
+  dialog.bug-dialog .bug-dialog-icon { display: none; }
+  dialog.bug-dialog .bug-dialog-fields { padding: 16px; }
+  
+
+  /* The More sheet slides up the same way. */
+  .more-sheet { border-radius: 18px 18px 0 0; animation: pa-up 300ms var(--ease-out) both; }
+
+  /* ---------- Slippage ---------- */
+  .slip-sheet .swap-settings-help { margin: 0; }
+  .slip-sheet .swap-slippage-modes { display: flex; gap: 22px; width: 100%; margin: 0; padding: 0; border-radius: 0; background: none; box-shadow: inset 0 -1px 0 var(--line); }
+  .slip-sheet .swap-slippage-modes > button { position: relative; min-height: 44px; padding: 0; border-radius: 0; background: none; box-shadow: none; color: var(--text-3); font-size: 15px; font-weight: 700; }
+  .slip-sheet .swap-slippage-modes > button[aria-pressed='true'] { background: none; box-shadow: none; color: var(--mint); }
+  .slip-sheet .swap-slippage-modes > button[aria-pressed='true']::after { content: ''; position: absolute; bottom: 0; left: 50%; width: 24px; height: 2px; margin-left: -12px; border-radius: 2px 2px 0 0; background: var(--mint); box-shadow: 0 0 10px var(--mint-glow); }
+  .slip-sheet .swap-slippage-label { margin: 6px 0 0; }
+  .slip-sheet .swap-slippage-input-wrap { padding: 0; border-radius: 0; background: none; box-shadow: inset 0 -1px 0 var(--line-strong); }
+  .slip-sheet .swap-slippage-input-wrap:focus-within { box-shadow: inset 0 -1px 0 var(--mint); }
+  .slip-sheet .swap-slippage-input-wrap input { min-height: 46px; padding: 0; font-size: 20px; }
+  .slip-sheet .swap-slippage-presets { display: flex; gap: 24px; margin: 4px 0 0; }
+  .slip-sheet .swap-slippage-presets button { position: relative; min-height: 40px; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--text-2); font: 700 15px var(--sans); }
+  .slip-sheet .swap-slippage-presets button[aria-pressed='true'] { background: none; box-shadow: inset 0 -2px 0 var(--mint); color: var(--mint); }
+
+  /* ---------- Launch filters ---------- */
+  
+
+  /* ---------- Portfolio lookup ---------- */
+  
+  
+  
+  
+
+  /* ---------- Following (Tracker) ---------- */
+  .tk-following-sheet .tk-limit-note, .tk-following-sheet .tk-muted { margin: 0; color: var(--text-3); font-size: 13px; line-height: 1.45; }
+  .tk-following-sheet .tk-wallets li { padding: 12px 0; border-top: 0; box-shadow: inset 0 -1px 0 var(--line); }
+  .tk-following-sheet .tk-icon { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; background: none; color: var(--text-3); font-size: 15px; cursor: pointer; }
+  
+  
+
+  /* ---------- Page end: the footer follows the content directly (no empty band) ---------- */
+  .site-footer { margin-top: 0; }
+  .page-wrap:is(:has(> .pf-page), :has(> .tk-page), :has(> .swap-page), :has(> .discover-page)) { padding-bottom: 0; }
+  .tk-frame .tk-feed { padding-bottom: 6px; box-shadow: none; }
+  .tk-frame .tk-feed .tk-pager { padding-bottom: 8px; }
+}
+
+/* ==========================================================================
+   Inside the native dialogs (every screen size): flat fields on lines, text tabs, rows split by lines. No boxes.
+   ========================================================================== */
+/* ---------- Inside the dialog sheets: flat fields on lines, secondary actions as text ---------- */
+dialog:is(.bug-dialog, .share-dialog) :is(input:not([type='checkbox']):not([type='radio']):not([type='file']), textarea, select) { border: 0; border-radius: 0; background: none; box-shadow: inset 0 -1px 0 var(--line-strong); }
+dialog:is(.bug-dialog, .share-dialog) :is(input:not([type='checkbox']):not([type='radio']):not([type='file']), textarea, select):focus { box-shadow: inset 0 -1px 0 var(--mint); }
+dialog:is(.bug-dialog, .share-dialog) :is(input:not([type='checkbox']):not([type='radio']):not([type='file']), textarea) { padding-inline: 0; }
+dialog.bug-dialog details, dialog.bug-dialog [class*='attach'] { border-radius: 0; background: none; box-shadow: inset 0 -1px 0 var(--line); }
+dialog:is(.bug-dialog, .share-dialog) .secondary-button { padding-inline: 8px; border-radius: 0; background: none; box-shadow: none; color: var(--text); font-weight: 700; }
+dialog:is(.bug-dialog, .share-dialog) .ghost-button { padding-inline: 8px; background: none; box-shadow: none; color: var(--text-2); font-weight: 700; }
+
+/* ---------- Notifications and Token alerts: Account-sheet rows (label left, state or action right) ---------- */
+dialog.tk-notify-dialog .bug-dialog-heading { border-bottom: 0; }
+dialog.tk-notify-dialog .tk-notify-body { gap: 10px; padding: 0 16px calc(16px + env(safe-area-inset-bottom)); }
+dialog.tk-notify-dialog .segmented.tk-notify-tabs { display: flex; gap: 22px; width: 100%; padding: 0; border-radius: 0; background: none; box-shadow: inset 0 -1px 0 var(--line); -webkit-backdrop-filter: none; backdrop-filter: none; }
+dialog.tk-notify-dialog .segmented.tk-notify-tabs > button { min-height: 44px; padding: 0; border-radius: 0; background: none; box-shadow: none; color: var(--text-3); font-size: 15px; font-weight: 700; }
+dialog.tk-notify-dialog .segmented.tk-notify-tabs > button:is([aria-pressed='true'], [aria-selected='true']) { background: none; box-shadow: none; color: var(--mint); }
+dialog.tk-notify-dialog .segmented.tk-notify-tabs > button:is([aria-pressed='true'], [aria-selected='true'])::after { bottom: 0; width: 24px; height: 2px; margin-left: -12px; border-radius: 2px 2px 0 0; background: var(--mint); box-shadow: 0 0 10px var(--mint-glow); }
+dialog.tk-notify-dialog .tk-channels { gap: 0; padding: 0; border-radius: 0; background: none; box-shadow: none; }
+dialog.tk-notify-dialog .tk-channel { padding: 12px 0; border-radius: 0; background: none; box-shadow: inset 0 -1px 0 var(--line); }
+dialog.tk-notify-dialog .tk-channel-icon, dialog.tk-notify-dialog .tk-channel.is-on .tk-channel-icon { width: 24px; height: 24px; border-radius: 0; background: none; box-shadow: none; }
+dialog.tk-notify-dialog .tk-channel-btn, .app-shell dialog.tk-notify-dialog .tk-channel-btn { min-height: 32px; padding: 0; border-radius: 0; background: none; box-shadow: none; color: var(--mint); font-weight: 700; }
+dialog.tk-notify-dialog .tk-channel-btn.is-quiet, .app-shell dialog.tk-notify-dialog .tk-channel-btn.is-quiet { color: var(--text-2); }
+
+dialog.tk-notify-dialog .tk-panel { padding: 0; border-radius: 0; background: none; box-shadow: none; }
+dialog.tk-notify-dialog :is(.tk-push-kinds, .tk-push-actions) button:not(.primary-button) { border-radius: 0; background: none; box-shadow: none; }
+dialog.tk-notify-dialog .tk-channel-btn:disabled, .app-shell dialog.tk-notify-dialog .tk-channel-btn:disabled { background: none !important; box-shadow: none !important; color: var(--text-3); }
+/* Channel state (On / Unavailable / pending): plain text, mint when on. */
+dialog.tk-notify-dialog :is(.chip, .tk-pending) { padding: 0; border-radius: 0; background: none !important; box-shadow: none !important; color: var(--text-3); font-size: 13.5px; font-weight: 700; }
+dialog.tk-notify-dialog .chip.chip-up { color: var(--mint); }
+

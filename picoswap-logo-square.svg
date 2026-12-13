@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" fill="none">
+  <title>PicoSwap square logo</title>
+  <rect width="1024" height="1024" rx="160" fill="#0C1010" />
+  <circle cx="512" cy="440" r="310" fill="url(#glow)" />
+  <g fill="#A4F2CA">
+    <path d="M307 476 365 262h74l-58 214h-74Z" />
+    <path d="M422 522 491 228h78l-69 294h-78Z" />
+    <path d="m553 476 47-183h74l-47 183h-74Z" />
+  </g>
+  <text x="512" y="710" text-anchor="middle" fill="#F4F7F5" font-family="Arial, Helvetica, sans-serif" font-size="112" font-weight="700" letter-spacing="-6">picoswap<tspan fill="#A4F2CA">.xyz</tspan></text>
+  <defs>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="matrix(0 310 -310 0 512 440)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A4F2CA" stop-opacity=".095" />
+      <stop offset="1" stop-color="#A4F2CA" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+</svg>

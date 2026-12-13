@@ -1,0 +1,520 @@
+/* ==========================================================================
+   PicoSwap design system — tokens, primitives and motion.
+   Pages build on these; see DESIGN.md for the rules.
+   ========================================================================== */
+
+@layer reset;
+
+@property --angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+
+:root {
+  color-scheme: dark;
+
+  /* Type */
+  --sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+  --mono: 'Geist Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  /* Surfaces: one canvas, one raised layer, one inset layer. Lines are mint-tinted. */
+  --bg: #070b0a;
+  --bg-raised: #0e1513;
+  --bg-raised-2: #141d1a;
+  --bg-inset: #0a100e;
+  --glass: rgb(14 21 19 / 72%);
+  --line: rgb(164 242 202 / 7%);
+  --line-strong: rgb(164 242 202 / 15%);
+  --highlight: rgb(255 255 255 / 5%);
+
+  /* Text */
+  --text: #eef6f2;
+  --text-2: #a2b3ab;
+  /* Faint text: was #66776f (4.2:1 on --bg, just short for small labels); now 4.7:1, still well below --text-2. */
+  --text-3: #6f8078;
+
+  /* Brand */
+  --mint: #a4f2ca;
+  --mint-strong: #cffce4;
+  --mint-ink: #05140d;
+  --down-ink: #1a0606;
+  --mint-soft: rgb(164 242 202 / 10%);
+  --mint-glow: rgb(164 242 202 / 18%); /* dimmed 24 Nov 2026 (was 32%): glows read calmer and more professional */
+  --teal: #3fd6c0;
+  --brand-gradient: linear-gradient(120deg, #cffce4 0%, #a4f2ca 40%, #3fd6c0 100%);
+
+  /* Status */
+  --up: #7ff0b4;
+  --down: #ff8b84;
+  --warn: #f6c76b;
+  --up-soft: rgb(127 240 180 / 12%);
+  --down-soft: rgb(255 139 132 / 12%);
+  --warn-soft: rgb(246 199 107 / 12%);
+
+  /* Shape */
+  --r-xs: 8px;
+  --r-sm: 11px;
+  --r-md: 15px;
+  --r-lg: 22px;
+  --r-xl: 30px;
+  --r-pill: 999px;
+  --shadow-card: inset 0 1px 0 var(--highlight), 0 1px 2px rgb(0 0 0 / 40%), 0 24px 64px -28px rgb(0 0 0 / 75%);
+  --shadow-pop: inset 0 1px 0 var(--highlight), 0 18px 48px -12px rgb(0 0 0 / 70%);
+
+  /* Motion: fast, decisive ease-out; a little spring for things you touch. */
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --t-fast: 120ms;
+  --t-base: 200ms;
+  --t-slow: 360ms;
+
+  /* Layout */
+  --page-max: 1180px;
+  --gutter: clamp(16px, 4vw, 40px);
+  --header-h: 68px;
+
+  font-family: var(--sans);
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f4f7f5;
+  --bg-raised: #ffffff;
+  --bg-raised-2: #f0f4f2;
+  --bg-inset: #eaf0ed;
+  --glass: rgb(255 255 255 / 76%);
+  --line: rgb(9 80 52 / 9%);
+  --line-strong: rgb(9 80 52 / 17%);
+  --highlight: rgb(255 255 255 / 90%);
+  --text: #0d1913;
+  --text-2: #4a5a52;
+  /* Faint text: was #7d8c85 (3.3:1, too light for small labels); now 5.1:1, still clearly lighter than --text-2. */
+  --text-3: #5f6e67;
+  --mint: #0b7a4d;
+  --mint-strong: #075c39;
+  --mint-ink: #ffffff;
+  --down-ink: #ffffff;
+  --mint-soft: rgb(11 122 77 / 9%);
+  --mint-glow: rgb(11 122 77 / 14%);
+  --teal: #0a7568;
+  --brand-gradient: linear-gradient(120deg, #075c39 0%, #0b7a4d 45%, #0c8f80 100%);
+  /* Small green and amber text (ticker changes, statuses, warnings) need 4.5:1 on the page: deeper than before. */
+  --up: #087a48;
+  --down: #c2362d;
+  --warn: #8a5c06;
+  --up-soft: rgb(11 138 82 / 10%);
+  --down-soft: rgb(194 54 45 / 9%);
+  --warn-soft: rgb(168 112 10 / 10%);
+  --shadow-card: 0 1px 2px rgb(16 40 28 / 6%), 0 18px 48px -24px rgb(16 40 28 / 22%);
+  --shadow-pop: 0 18px 48px -12px rgb(16 40 28 / 25%);
+}
+
+/* ---------- Reset ----------
+   Lives in a low-priority cascade layer so third-party widgets (Relay, Reown) keep their own
+   button/input colours: any unlayered rule, including theirs, beats a layered one. */
+@layer reset {
+*, *::before, *::after { box-sizing: border-box; }
+/* Nothing scrolls the page sideways: on the whole page, not only body (iPhone Safari let a phone drag it left and right).
+   clip, not hidden: no scroll container, so sticky headers keep working. */
+html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; overflow-x: hidden; overflow-x: clip; }
+body { min-width: 0; margin: 0; font-size: 15px; line-height: 1.5; background: var(--bg); overflow-x: hidden; overflow-x: clip; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .5; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+/* No blanket svg rule: third-party icons (e.g. Relay's search icon) collapse to 0 width under max-width and
+   their artwork then overflows invisibly at full size, covering lists and swallowing clicks and scrolling. */
+h1, h2, h3, p, dl, dd, figure { margin: 0; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+code { font-family: var(--mono); font-size: .92em; }
+::selection { background: var(--mint-glow); color: var(--text); }
+/* Owner, 4 Dec 2026: no ring or border around a button, link or tab after it's clicked or selected, anywhere in the
+   app. Keyboard users still see where they are: the focused control's text is underlined instead of ringed. */
+:focus, :focus-visible { outline: none; }
+h2 { font-size: 19px; font-weight: 650; letter-spacing: -.02em; }
+h3 { font-size: 16px; font-weight: 650; letter-spacing: -.015em; }
+
+}
+
+/* Numbers line up and read as data. */
+.num, td, output { font-variant-numeric: tabular-nums; }
+.mono { font-family: var(--mono); letter-spacing: -.01em; }
+
+/* ---------- Ambient canvas ---------- */
+body::before {
+  content: '';
+  position: fixed;
+  inset: -20vmax;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(38vmax 28vmax at 50% 0%, rgb(164 242 202 / 13%), transparent 70%),
+    radial-gradient(30vmax 26vmax at 92% 18%, rgb(63 214 192 / 8%), transparent 70%),
+    radial-gradient(34vmax 30vmax at 6% 72%, rgb(164 242 202 / 5%), transparent 70%);
+  animation: aurora-drift 26s var(--ease-out) infinite alternate;
+}
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+:root[data-theme='light'] body::before {
+  background:
+    radial-gradient(38vmax 28vmax at 50% 0%, rgb(11 122 77 / 9%), transparent 70%),
+    radial-gradient(30vmax 26vmax at 92% 18%, rgb(12 143 128 / 6%), transparent 70%);
+}
+:root[data-theme='light'] body::after { opacity: .025; }
+@keyframes aurora-drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-3vmax, 2vmax, 0) scale(1.06); }
+}
+
+/* ---------- Layout ---------- */
+.page-wrap { width: min(100%, var(--page-max)); margin-inline: auto; padding: clamp(28px, 5vw, 56px) var(--gutter) 56px; }
+.page-heading { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 16px 24px; margin-bottom: clamp(22px, 3vw, 34px); }
+.page-heading h1 { font-size: clamp(34px, 5vw, 54px); font-weight: 650; letter-spacing: -.055em; line-height: 1.02; }
+.page-heading p { max-width: 62ch; margin-top: 12px; color: var(--text-2); font-size: 16px; }
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--mint);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.gradient-text { background: var(--brand-gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* ---------- Surfaces ----------
+   .panel is the one card. It has no hard border: a hairline ring + inner highlight.
+   Nest content directly inside; never put a .panel inside a .panel. */
+.panel {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: linear-gradient(180deg, var(--bg-raised), color-mix(in oklab, var(--bg-raised) 88%, var(--bg)));
+  box-shadow: var(--shadow-card);
+}
+.glass {
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+}
+.inset {
+  border-radius: var(--r-md);
+  background: var(--bg-inset);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+/* Cursor spotlight: any element with .spotlight gets a soft glow under the pointer
+   (the --mx/--my variables are set by a single delegated listener in the app shell). */
+.spotlight { --mx: 50%; --my: -200px; }
+.spotlight::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(420px circle at var(--mx) var(--my), rgb(164 242 202 / 7%), transparent 45%);
+  opacity: 0;
+  transition: opacity var(--t-slow) var(--ease-out);
+}
+.spotlight:hover::after { opacity: 1; }
+
+/* ---------- Buttons ----------
+   Every pressable thing reacts instantly: lift on hover, squish on press. */
+.primary-button, .secondary-button, .wallet-button, .ghost-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 18px;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--r-pill);
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: -.005em;
+  white-space: nowrap;
+  transition: transform var(--t-fast) var(--ease-out), background-color var(--t-base) var(--ease-out), box-shadow var(--t-base) var(--ease-out), color var(--t-base);
+  user-select: none;
+}
+.primary-button, .wallet-button {
+  background: var(--mint);
+  color: var(--mint-ink);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 40%), 0 0 0 0 var(--mint-glow);
+}
+.primary-button::before, .wallet-button::before {
+  /* light sweep on hover */
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 20%, rgb(255 255 255 / 45%) 50%, transparent 80%);
+  transform: translateX(-120%);
+  transition: transform 0s;
+}
+.primary-button:not(:disabled):hover, .wallet-button:hover {
+  background: var(--mint-strong);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 40%), 0 8px 28px -6px var(--mint-glow);
+  transform: translateY(-1px);
+}
+.primary-button:not(:disabled):hover::before, .wallet-button:hover::before { transform: translateX(120%); transition: transform 700ms var(--ease-out); }
+.secondary-button, .ghost-button {
+  background: var(--bg-raised-2);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+.ghost-button { background: transparent; box-shadow: none; color: var(--text-2); }
+.secondary-button:not(:disabled):hover, .ghost-button:not(:disabled):hover { background: color-mix(in oklab, var(--bg-raised-2) 70%, var(--mint) 8%); color: var(--text); transform: translateY(-1px); }
+.primary-button:not(:disabled):active, .secondary-button:not(:disabled):active, .wallet-button:active, .ghost-button:not(:disabled):active, .icon-button:not(:disabled):active {
+  transform: translateY(0) scale(.96);
+  transition-duration: 60ms;
+}
+.icon-button {
+  display: inline-grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--text-2);
+  transition: background-color var(--t-base) var(--ease-out), color var(--t-base), transform var(--t-fast) var(--ease-out);
+}
+.icon-button:hover { background: var(--mint-soft); color: var(--text); }
+.icon-button svg { width: 18px; height: 18px; }
+
+
+
+/* ---------- Form controls (default look; layered so widgets can restyle their own) ---------- */
+@layer reset {
+input, select, textarea {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--r-sm);
+  outline: 0;
+  background: var(--bg-inset);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  transition: box-shadow var(--t-base) var(--ease-out), background-color var(--t-base);
+}
+textarea { padding-block: 12px; resize: vertical; }
+input:hover, select:hover, textarea:hover { box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--mint) 35%, transparent); }
+input:focus, select:focus, textarea:focus { box-shadow: inset 0 0 0 1px var(--mint), 0 0 0 4px var(--mint-soft); }
+input::placeholder, textarea::placeholder { color: var(--text-3); }
+input[type='number'] { font-variant-numeric: tabular-nums; }
+select {
+  appearance: none;
+  padding-right: 36px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a4f2ca' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px;
+  cursor: pointer;
+}
+label { color: var(--text-2); font-size: 13px; font-weight: 550; }
+
+}
+
+/* Segmented control. Used for tabs and modes; [aria-pressed]/[aria-selected] marks the active item. */
+.segmented, .swap-mode-switch, .swap-slippage-modes {
+  position: relative;
+  display: inline-flex;
+  gap: 2px;
+  padding: 4px;
+  border-radius: var(--r-pill);
+  background: var(--bg-inset);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.segmented > button, .swap-mode-switch > button, .swap-slippage-modes > button {
+  position: relative;
+  z-index: 1;
+  min-height: 34px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--text-2);
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: color var(--t-base) var(--ease-out), background-color var(--t-base) var(--ease-out), box-shadow var(--t-base);
+}
+.segmented > button:hover, .swap-mode-switch > button:hover, .swap-slippage-modes > button:hover { color: var(--text); }
+.segmented > button[aria-pressed='true'], .segmented > button[aria-selected='true'], .swap-mode-switch > button[aria-pressed='true'], .swap-slippage-modes > button[aria-pressed='true'] {
+  background: var(--bg-raised-2);
+  color: var(--text);
+  box-shadow: inset 0 1px 0 var(--highlight), 0 0 0 1px var(--line-strong), 0 4px 12px -8px rgb(0 0 0 / 50%);
+  animation: seg-pop var(--t-base) var(--ease-spring);
+}
+@keyframes seg-pop { from { transform: scale(.94); } to { transform: scale(1); } }
+
+/* Chips */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 26px;
+  padding: 0 10px;
+  border-radius: var(--r-pill);
+  background: var(--mint-soft);
+  color: var(--mint);
+  font-size: 12px;
+  font-weight: 650;
+}
+.chip-up { background: var(--up-soft); color: var(--up); }
+.chip-down { background: var(--down-soft); color: var(--down); }
+.chip-warn { background: var(--warn-soft); color: var(--warn); }
+.positive { color: var(--up); }
+.negative { color: var(--down); }
+
+/* Live dot */
+.live-dot { position: relative; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--mint); }
+.live-dot::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: inherit; animation: ping 1.8s var(--ease-out) infinite; }
+@keyframes ping { 0% { transform: scale(1); opacity: .7; } 80%, 100% { transform: scale(2.8); opacity: 0; } }
+
+/* Metrics: a label above a big number. */
+
+
+
+
+/* ---------- Tables ----------
+   No grid lines. Rows separate by hairlines, highlight on hover, enter with a stagger. */
+.table-scroll { width: 100%; overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; }
+th {
+  position: sticky;
+  top: 0;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  color: var(--text-3);
+  font-size: 11.5px;
+  font-weight: 650;
+  letter-spacing: .06em;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+td { padding: 14px; border-bottom: 1px solid var(--line); vertical-align: middle; white-space: nowrap; }
+tbody tr { transition: background-color var(--t-fast) var(--ease-out); }
+tbody tr:hover { background: color-mix(in oklab, var(--mint) 5%, transparent); }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr { animation: row-in var(--t-slow) var(--ease-out) both; }
+tbody tr:nth-child(2) { animation-delay: 25ms; } tbody tr:nth-child(3) { animation-delay: 50ms; }
+tbody tr:nth-child(4) { animation-delay: 75ms; } tbody tr:nth-child(5) { animation-delay: 100ms; }
+tbody tr:nth-child(6) { animation-delay: 125ms; } tbody tr:nth-child(7) { animation-delay: 150ms; }
+tbody tr:nth-child(8) { animation-delay: 175ms; } tbody tr:nth-child(9) { animation-delay: 200ms; }
+tbody tr:nth-child(n+10) { animation-delay: 225ms; }
+@keyframes row-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+
+
+
+
+.empty-table { display: grid; justify-items: center; gap: 6px; padding: 48px 16px; color: var(--text-2); text-align: center; white-space: normal; }
+.empty-table strong { color: var(--text); font-size: 15px; }
+.table-pagination { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 16px; color: var(--text-2); font-size: 13px; }
+.table-pagination button { min-height: 34px; padding: 0 14px; border: 0; border-radius: var(--r-pill); background: var(--bg-inset); box-shadow: inset 0 0 0 1px var(--line); color: var(--text); font-size: 13px; font-weight: 600; transition: background-color var(--t-base), transform var(--t-fast) var(--ease-out); }
+.table-pagination button:not(:disabled):hover { background: var(--mint-soft); }
+.table-pagination button:not(:disabled):active { transform: scale(.95); }
+.table-pagination strong { color: var(--text); }
+
+
+/* ---------- Loading ---------- */
+.skeleton {
+  border-radius: var(--r-xs);
+  background: linear-gradient(90deg, var(--bg-raised-2) 0%, color-mix(in oklab, var(--bg-raised-2) 70%, var(--mint) 10%) 50%, var(--bg-raised-2) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.3s linear infinite;
+}
+@keyframes shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+.spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 650ms linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- Entrance motion ----------
+   .reveal children rise in with a stagger: set style="--i: n" on each child. */
+.reveal > * { animation: rise-in var(--t-slow) var(--ease-out) backwards; animation-delay: calc(var(--i, 0) * 45ms); }
+/* Entrance animations end at the element's normal look and use `backwards` fill, so nothing stays applied afterwards:
+   Safari keeps text it painted for a lingering animation (or a blur) as tiles and can show thin gaps across it. */
+@keyframes rise-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pop-in { from { opacity: 0; transform: translateY(6px) scale(.97); } to { opacity: 1; transform: none; } }
+
+/* Links */
+.text-link { color: var(--mint); font-weight: 600; transition: color var(--t-base); }
+.text-link:hover { color: var(--mint-strong); }
+
+/* ---------- Dialogs ---------- */
+dialog {
+  max-width: min(560px, calc(100vw - 24px));
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-lg);
+  background: var(--bg-raised);
+  color: var(--text);
+  box-shadow: 0 0 0 1px var(--line-strong), var(--shadow-pop);
+}
+dialog[open] { animation: pop-in var(--t-base) var(--ease-out); }
+dialog::backdrop { background: rgb(2 6 5 / 62%); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); animation: fade-in var(--t-base) var(--ease-out); }
+
+/* ---------- Accessibility & motion preferences ---------- */
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; animation-delay: 0ms !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
+  body::before { animation: none; }
+}
+
+
+
+/* Native dropdown lists: some browsers (Chrome on Windows) draw them light even on a dark page,
+   which leaves light option text unreadable. Theme colours keep them legible in both themes. */
+select option, select optgroup { background-color: var(--bg-raised); color: var(--text); }
+select option:checked { background-color: color-mix(in srgb, var(--bg-raised) 78%, var(--mint) 22%); color: var(--text); }
+select option:disabled { color: var(--text-3); }
+
+/* Checkbox in the app's style. The global input rule above is for text fields; checkboxes opt in to this class. */
+input.pico-check {
+  appearance: none; -webkit-appearance: none; flex: 0 0 auto;
+  width: 18px; height: 18px; min-height: 0; margin: 0; padding: 0;
+  border-radius: 5px; background: var(--bg-inset); box-shadow: inset 0 0 0 1.5px var(--line-strong);
+  cursor: pointer; display: inline-grid; place-content: center;
+  transition: background-color var(--t-fast), box-shadow var(--t-fast);
+}
+input.pico-check::after {
+  content: ""; width: 10px; height: 10px; transform: scale(0); transition: transform var(--t-fast) var(--ease-out);
+  background: var(--mint-ink);
+  clip-path: polygon(14% 44%, 0 59%, 39% 100%, 100% 17%, 86% 4%, 38% 70%);
+}
+input.pico-check:checked { background: var(--mint); box-shadow: none; }
+input.pico-check:checked::after { transform: scale(1); }
+input.pico-check:hover { box-shadow: inset 0 0 0 1.5px var(--mint); }
+input.pico-check:checked:hover { box-shadow: none; filter: brightness(1.05); }
+input.pico-check:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+
+/* Owner, 4 Dec 2026: no ring or border around a button, link, tab or menu item after it's clicked or selected,
+   anywhere in the app (outside any layer so it beats every component's own focus ring). Keyboard users still see
+   where they are: the focused control's text is underlined. */
+:where(button, a, summary, label, [role='button'], [role='tab'], [role='menuitem'], [role='option'], [tabindex]):is(:focus, :focus-visible) { outline: none !important; }
+:where(button, a, summary, [role='button'], [role='tab'], [role='menuitem'], [role='option']):focus-visible { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }

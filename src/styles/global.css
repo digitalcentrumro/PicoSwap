@@ -1,0 +1,48 @@
+/* Fonts load from the page head (AppLayout.astro, access.astro), not an @import here: faster first text. */
+
+
+@import './base.css';
+@import './shell.css';
+@import './page-swap.css';
+@import './page-trade.css';
+@import './page-console.css';
+@import './page-portfolio.css';
+@import './page-folio.css';
+@import './page-watchlist.css';
+@import './page-launches.css';
+@import './page-activity.css';
+@import './page-earn.css';
+@import './page-treasury-uptime-safety.css';
+@import './page-info.css';
+@import './page-info-frame.css';
+@import './page-misc-frames.css';
+@import './controls.css';
+@import './page-swap-mobile.css';
+@import './page-launches-mobile.css';
+@import './page-folio-mobile.css';
+@import './mobile-sheets.css';
+@import './page-earn-mobile.css';
+@import './page-treasury-mobile.css';
+@import './page-info-mobile.css';
+@import './page-safety-activity-mobile.css';
+@import './wallet-menu.css';
+@import './sheet-close.css';
+@import './dialogs-desktop.css';
+@import './design-lab.css';
+@import './deck.css';
+@import './deck-kit.css';
+@import './deck-pages.css';
+@import './deck-floors.css';
+@import './deck-glow.css';
+@import './deck-ring.css';
+@import './deck-overlays.css';
+@import './modals-privy.css';
+@import './page-about.css';
+@import './earnings.css';
+@import './levels.css';
+/* Design v2 (2 Dec 2026): tokens, type and the new landing / docs layer. Remove this line to roll the pass back. */
+@import './design-v2.css';
+@import './landing.css';
+/* PicoSwap Perps app (4 Dec 2026): src/components/perps-app/. */
+/* Best / worst performers bar on Swap and Perps (4 Dec 2026). */
+@import './movers.css';

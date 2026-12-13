@@ -1,0 +1,123 @@
+---
+import '../styles/fonts.css';
+import '../styles/global.css';
+// The app's own look (header nav, home): loaded after every other stylesheet, scoped by html[data-site].
+import '../styles/site-swap.css';
+import { OLD_THEME_KEY, prefCookieName, readCookieValue, THEME_KEY } from '../lib/shared-prefs';
+import { INSTALLED_COOKIE, isOneSiteRequest, sharedCookieDomain, siteOrigins } from '../lib/site';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath: string;
+  ogImage?: string;
+  /** The URL link previews open (og:url). Defaults to the canonical URL; invite links keep their ?ref here. */
+  shareUrl?: string;
+}
+
+const { title, description, canonicalPath, ogImage = 'default', shareUrl } = Astro.props;
+const site = 'swap';
+const origin = siteOrigins(Astro.url).swap;
+const ogImageUrl = `${origin}/og/${ogImage}.png`;
+const canonicalUrl = `${origin}${canonicalPath}`;
+// Phones get the phone layout (lib/site.ts); the page's links and tabs read this.
+const oneSite = isOneSiteRequest(Astro.request) ? '1' : undefined;
+// The saved theme (lib/shared-prefs): drawn by the server, so the page never flashes the other theme.
+const savedTheme = readCookieValue(Astro.request.headers.get('cookie'), prefCookieName(THEME_KEY));
+const oldThemeCookie = prefCookieName(OLD_THEME_KEY);
+const theme = savedTheme === 'light' ? 'light' : 'dark';
+const themeSaved = savedTheme === 'light' || savedTheme === 'dark';
+const prefDomain = sharedCookieDomain(Astro.url.hostname) ?? '';
+---
+
+<!doctype html>
+<html lang="en" class={theme} data-theme={theme} data-desk="deck" data-site={site} data-one-site={oneSite}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content={theme === 'light' ? '#ffffff' : '#0c1010'} />
+    <!-- Fonts are served from our own site (src/styles/fonts.css): no wait on Google before the first paint. -->
+    <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <script is:inline define:vars={{ prefDomain, themeSaved, installedCookie: INSTALLED_COOKIE, themeKey: THEME_KEY, oldThemeKey: OLD_THEME_KEY, oldThemeCookie }}>
+      // Shared settings (src/lib/shared-prefs.ts): a cookie on the app's domain plus this site's own storage.
+      window.__psSavePref = function (key, value) {
+        try { localStorage.setItem(key, value); } catch {}
+        try {
+          var name = 'ps_' + key.replace(/^picoswap:/, '').replace(/[^a-z0-9]+/gi, '_');
+          document.cookie = name + '=' + encodeURIComponent(value) + '; Path=/; Max-Age=34560000; SameSite=Lax'
+            + (location.protocol === 'https:' ? '; Secure' : '') + (prefDomain ? '; Domain=' + prefDomain : '');
+        } catch {}
+      };
+      // One-time theme reset (src/lib/shared-prefs.ts): the old saved theme is cleared, on this site and in the shared cookie.
+      try {
+        localStorage.removeItem(oldThemeKey);
+        if (document.cookie.indexOf(oldThemeCookie + '=') !== -1) {
+          document.cookie = oldThemeCookie + '=; Path=/; Max-Age=0' + (prefDomain ? '; Domain=' + prefDomain : '');
+          document.cookie = oldThemeCookie + '=; Path=/; Max-Age=0';
+        }
+      } catch {}
+      // iPhone and iPad: no automatic zoom when a text field smaller than 16px is tapped (it left the page zoomed in and
+      // dragging sideways). Safari still lets people pinch to zoom; Android keeps its own viewport untouched.
+      try {
+        if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
+          document.querySelector('meta[name="viewport"]').content = 'width=device-width, initial-scale=1, maximum-scale=1';
+        }
+      } catch {}
+      // Running as the installed app: tell the server for the rest of the visit (src/lib/site.ts). Host-only.
+      try {
+        if (matchMedia('(display-mode: standalone)').matches || navigator.standalone === true) {
+          document.cookie = installedCookie + '=1; Path=/; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
+        }
+      } catch {}
+      try {
+        // No shared theme yet: this site's saved one applies and becomes the shared one.
+        var localTheme = themeSaved ? null : localStorage.getItem(themeKey);
+        if (localTheme === 'light' || localTheme === 'dark') window.__psSavePref(themeKey, localTheme);
+        if (localTheme === 'light') {
+          document.documentElement.dataset.theme = 'light';
+          document.documentElement.classList.replace('dark', 'light');
+          document.querySelector('meta[name="theme-color"]').content = '#ffffff';
+        }
+        // The desktop sidebar starts open (owner, 26 Nov); collapsed by the user before, it starts collapsed. A new key:
+        // the old one saved "collapsed" for everyone automatically.
+        if (localStorage.getItem('picoswap:sidebar') === 'collapsed') document.documentElement.dataset.spine = 'collapsed';
+      } catch {}
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="PicoSwap" />
+    <meta name="description" content={description} />
+    <meta property="og:site_name" content="PicoSwap" />
+    <meta property="og:title" content={`${title} | PicoSwap`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={shareUrl ?? canonicalUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${title} | PicoSwap`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={`${title} | PicoSwap`} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={`${title} | PicoSwap`} />
+    <meta name="fc:miniapp" content={JSON.stringify({ version: '1', imageUrl: `${origin}/og/miniapp.png`, button: { title: 'Open PicoSwap', action: { type: 'launch_miniapp', name: 'PicoSwap', url: canonicalUrl, splashImageUrl: `${origin}/icons/splash-200.png`, splashBackgroundColor: '#070b0a' } } })} />
+    <meta name="fc:frame" content={JSON.stringify({ version: '1', imageUrl: `${origin}/og/miniapp.png`, button: { title: 'Open PicoSwap', action: { type: 'launch_frame', name: 'PicoSwap', url: canonicalUrl, splashImageUrl: `${origin}/icons/splash-200.png`, splashBackgroundColor: '#070b0a' } } })} />
+    <link rel="canonical" href={canonicalUrl} />
+    <title>{title} | PicoSwap</title>
+  </head>
+  <body>
+    <slot />
+    <script is:inline>
+      // Installable app + push notifications. The worker never caches pages, APIs or quotes.
+      if ('serviceWorker' in navigator && location.protocol === 'https:') {
+        addEventListener('load', () => { navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {}); });
+      }
+    </script>
+  </body>
+</html>

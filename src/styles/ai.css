@@ -1,0 +1,101 @@
+/* AI layer: Swap by sentence and the token line. No boxes, no pills: one hairline under the input, Geist, quiet text. */
+
+.ai-sentence {
+  margin: 0;
+  font-family: var(--sans);
+}
+
+.ai-sentence-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid var(--line-strong);
+  transition: border-color .16s ease;
+}
+
+.ai-sentence-row:focus-within {
+  border-bottom-color: var(--mint);
+}
+
+.ai-sentence-input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-14, 14px);
+  letter-spacing: -.005em;
+}
+
+.ai-sentence-input::placeholder {
+  color: var(--text-3);
+}
+
+.ai-sentence-go {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-2);
+  cursor: pointer;
+  transition: color .16s ease, transform .16s ease;
+}
+
+.ai-sentence-go:hover:not(:disabled),
+.ai-sentence-go:focus-visible {
+  color: var(--mint);
+  transform: translateX(2px);
+}
+
+.ai-sentence-go:focus-visible {
+  outline: 1px solid var(--mint);
+  outline-offset: 2px;
+}
+
+.ai-sentence-go:disabled {
+  color: var(--text-3);
+  cursor: default;
+}
+
+.ai-sentence-spinner {
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid var(--line-strong);
+  border-top-color: var(--mint);
+  border-radius: 50%;
+  animation: ai-spin .7s linear infinite;
+}
+
+.ai-sentence-note {
+  margin: 6px 0 0;
+  color: var(--text-3);
+  font-size: var(--fs-12, 12px);
+  line-height: 1.4;
+}
+
+.ai-token-info {
+  margin: 0;
+  max-width: 64ch;
+  color: var(--text-2);
+  font-family: var(--sans);
+  font-size: var(--fs-13, 13px);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+@keyframes ai-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-sentence-row,
+  .ai-sentence-go { transition: none; }
+  .ai-sentence-go:hover:not(:disabled) { transform: none; }
+  .ai-sentence-spinner { animation-duration: 2s; }
+}

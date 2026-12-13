@@ -1,0 +1,89 @@
+/* ==========================================================================
+   Launches on phones: full screen, no panels (same language as the mobile tab bar and Swap).
+   The feed comes first as an edge-to-edge list split by thin lines; a token opens full screen
+   (chart, numbers, Trade) from the bottom, with Back to return. Desktop is untouched.
+   ========================================================================== */
+@media (max-width: 760px) {
+  .page-wrap:has(> .discover-page) { padding: 0 0 24px; }
+  
+
+  /* ---------- Top line: "● Live from DEX Screener" · Filters · Refresh (plain text, no outlines) ---------- */
+  
+  
+  
+  
+  
+  
+  /* Icons only on the line (their names stay for screen readers); the line never wraps. */
+  
+  
+  
+  
+
+  /* ---------- Filters: plain rows (label left, value right) ---------- */
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+  /* ---------- Frame off: the terminal is the page ---------- */
+  .lt { display: block; height: auto; margin-top: 0; overflow: visible; border-radius: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  
+
+  /* Feeds: text tabs with counts; the active one mint with a light line. Sticks under the header while scrolling. */
+  
+  
+  
+  
+  
+  /* 320px phones: tighter tabs, and a sideways swipe if a feed name is long — never past the screen. */
+  
+  
+  
+
+  /* Rows: edge to edge, split by lines; no cards or selected boxes. */
+  
+  
+  
+  
+  
+  
+  /* Score: the number with its colour dot (no chip); Trade: mint text. */
+  
+  
+  
+  .discovery-footnote { padding: 0 16px; }
+
+  /* ---------- A token, full screen ---------- */
+  
+  @keyframes lt-sheet-up { from { transform: translateY(40px); opacity: 0; } }
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  /* Chart intervals in the sheet: text options (the chart's own switch). */
+  
+  
+  
+  
+  
+}
+
+/* ---------- A token's chart on phones (components/RunnerChart.tsx) ----------
+   The chart was styled for the desktop frame only. On phones its box kept the old chart's fixed height, so the
+   periods (Live · 1D · 1W…) hid behind the stats, and the price line and Simple / Pro switch sat unstyled on the edge. */
+

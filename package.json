@@ -1,0 +1,84 @@
+{
+  "name": "picoswap",
+  "description": "Non-custodial multichain swaps, perps and token-safety tools.",
+  "version": "0.0.1",
+  "private": true,
+  "license": "MIT",
+  "homepage": "https://picoswap.xyz",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gd-moarph/PicoSwap.git"
+  },
+  "bugs": {
+    "url": "https://github.com/gd-moarph/PicoSwap/issues"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "predev": "node scripts/sync-relay-chains.mjs && node scripts/patch-relay-empty-amount.mjs",
+    "dev": "astro dev",
+    "prebuild": "node scripts/sync-relay-chains.mjs && node scripts/patch-relay-empty-amount.mjs",
+    "build": "astro build",
+    "start": "node ./dist/server/entry.mjs",
+    "preview": "astro preview",
+    "postinstall": "node scripts/patch-relay-empty-amount.mjs",
+    "astro": "astro",
+    "test": "vitest run",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@astrojs/node": "^11.1.13",
+    "@astrojs/react": "^7.1.9",
+    "@cowprotocol/cow-sdk": "^9.3.0",
+    "@cowprotocol/sdk-viem-adapter": "^0.3.37",
+    "@farcaster/miniapp-sdk": "^0.4.0",
+    "@privy-io/react-auth": "3.51.4",
+    "@privy-io/wagmi": "4.0.20",
+    "@relayprotocol/relay-bitcoin-wallet-adapter": "^21.0.9",
+    "@relayprotocol/relay-kit-ui": "^13.0.1",
+    "@relayprotocol/relay-sdk": "^9.0.0",
+    "@relayprotocol/relay-svm-wallet-adapter": "^23.0.4",
+    "@resvg/resvg-js": "^2.6.2",
+    "@solana-program/memo": "0.16.0",
+    "@solana-program/system": "0.16.0",
+    "@solana-program/token": "0.18.0",
+    "@solana/kit": "8.6.0",
+    "@solana/web3.js": "~1.98.2",
+    "@tanstack/react-query": "^5.107.1",
+    "astro": "^7.4.12",
+    "bs58": "^6.0.0",
+    "buffer": "^6.0.3",
+    "ioredis": "^5.4.2",
+    "jose": "^6.2.17",
+    "motion": "^12.43.0",
+    "pg": "^8.23.1",
+    "posthog-js": "^1.200.2",
+    "posthog-node": "^4.18.0",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "satori": "^0.63.2",
+    "tweetnacl": "^1.0.3",
+    "viem": "^2.57.19",
+    "wagmi": "^2.19.5",
+    "web-push": "^3.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.64.1",
+    "@types/pg": "^8.23.1",
+    "@types/qrcode": "^1.5.5",
+    "@types/web-push": "^3.6.4",
+    "vitest": "^5.1.1"
+  },
+  "overrides": {
+    "@relayprotocol/relay-bitcoin-wallet-adapter": {
+      "bitcoinjs-lib": "7.0.5"
+    },
+    "ws@8": "^8.23.0",
+    "uuid@8": "^11.1.1",
+    "uuid@9": "^11.1.1",
+    "fflate@0.7": "0.7.5"
+  }
+}

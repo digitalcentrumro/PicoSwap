@@ -1,0 +1,521 @@
+/* ==========================================================================
+   Treasury, Uptime and PicoSafety pages.
+   Builds on base.css primitives; see DESIGN.md for the rules.
+   ========================================================================== */
+
+/* ---------- Shared bits ---------- */
+.uptime-refresh-icon { display: inline-block; font-size: 15px; line-height: 1; }
+.uptime-refresh-icon.is-spinning { animation: spin 800ms linear infinite; }
+
+
+/* Calm inline notice: a soft well with an amber dot, never a red box. */
+
+
+
+/* Chain logos (dark-on-transparent marks sit on a light coin in dark mode). */
+
+
+
+/* ==========================================================================
+   Treasury
+   ========================================================================== */
+
+
+
+/* Hero number */
+
+
+
+
+
+.count-up { display: inline-block; }
+
+/* Allocation + wallets */
+
+
+
+
+
+
+
+
+@keyframes split-grow { from { opacity: 0; transform: scaleX(.2); } to { opacity: 1; transform: none; } }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Swap volume */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@keyframes bar-grow { from { transform: scaleX(0); } to { transform: none; } }
+
+
+
+
+
+/* ==========================================================================
+   Uptime
+   ========================================================================== */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ /* hidden hover tooltips must not widen the page on phones */
+
+
+
+
+
+
+
+
+
+
+/* 90-day heat bar: each day is a slim pill that rises in left to right. */
+.uptime-graph { display: flex; gap: 3px; height: 34px; }
+.uptime-day { position: relative; flex: 1 1 0; min-width: 0; border-radius: 0; background: none; cursor: default; }
+.uptime-day::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r-pill);
+  background: var(--bar, var(--text-3));
+  opacity: .9;
+  transform-origin: bottom;
+  animation: day-in 420ms var(--ease-out) both;
+  animation-delay: calc(120ms + var(--d, 0) * 5ms);
+  transition: transform var(--t-fast) var(--ease-spring), opacity var(--t-fast), box-shadow var(--t-fast);
+}
+@keyframes day-in { from { opacity: 0; transform: scaleY(.25); } to { opacity: .9; transform: none; } }
+.uptime-day:hover::before { opacity: 1; transform: scale(1.5, 1.14); box-shadow: 0 0 12px -2px var(--bar); }
+.uptime-day-operational { --bar: color-mix(in oklab, var(--up) 72%, var(--bg)); }
+.uptime-day-degraded { --bar: var(--warn); }
+.uptime-day-outage { --bar: var(--down); }
+.uptime-day-unknown { --bar: color-mix(in oklab, var(--text-3) 35%, transparent); }
+/* Days before a service was tracked: barely there, so a new service doesn't read as 85 days of missing data. */
+.uptime-day-pre { --bar: color-mix(in oklab, var(--text-3) 12%, transparent); }
+.uptime-day::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  z-index: 5;
+  width: max-content;
+  max-width: 260px;
+  padding: 7px 11px;
+  border-radius: var(--r-sm);
+  background: var(--bg-raised-2);
+  box-shadow: 0 0 0 1px var(--line-strong), var(--shadow-pop);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 550;
+  line-height: 1.45;
+  white-space: pre-line;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 4px) scale(.96);
+  transition: opacity var(--t-fast), transform var(--t-base) var(--ease-spring);
+}
+.uptime-day:hover::after { opacity: 1; transform: translate(-50%, 0); }
+.uptime-day.tip-start::after { left: 0; transform: translate(0, 4px) scale(.96); }
+.uptime-day.tip-start:hover::after { transform: none; }
+.uptime-day.tip-end::after { right: 0; left: auto; transform: translate(0, 4px) scale(.96); }
+.uptime-day.tip-end:hover::after { transform: none; }
+
+
+
+
+
+
+
+
+
+
+
+
+/* ==========================================================================
+   PicoSafety
+   ========================================================================== */
+.picosafety-page { display: grid; gap: 22px; width: min(100%, 1040px); margin-inline: auto; }
+.picosafety-page > .page-heading { margin-bottom: 0; }
+
+/* One pill search bar: chain · address · action */
+.signal-check { display: grid; gap: 12px; animation: rise-in 480ms var(--ease-out) 60ms backwards; }
+.signal-search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border-radius: var(--r-pill);
+  background: var(--bg-raised);
+  box-shadow: var(--shadow-card), inset 0 0 0 1px var(--line-strong);
+  transition: box-shadow var(--t-base) var(--ease-out);
+}
+.signal-search:focus-within { box-shadow: var(--shadow-card), inset 0 0 0 1px var(--mint), 0 0 0 5px var(--mint-soft), 0 12px 40px -16px var(--mint-glow); }
+.signal-search label { display: flex; align-items: center; min-width: 0; margin: 0; }
+.signal-search-chain select {
+  min-height: 48px;
+  max-width: 200px;
+  padding-left: 18px;
+  border-radius: var(--r-pill);
+  background-color: var(--bg-inset);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+}
+.signal-search-chain select:focus { box-shadow: inset 0 0 0 1px var(--mint); }
+.signal-search-input { flex: 1 1 auto; gap: 10px; padding-left: 10px; }
+.signal-search-input svg { flex: 0 0 auto; width: 18px; height: 18px; fill: none; stroke: var(--text-3); stroke-width: 2; stroke-linecap: round; transition: stroke var(--t-base); }
+.signal-search:focus-within .signal-search-input svg { stroke: var(--mint); }
+.signal-search-input input,
+.signal-search-input input:hover,
+.signal-search-input input:focus { flex: 1 1 auto; outline: 0; width: 100%; min-width: 0; min-height: 48px; padding: 0 6px 0 0; background: transparent; box-shadow: none; color: var(--text); font-family: var(--mono); font-size: 15px; letter-spacing: -.01em; }
+.signal-search-input input::placeholder { font-family: var(--sans); letter-spacing: 0; }
+.signal-search .primary-button { min-height: 48px; padding: 0 26px; font-size: 15px; }
+.tools-disclaimer { max-width: 72ch; margin: 0; padding-inline: 20px; color: var(--text-3); font-size: 13px; line-height: 1.55; }
+
+/* Result */
+.signal-result { margin: 0; padding: clamp(18px, 3vw, 30px); }
+.signal-result.reveal > * { animation-duration: 420ms; }
+.signal-hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(20px, 4vw, 40px); }
+.signal-identity { display: grid; align-content: start; gap: 14px; min-width: 0; }
+.signal-token { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.signal-token > div { display: grid; gap: 6px; min-width: 0; }
+.signal-token h3 { font-size: clamp(20px, 2.6vw, 26px); font-weight: 650; letter-spacing: -.035em; overflow-wrap: anywhere; }
+.signal-avatar {
+  position: relative;
+  display: grid;
+  flex: 0 0 52px;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--bg-raised-2);
+  box-shadow: inset 0 0 0 1px var(--line-strong), 0 8px 24px -10px rgb(0 0 0 / 60%);
+  color: var(--mint);
+  font-size: 20px;
+  font-weight: 700;
+}
+.signal-avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.signal-token-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.signal-token-meta > strong { color: var(--mint); font-size: 14px; font-weight: 650; }
+.signal-price { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.signal-price > strong { font-size: clamp(30px, 4.4vw, 42px); font-weight: 650; letter-spacing: -.045em; line-height: 1.05; }
+.signal-address { color: var(--text-3); font-size: 12px; overflow-wrap: anywhere; }
+.signal-market { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 14px 22px; margin-top: 4px; padding-top: 16px; border-top: 1px solid var(--line); }
+.signal-market > div { display: grid; gap: 3px; min-width: 0; }
+.signal-market dt { color: var(--text-3); font-size: 12px; font-weight: 550; }
+.signal-market dd { margin: 0; color: var(--text); font-size: 15px; font-weight: 600; overflow-wrap: anywhere; }
+/* Token links as plain text with ↗ (owner: no pill backgrounds), the same as on phones. */
+.signal-share-links { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 6px 20px; margin: 0; text-align: left; }
+.signal-share-links:empty { display: none; }
+.signal-share-links a {
+  display: inline-flex;
+  text-decoration: none;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--text-2);
+  font-size: 13px;
+  font-weight: 600;
+  transition: color var(--t-base), box-shadow var(--t-base), transform var(--t-fast) var(--ease-out);
+}
+.signal-share-links a:hover { color: var(--mint); box-shadow: none; transform: none; }
+.signal-share-links a:active { transform: scale(.96); transition-duration: 60ms; }
+.signal-share-links a span { color: var(--text-3); transition: transform var(--t-base) var(--ease-spring); }
+.signal-share-links a:hover span { color: var(--mint); transform: translate(2px, -2px); }
+
+/* Score gauge */
+.signal-score { display: grid; justify-items: center; align-content: start; gap: 12px; min-width: 210px; padding-left: clamp(20px, 4vw, 40px); border-left: 1px solid var(--line); text-align: center; }
+.signal-brand-kicker { color: var(--text-3); font-family: var(--sans); font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.signal-gauge { --band: var(--text-3); position: relative; width: 172px; height: 172px; }
+.signal-gauge.band-good { --band: var(--up); }
+.signal-gauge.band-caution { --band: var(--warn); }
+.signal-gauge.band-risky { --band: var(--down); }
+.signal-gauge svg { width: 100%; height: 100%; overflow: visible; }
+.signal-gauge path { fill: none; stroke-width: 8; }
+.signal-gauge-track { stroke: color-mix(in oklab, var(--text) 9%, transparent); }
+.signal-gauge-value { stroke: var(--band); }
+.signal-gauge-reveal { stroke: #fff; stroke-width: 12; transition: stroke-dasharray 1100ms var(--ease-out); }
+.signal-gauge-end { fill: var(--text-3); font-family: var(--mono); font-size: 7px; text-anchor: middle; }
+.signal-gauge-label { position: absolute; inset: 0 0 8% 0; display: grid; place-content: center; justify-items: center; gap: 6px; animation: pop-in 500ms var(--ease-spring) 200ms backwards; }
+.signal-gauge-label strong { color: var(--text); font-size: 52px; font-weight: 650; letter-spacing: -.06em; line-height: .9; }
+.signal-gauge-band { display: inline-flex; align-items: center; gap: 6px; color: var(--band); font-size: 12px; font-weight: 650; letter-spacing: .02em; }
+.signal-gauge-band i { width: 6px; height: 6px; border-radius: 50%; background: var(--band); }
+.signal-status { text-transform: capitalize; }
+.signal-status:not(.chip-up):not(.chip-warn):not(.chip-down) { background: var(--bg-inset); color: var(--text-2); box-shadow: inset 0 0 0 1px var(--line); }
+.signal-score > small { color: var(--text-3); font-size: 12.5px; }
+
+.signal-score-cap { margin-top: 20px; border: 0; padding: 12px 14px; border-radius: var(--r-md); background: var(--down-soft); color: var(--text); font-size: 13.5px; line-height: 1.5; }
+.signal-score-cap strong { color: var(--down); }
+
+.signal-section { min-width: 0; margin-top: 24px; padding: 22px 0 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; }
+.signal-section h3 { margin-bottom: 14px; font-size: 15px; }
+
+/* Risk chips */
+.signal-risks { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.signal-risks li { min-height: 32px; padding: 6px 12px 6px 6px; border: 0; align-items: center; font-size: 13px; font-weight: 600; line-height: 1.35; }
+.signal-risks li > span { min-width: 0; color: inherit; padding: 2px 7px; border-radius: var(--r-pill); background: color-mix(in oklab, currentColor 16%, transparent); font-size: 10px; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; }
+.signal-risks li.risk-info { background: var(--bg-inset); color: var(--text-2); box-shadow: inset 0 0 0 1px var(--line); }
+.signal-risks li.risk-medium { background: var(--warn-soft); color: var(--warn); }
+.signal-risks li.risk-high { background: var(--down-soft); color: var(--down); }
+.signal-risks li { animation: pop-in var(--t-slow) var(--ease-spring) backwards; }
+.signal-risks li:nth-child(2) { animation-delay: 40ms; } .signal-risks li:nth-child(3) { animation-delay: 80ms; }
+.signal-risks li:nth-child(4) { animation-delay: 120ms; } .signal-risks li:nth-child(n+5) { animation-delay: 160ms; }
+.signal-no-risks { margin: 0; padding: 0; border: 0; color: var(--text-2); font-size: 13.5px; }
+
+/* Facts + breakdown */
+.signal-detail-grid { display: grid; }
+.signal-facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); column-gap: clamp(20px, 3.4vw, 36px); margin: 0; }
+.signal-facts > div { border: 0; border-radius: 0; background: none; display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.signal-facts dt { color: var(--text-2); font-size: 13.5px; }
+.signal-facts dd { margin: 0; color: var(--text); font-size: 13.5px; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; overflow-wrap: anywhere; }
+
+.signal-breakdown-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; margin-bottom: 14px; }
+.signal-breakdown-heading h3 { margin: 0; }
+.signal-breakdown-heading small { color: var(--text-3); font-size: 12px; }
+.signal-factor-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px clamp(20px, 3.4vw, 36px); margin: 0; padding: 0; list-style: none; }
+.signal-factor-grid .signal-factor { --factor: var(--text-3); display: grid; align-items: stretch; justify-content: stretch; gap: 5px; padding: 0; border: 0; border-radius: 0; background: none; }
+.signal-factor.factor-safe { --factor: var(--up); }
+.signal-factor.factor-partial { --factor: var(--warn); }
+.signal-factor.factor-risk { --factor: var(--down); }
+.signal-factor > .signal-factor-label { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.signal-factor-label strong { font-size: 13.5px; font-weight: 600; }
+.signal-factor-label span { flex: 0 0 auto; color: var(--text-2); font-size: 12.5px; font-weight: 600; }
+.signal-factor.factor-risk .signal-factor-label span { color: var(--down); }
+.signal-factor-bar { display: block; height: 5px; overflow: hidden; border-radius: var(--r-pill); background: var(--bg-inset); box-shadow: inset 0 0 0 1px var(--line); }
+.signal-factor-bar i { display: block; width: var(--fill); height: 100%; border-radius: inherit; background: var(--factor); transform-origin: left; animation: bar-grow 700ms var(--ease-out) 250ms both; }
+.signal-factor.factor-risk .signal-factor-bar { background: var(--down-soft); box-shadow: none; }
+.signal-factor small { color: var(--text-3); font-size: 12px; line-height: 1.4; }
+
+/* Share card */
+.signal-share { position: relative; z-index: 3; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); align-items: center; gap: clamp(18px, 3vw, 32px); }
+.signal-share-copy { display: grid; gap: 6px; }
+.signal-share-copy h3 { margin: 0; }
+.signal-share-copy p { color: var(--text-2); font-size: 13.5px; }
+.signal-card-toolbar { position: relative; display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 8px; margin-top: 10px; }
+.signal-card-icon-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: auto;
+  height: auto;
+  min-height: 40px;
+  padding: 0 16px 0 13px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--bg-raised-2);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  color: var(--text);
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: background-color var(--t-base), box-shadow var(--t-base), color var(--t-base), transform var(--t-fast) var(--ease-out);
+}
+.signal-card-icon-button:not(:disabled):hover, .signal-card-icon-button[aria-expanded='true'] { background: var(--mint-soft); color: var(--mint); box-shadow: inset 0 0 0 1px var(--mint-glow); transform: translateY(-1px); }
+.signal-card-icon-button:not(:disabled):active { transform: scale(.95); transition-duration: 60ms; }
+.signal-share .signal-card-toolbar > .signal-card-icon-button svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.signal-share-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: auto;
+  bottom: auto;
+  left: 0;
+  z-index: 30;
+  border: 0;
+  display: grid;
+  gap: 2px;
+  width: min(260px, calc(100vw - 48px));
+  padding: 8px;
+  border-radius: var(--r-lg);
+  background: var(--bg-raised);
+  box-shadow: 0 0 0 1px var(--line-strong), var(--shadow-pop);
+  transform-origin: top left;
+  animation: share-menu-in 240ms var(--ease-spring) both;
+}
+@keyframes share-menu-in { from { opacity: 0; transform: translateY(-6px) scale(.94); } to { opacity: 1; transform: none; } }
+.signal-share-menu p { margin: 4px 8px 6px; color: var(--text-3); font-size: 12px; line-height: 1.45; }
+.signal-share-menu button { display: flex; align-items: center; gap: 11px; min-height: 40px; padding: 0 10px; border: 0; border-radius: var(--r-sm); background: transparent; color: var(--text); font-size: 14px; font-weight: 600; text-align: left; transition: background-color var(--t-fast), color var(--t-fast), transform var(--t-fast) var(--ease-out); }
+.signal-share-menu button:hover { background: var(--mint-soft); color: var(--mint); }
+.signal-share-menu button:active { transform: scale(.97); }
+.signal-share-menu button svg { flex: 0 0 auto; width: 17px; height: 17px; fill: currentColor; }
+.signal-share-preview img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; border-radius: var(--r-md); box-shadow: 0 0 0 1px var(--line), 0 24px 50px -24px rgb(0 0 0 / 70%); animation: pop-in 420ms var(--ease-out) backwards; transition: transform var(--t-slow) var(--ease-out); }
+.signal-share-preview img:hover { transform: translateY(-2px) rotate(-.4deg); }
+.signal-card-loading { min-height: 0; border: 0; width: 100%; aspect-ratio: 1200 / 630; border-radius: var(--r-md); }
+
+
+/* Result skeleton */
+.signal-result-loading { animation: fade-in var(--t-base) var(--ease-out) backwards; }
+.signal-skel-avatar { width: 52px; height: 52px; flex: 0 0 52px; border-radius: 50%; }
+.signal-skel-title { display: block; width: 180px; height: 22px; }
+.signal-skel-line { display: block; width: 110px; height: 14px; }
+.signal-skel-price { display: block; width: 200px; height: 38px; }
+.signal-skel-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; padding-top: 16px; border-top: 1px solid var(--line); }
+.signal-skel-row .skeleton { height: 34px; }
+.signal-skel-gauge { width: 172px; height: 172px; border-radius: 50%; }
+
+/* Outcomes: quieter, straight on the canvas */
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 860px) {
+  .signal-hero { grid-template-columns: 1fr; }
+  .signal-score { grid-row: 1; grid-template-columns: auto 1fr; justify-items: start; align-items: center; gap: 6px 18px; min-width: 0; padding: 0 0 18px; border-left: 0; border-bottom: 1px solid var(--line); text-align: left; }
+  .signal-score .signal-gauge { grid-row: 1 / span 4; width: 132px; height: 132px; }
+  .signal-score .signal-brand-kicker { align-self: end; }
+  .signal-score > small { align-self: start; }
+  .signal-gauge-label strong { font-size: 40px; }
+  .signal-skel-gauge { width: 132px; height: 132px; }
+  .signal-share { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 560px) {
+  /* Treasury */
+  
+  
+  
+  
+  
+  
+  /* chain table becomes stacked cards */
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+  /* Uptime */
+  
+  
+  
+  .uptime-graph { gap: 1px; height: 30px; }
+  .uptime-day::before { border-radius: 2px; }
+  .uptime-day:hover::before { transform: scale(1.8, 1.12); }
+  
+
+  /* PicoSafety search: stack inside a softer rounded block */
+  .signal-search { flex-wrap: wrap; gap: 6px; padding: 6px; border-radius: 24px; }
+  .signal-search-input { order: -1; flex: 1 1 100%; padding-left: 12px; }
+  .signal-search-chain { flex: 1 1 0; }
+  .signal-search-chain select { width: 100%; max-width: none; }
+  .signal-search .primary-button { flex: 1 1 0; padding: 0 16px; }
+  .tools-disclaimer { padding-inline: 4px; }
+  .signal-market { grid-template-columns: 1fr 1fr; }
+  .signal-facts dt, .signal-facts dd { font-size: 13px; }
+  .signal-skel-row { grid-template-columns: 1fr 1fr; }
+}
+
+
+/* Phones: the page's 16px side margin (it ran to the screen edge). */
+
+
+/* Payout-bot wallets: what is still at Relay vs already in the wallet */
+
+
+
+
+
+/* One-time Solana fee account setup (Jupiter fees). */
+
+
+
+
+/* Status page groups: PicoSwap's own components, then the providers it relies on. */
+
+
+
+
+
+/* Trade, Limit and DCA for the checked token (above "Share this check"), flat buttons in one row. */
+/* Trade / Limit / DCA: their own section under the report, like the other sections (owner, 26 Nov). */
+.signal-trade { display: grid; justify-items: center; gap: 14px; text-align: center; }
+.signal-trade h3 { margin: 0; }
+.signal-trade .signal-actions { justify-content: center; }
+.signal-actions { position: relative; z-index: 3; display: flex; flex-wrap: wrap; gap: 10px; }
+.signal-actions button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 112px; }
+.signal-actions svg { width: 16px; height: 16px; flex: none; }
+@media (max-width: 760px) { .signal-actions button { flex: 1 1 0; min-width: 0; } }
+
+/* Desktop: the share card preview is a compact thumbnail beside its text, not a full-width banner. Phones unchanged. */
+@media (min-width: 861px) {
+  .signal-share { grid-template-columns: minmax(0, 1fr) minmax(0, 520px); }
+  .signal-share-preview, .signal-share .signal-card-loading { width: 100%; max-width: 520px; justify-self: end; }
+}

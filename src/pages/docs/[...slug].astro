@@ -1,0 +1,60 @@
+---
+import { getCollection, render } from 'astro:content';
+import AppLayout from '../../layouts/AppLayout.astro';
+import DocsShell from '../../components/docs/DocsShell.astro';
+import Icon from '../../components/docs/Icon.astro';
+import { DOC_SECTIONS } from '../../content.config';
+
+export const prerender = false;
+
+/** Docs pages of removed features: old links land on the page that covers what's left. */
+const MOVED: Record<string, string> = {
+  'earn/profiles-and-wrapped': 'alerts-and-community/profiles-and-wrapped',
+  'earn/referrals': 'alerts-and-community/profiles-and-wrapped#invite-friends',
+  'earn/levels-and-badges': 'alerts-and-community/profiles-and-wrapped',
+  'earn/rewards': 'trading/fees',
+  'earn/payouts': 'trading/fees',
+  'alerts-and-community/telegram-bot': 'alerts-and-community/alerts-and-notifications',
+  'safety-and-discovery/launches': 'trading/swaps',
+  'trading/perps': 'trading/swaps',
+};
+const movedTo = MOVED[(Astro.params.slug ?? '').replace(/\/$/, '')];
+if (movedTo) return Astro.redirect(`/docs/${movedTo}`, 301);
+
+const all = await getCollection('docs');
+const nav = all.map((entry) => ({ id: entry.id, ...entry.data }));
+const slug = Astro.params.slug ?? '';
+const entry = all.find((item) => item.id === slug);
+if (!entry) {
+  Astro.response.status = 404;
+}
+const ordered = DOC_SECTIONS.flatMap((section) => nav.filter((item) => item.section === section).sort((a, b) => a.order - b.order));
+const index = entry ? ordered.findIndex((item) => item.id === entry.id) : -1;
+const previous = index > 0 ? ordered[index - 1] : null;
+const next = index >= 0 && index < ordered.length - 1 ? ordered[index + 1] : null;
+const rendered = entry ? await render(entry) : null;
+const Content = rendered?.Content;
+const headings = rendered ? rendered.headings : [];
+---
+<AppLayout title={entry ? `${entry.data.title} · Docs` : 'Page not found'} description={entry?.data.description ?? 'This docs page does not exist.'} canonicalPath={`/docs/${slug}`}>
+  <DocsShell nav={nav} currentId={entry?.id} headings={headings}>
+    {entry && Content ? (
+      <article class="docs-article">
+        <nav class="docs-crumbs" aria-label="Breadcrumb"><a href="/docs">Docs</a><Icon name="chevron" /><span>{entry.data.section}</span></nav>
+        <h1>{entry.data.title}</h1>
+        <p class="docs-lede">{entry.data.description}</p>
+        <div class="docs-prose"><Content /></div>
+        <nav class="docs-pager" aria-label="More docs">
+          {previous ? <a class="is-prev" href={`/docs/${previous.id}`}><small>Previous</small><span>{previous.title}</span></a> : <span />}
+          {next ? <a class="is-next" href={`/docs/${next.id}`}><small>Next</small><span>{next.title}</span></a> : <span />}
+        </nav>
+        <p class="docs-help">Something unclear or out of date? <a href="https://github.com/gd-moarph/PicoSwap/issues" target="_blank" rel="noreferrer">Open an issue</a> or send a fix.</p>
+      </article>
+    ) : (
+      <article class="docs-article">
+        <h1>Page not found</h1>
+        <p class="docs-lede">This docs page doesn’t exist. Pick a topic from the list, or <a href="/docs">go to the docs home</a>.</p>
+      </article>
+    )}
+  </DocsShell>
+</AppLayout>

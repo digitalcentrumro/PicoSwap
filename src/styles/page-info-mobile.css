@@ -1,0 +1,44 @@
+/* ==========================================================================
+   Contact and the legal pages (Privacy, Cookies, Terms) on phones: full screen, no panels.
+   Same language as the rest of the mobile app: rows split by thin lines, flat fields on a line,
+   text options with the mint light line. Desktop is untouched.
+   ========================================================================== */
+@media (max-width: 760px) {
+  /* ---------- Legal: section index as text tabs (sticky), the date as plain text ---------- */
+  .info-heading .info-updated { margin-top: 12px; padding: 0; border-radius: 0; background: none; box-shadow: none; color: var(--text-3); }
+  .info-toc { margin-inline: calc(var(--gutter) * -1); padding: 0 var(--gutter); box-shadow: inset 0 -1px 0 var(--line); }
+  .info-toc ol {
+    gap: 22px;
+    padding-right: 40px;
+    -webkit-mask: linear-gradient(90deg, #000 calc(100% - 36px), transparent);
+    mask: linear-gradient(90deg, #000 calc(100% - 36px), transparent);
+  }
+  .info-toc a { position: relative; min-height: 46px; padding: 0; border-radius: 0; background: none; box-shadow: none; color: var(--text-3); font-size: 14px; font-weight: 700; }
+  .info-toc a[aria-current] { background: none; box-shadow: none; color: var(--mint); }
+  .info-toc a[aria-current]::after { content: ''; position: absolute; bottom: 0; left: 50%; width: 24px; height: 2px; margin-left: -12px; border-radius: 2px 2px 0 0; background: var(--mint); box-shadow: 0 0 10px var(--mint-glow); }
+
+  /* ---------- Contact ---------- */
+  .page-wrap:has(> .info-page-contact) { padding-top: 12px; }
+  .ct-hero { gap: 8px; padding: 0 16px 18px; }
+  .ct-mark { width: 56px; height: 56px; transform: scale(.8); margin-bottom: 0; }
+  /* Channels: rows split by lines, the icon on its own (no tiles or cards). */
+  .ct-channels { gap: 0; margin: 0; box-shadow: inset 0 1px 0 var(--line); }
+  .ct-channel, .ct-channel:hover, .ct-channel:active, .ct-channels .contact-side-card, .ct-channels .contact-side-card:is(:hover, :active) { width: 100%; min-height: 64px; margin: 0; padding: 12px 0; border-radius: 0; background: none; box-shadow: inset 0 -1px 0 var(--line); transform: none; }
+  .ct-channel-icon, .ct-channels .contact-side-icon { width: 28px; height: 28px; background: none; box-shadow: none; }
+  .ct-channel-icon svg, .ct-channels .contact-side-icon svg { width: 20px; height: 20px; }
+  /* The message form: no frame; topics as text options; fields as lines. */
+  .ct-frame { margin-top: 24px; border-radius: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .ct-frame::before, .ct-frame::after { content: none; }
+  .ct-rail, .ct-main { padding: 0; }
+  .ct-rail { padding-bottom: 14px; background: none; }
+  .ct-topics { gap: 6px 20px; }
+  .ct-topic, .ct-topic.is-active { padding: 6px 0; border-radius: 0; box-shadow: none; }
+  .ct-topic-pill { display: none; }
+  .ct-topic.is-active .ct-topic-text strong { color: var(--mint); }
+  .ct-topic.is-active { box-shadow: inset 0 -2px 0 var(--mint); }
+  .ct-main { padding-top: 16px; }
+  .ct-field input, .ct-field textarea, .ct-field input:hover, .ct-field textarea:hover { padding-inline: 0; border-radius: 0; background: none; box-shadow: inset 0 -1px 0 var(--line-strong); }
+  .ct-field input:focus, .ct-field textarea:focus { box-shadow: inset 0 -1px 0 var(--mint); }
+  .ct-field textarea { min-height: 140px; padding-top: 10px; }
+  .ct-submit { min-height: 52px; border-radius: 16px; }
+}

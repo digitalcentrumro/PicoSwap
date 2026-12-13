@@ -1,0 +1,544 @@
+/* ==========================================================================
+   The app's own look, scoped by <html data-site="swap">. Loaded after every other stylesheet (AppLayout.astro), so these
+   rules win on equal footing.
+
+   1. The header nav of each site (SiteNav in AppHeader.tsx): text only, the active item mint with a thin light line
+      under it. Desktop and tablet only; phones keep their tab bar and bottom sheets (nothing here applies at ≤860px).
+   2. The framed desktop window without its sidebar: the nav moved into the header.
+   3. The Swap site home (SwapHome.tsx; desktop frame, ≥861px): token header with a very large price, a clean area
+      chart, market stats, safety rating and token details on the stage; the ticket in the dock beside it, split off by a thin
+      line (no card). Recent swaps sit under the stage, a scroll away.
+   Rules (DESIGN.md + owner): no boxes in boxes, no filled pills behind active states, fields are lines, less text.
+   ========================================================================== */
+
+/* ---------- 1. Header nav ---------- */
+.site-nav { display: none; }
+@media (min-width: 861px) {
+  :root[data-site] .site-header .top-nav { display: none; }
+  :root[data-site] .site-nav {
+    display: flex;
+    align-items: stretch;
+    align-self: stretch;
+    gap: 26px;
+    min-width: 0;
+  }
+  :root[data-site] .site-nav ul {
+    display: flex;
+    align-items: stretch;
+    gap: 22px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    overflow: auto hidden;
+    list-style: none;
+    scrollbar-width: none;
+  }
+  :root[data-site] .site-nav ul::-webkit-scrollbar { display: none; }
+  :root[data-site] .site-nav li { display: flex; }
+  :root[data-site] :is(.site-nav ul a, .site-nav-cross) {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 0;
+    color: var(--text-3);
+    font-size: 14px;
+    font-weight: 650;
+    letter-spacing: -.01em;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: color var(--t-base) var(--ease-out), transform 260ms var(--ease-spring);
+  }
+  :root[data-site] .site-nav ul a:hover { color: var(--text); }
+  :root[data-site] .site-nav ul a:active { transform: scale(.96); transition-duration: 60ms; }
+  :root[data-site] .site-nav ul a[aria-current] { color: var(--mint); }
+  :root[data-site] .site-nav-light {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 2px;
+    border-radius: 2px 2px 0 0;
+    background: var(--mint);
+    box-shadow: 0 0 12px var(--mint-glow);
+    pointer-events: none;
+  }
+  :root[data-site] .site-nav-light::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 150%;
+    height: 30px;
+    translate: -50% 0;
+    background: radial-gradient(closest-side at 50% 100%, color-mix(in oklab, var(--mint) 16%, transparent), transparent);
+  }
+  /* "Perps ↗" / "Swap ↗": the other site, at the right end of the nav. */
+  :root[data-site] .site-nav-cross { flex: none; margin-left: auto; padding-left: 18px; color: var(--text-2); box-shadow: inset 1px 0 0 var(--line); }
+  :root[data-site] .site-nav-cross > span[aria-hidden] { color: var(--mint); transition: transform 260ms var(--ease-spring); }
+  :root[data-site] .site-nav-cross:hover { color: var(--text); }
+  :root[data-site] .site-nav-cross:hover > span[aria-hidden] { transform: translate(2px, -2px); }
+  :root[data-site] .site-nav-cross { flex-wrap: nowrap; justify-content: center; align-content: center; gap: 6px; max-width: 240px; padding: 4px 0; box-shadow: none; align-self: center; min-height: 38px; font-size: 12px; line-height: 1.25; white-space: normal; text-align: center; }
+  :root[data-site] .site-nav-cross strong { white-space: nowrap; }
+  :root[data-site] .site-nav-cross strong { color: var(--mint); font-weight: 750; }
+  
+  
+  /* The promo (owner, 29 Nov: more visible): the percentage counts up every 6 s while a mint light sweeps the line. */
+  
+  
+  
+  @keyframes promo-sweep { 0%, 15% { background-position: 100% 0; } 45%, 100% { background-position: 0 0; } }
+  
+}
+/* Phones: the Perps promo is a desktop header item (the tab bar has Perps); unstyled here it covered the logo and Sign in. */
+@media (max-width: 860px) {
+  :root[data-site] .header-actions > .site-nav-cross { display: none; }
+}
+@media (min-width: 861px) and (max-width: 1320px) {
+  :root[data-site] .site-nav { gap: 18px; }
+  :root[data-site] .site-nav ul { gap: 16px; -webkit-mask: linear-gradient(90deg, #000 calc(100% - 18px), transparent); mask: linear-gradient(90deg, #000 calc(100% - 18px), transparent); }
+  :root[data-site] :is(.site-nav ul a, .site-nav-cross) { font-size: 13px; }
+}
+
+/* ---------- 2. The window without a sidebar (both sites: the nav is in the header now) ---------- */
+@media (min-width: 861px) {
+  :root[data-site][data-desk='deck'] { --spine-w: 0px; }
+  :root[data-site][data-desk='deck'] .site-header .header-inner { grid-template-columns: auto minmax(0, 1fr) auto; gap: 0; }
+  :root[data-site][data-desk='deck'] .site-header .brand { padding-right: 34px; }
+  /* The Perps promo is the first of the header actions now (AppHeader SiteCross): promo, divider, My Rewards, icons. */
+  :root[data-site='swap'] .header-actions > .site-nav-cross { margin-right: 4px; }
+  /* Not enough room for logo + nav + actions on one row (AppHeader useNavStack; portrait monitors, owner 1 Dec): the
+     nav gets its own row under them, lined up with the logo, split off by a hairline. --header-h grows with it. */
+  :root[data-site][data-desk='deck'][data-nav-stack] { --header-h: calc(68px + 46px + var(--ring-top, 20px)); }
+  :root[data-site][data-desk='deck'][data-nav-stack] .site-header .header-inner {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: 68px 46px;
+    grid-template-areas: 'brand . actions' 'nav nav nav';
+  }
+  :root[data-site][data-desk='deck'][data-nav-stack] .site-header .brand { grid-area: brand; }
+  :root[data-site][data-desk='deck'][data-nav-stack] .site-header .header-actions { grid-area: actions; }
+  :root[data-site][data-desk='deck'][data-nav-stack] .site-header .site-nav {
+    grid-area: nav;
+    align-self: stretch;
+    padding: 0 calc(24px + var(--ring-gap, 20px));
+    box-shadow: inset 0 1px 0 var(--line);
+  }
+  :root[data-site][data-desk='deck'][data-nav-stack] .site-header .site-nav ul { gap: 24px; -webkit-mask: none; mask: none; }
+  :root[data-site][data-desk='deck'][data-nav-stack] .site-header :is(.site-nav ul a, .site-nav-cross) { font-size: 13.5px; }
+  /* Swap site: the Perps promo leaves the first row (too wide with My Rewards + icons + wallet on narrow desktops) and
+     ends the nav row, as the Perps site's Swaps promo already does. It shares the nav's cell, right-aligned; the nav
+     leaves it --promo-room at its end. */
+  :root[data-site='swap'][data-desk='deck'][data-nav-stack] { --promo-room: 300px; }
+  :root[data-site='swap'][data-desk='deck'][data-nav-stack] .site-header .header-inner {
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    grid-template-areas: 'brand . rewards tools' 'nav nav nav nav';
+  }
+  :root[data-site='swap'][data-desk='deck'][data-nav-stack] .site-header .header-actions { display: contents; }
+  :root[data-site='swap'][data-desk='deck'][data-nav-stack] .site-header .header-actions > .site-nav-cross {
+    grid-area: nav; z-index: 1; align-self: center; justify-self: end; max-width: none; margin: 0; padding: 0;
+    margin-right: calc(24px + var(--ring-gap, 20px));
+  }
+  
+  :root[data-site='swap'][data-desk='deck'][data-nav-stack] .site-header .header-actions > .header-tools { grid-area: tools; }
+  :root[data-site='swap'][data-desk='deck'][data-nav-stack] .site-header .site-nav { padding-right: calc(24px + var(--ring-gap, 20px) + var(--promo-room)); }
+}
+/* The promo's short form ("Perps · 20% back ↗"): only when stacked on the narrowest desktops, so every nav item fits. */
+
+@media (min-width: 861px) and (max-width: 1040px) {
+  
+  
+  :root[data-site][data-desk='deck'][data-nav-stack] .site-header .site-nav ul { gap: 20px; }
+  :root[data-site='swap'][data-desk='deck'][data-nav-stack] { --promo-room: 140px; }
+}
+@media (min-width: 861px) and (max-width: 960px) {
+  :root[data-site][data-desk='deck'][data-nav-stack] .site-header .site-nav ul { gap: 16px; }
+  :root[data-site][data-desk='deck'][data-nav-stack] .site-header :is(.site-nav ul a, .site-nav-cross) { font-size: 13px; }
+}
+
+/* ---------- 3. Swap site home (desktop frame) ---------- */
+@media (min-width: 861px) {
+  
+  :root[data-site='swap'][data-desk='deck'] .sh-page .deck-market.sh-market {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    height: auto;
+    min-height: 0;
+    padding: 34px 44px 6px;
+  }
+
+  /* Rewards and recent activity share the space below the chart. */
+  
+  
+  
+  :root[data-site='swap'][data-desk='deck'] .sh-page .trade-panel-head { padding-inline-end: 50px; }
+
+  /* ---------- The ticket (dock) ---------- */
+  :root[data-site='swap'][data-desk='deck'] .sh-page .console-main {
+    --swap-dock-inset: 16px;
+    align-self: center;
+    padding: var(--swap-dock-inset) 32px;
+  }
+  @media (max-height: 800px) {
+    :root[data-site='swap'][data-desk='deck'] .sh-page .console-main { align-self: start; }
+  }
+  /* Slippage stays at the right end of that row: anchored to the dock, so the presets row can sit above the form. */
+  :root[data-site='swap'][data-desk='deck'] .sh-page .console-main .relay-swap-panel { position: static; }
+  :root[data-site='swap'][data-desk='deck'] .sh-page .console-main .relay-panel-heading { top: var(--swap-dock-inset); right: 32px; }
+
+  /* $50 · $100 · $500 · Max: plain text buttons on one line. */
+  :root[data-site='swap'][data-desk='deck'] .sh-presets { display: flex; gap: 22px; margin: 2px 0 0; padding: 14px 0 0; }
+  :root[data-site='swap'][data-desk='deck'] .sh-presets button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text-2);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: color var(--t-base), transform 260ms var(--ease-spring);
+  }
+  :root[data-site='swap'][data-desk='deck'] .sh-presets button:hover:not(:disabled) { color: var(--mint); transform: translateY(-1px); }
+  :root[data-site='swap'][data-desk='deck'] .sh-presets button:active:not(:disabled) { transform: scale(.94); transition-duration: 60ms; }
+  :root[data-site='swap'][data-desk='deck'] .sh-presets button:disabled { opacity: .4; cursor: default; }
+  /* No frame after a click (test 13, 1 Dec: a green box around Max); the keyboard sees the colour. */
+  :root[data-site='swap'][data-desk='deck'] .sh-presets button:focus { outline: none; box-shadow: none; }
+  :root[data-site='swap'][data-desk='deck'] .sh-presets button:focus-visible { color: var(--mint); }
+
+  /* The compact ticket puts the network and settings beside the product selector. */
+  :root[data-site='swap'][data-desk='deck'] .sh-page .console-main-head { margin-bottom: 0; }
+  /* Only the fee card: while a new quote loads, Relay renders a loading box with the same id straight inside the form,
+     so a bare "#fee-breakdown-section" grandparent match hid the whole form until the quote arrived (the flicker). */
+  :root[data-site='swap'][data-desk='deck'] .sh-page .relay-widget-shell :is(#fee-breakdown-section, div:has(> div > button#fee-breakdown-section)) { display: none; }
+  :root[data-site='swap'][data-desk='deck'] .sh-page .console-main .relay-panel-heading { display: flex; align-items: center; gap: 18px; height: 58px; }
+  :root[data-site='swap'][data-desk='deck'] .sh-page .swap-settings-trigger {
+    width: 32px;
+    min-height: 32px;
+    justify-content: center;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    color: var(--text-2);
+  }
+  :root[data-site='swap'][data-desk='deck'] .sh-page .swap-settings-trigger > span { display: none; }
+  :root[data-site='swap'][data-desk='deck'] .sh-page .swap-settings-trigger svg { width: 22px; height: 22px; }
+  :root[data-site='swap'][data-desk='deck'] .sh-page .swap-settings-trigger:is(:hover, [aria-expanded='true']) { color: var(--mint); box-shadow: none; }
+
+  /* Cashback estimate in Relay’s CTA slot. */
+  :root[data-site='swap'][data-desk='deck'] .sh-summary { display: grid; justify-items: center; gap: 5px; margin: 14px 0; text-align: center; transition: opacity var(--t-base); }
+  :root[data-site='swap'][data-desk='deck'] .sh-summary.is-refreshing { opacity: .6; }
+  :root[data-site='swap'][data-desk='deck'] .sh-summary.is-loading .skeleton { display: block; width: 62%; height: 16px; border-radius: 4px; }
+  :root[data-site='swap'][data-desk='deck'] .sh-summary.is-loading .skeleton:last-child { width: 46%; height: 12px; }
+  
+  
+  
+  :root[data-site='swap'][data-desk='deck'] .sh-fees { display: flex; justify-content: center; gap: 8px; margin: 0 0 4px; color: var(--text-3); font-size: 12.5px; }
+  :root[data-site='swap'][data-desk='deck'] .sh-fees b { color: var(--text-2); font-weight: 650; }
+  :root[data-site='swap'][data-desk='deck'] .sh-back-note { max-width: 39ch; margin: 0; color: var(--text-3); font-size: 12px; line-height: 1.45; text-wrap: pretty; }
+}
+@keyframes sh-live { 50% { opacity: .45; } }
+@media (min-width: 861px) and (prefers-reduced-motion: reduce) {
+  :root[data-site='swap'][data-desk='deck'] .sh-area-dot.is-live { animation: none; }
+}
+
+/* Token, a very large price, its move as coloured text. */
+.sh-market .sh-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; padding-bottom: 18px; }
+.sh-market .sh-token { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; }
+.sh-market .sh-head-actions { grid-area: 2 / 2 / span 2; align-self: end; display: flex; align-items: center; gap: 8px; }
+/* Desktop: top right of the chart panel (owner, 29 Nov): Recent Runners' alert and Watchlist, then Simple / Pro.
+   The negative margin keeps the taller button from pushing the price down. */
+@media (min-width: 861px) {
+  :root[data-desk='deck'] .sh-market .sh-token { grid-column: 1; grid-row: 1; min-width: 0; }
+  :root[data-desk='deck'] .sh-market .sh-head > :is(.sh-price, .sh-change) { grid-column: 1 / -1; }
+  :root[data-desk='deck'] .sh-market .sh-head-actions { grid-area: 1 / 2; align-self: center; margin-block: -5px; }
+}
+.sh-market .sh-token :is(img, .sh-token-blank) { width: 34px; height: 34px; border-radius: 50%; background: var(--bg-raised-2); }
+.sh-market .sh-token h2 { display: flex; align-items: baseline; gap: 10px; margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -.02em; }
+.sh-market .sh-token h2 span { color: var(--text-3); font-size: 14px; font-weight: 550; letter-spacing: 0; }
+.sh-market .sh-price {
+  margin: 8px 0 0;
+  font-size: clamp(48px, 4.6vw, 72px);
+  font-weight: 650;
+  letter-spacing: -.05em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.sh-market .sh-change { display: flex; align-items: baseline; gap: 10px; margin: 4px 0 0; font-size: 16px; font-weight: 700; }
+.sh-market .sh-change-label { color: var(--text-3); font-size: 14px; font-weight: 550; }
+.sh-market .sh-chart-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 100px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--bg-raised-2);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.sh-market .sh-chart-toggle:not(:disabled):hover { border-color: var(--mint); }
+.sh-market .sh-chart-toggle:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
+.sh-market .sh-chart-toggle:disabled { opacity: .5; cursor: default; }
+.sh-market .sh-chart-toggle.is-pro { border-color: var(--mint); background: var(--mint); color: var(--mint-ink); }
+.sh-market .sh-chart-toggle.is-pro:not(:disabled):hover { background: color-mix(in oklab, var(--mint) 86%, white); }
+.sh-market .sh-chart-toggle svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+/* The chart: tall, edge to edge in the stage, no axes. "Pro" swaps in the full candle chart at the same size. */
+.sh-market .sh-chart { position: relative; height: clamp(300px, 44vh, 560px); margin-inline: -6px; }
+
+
+
+
+.sh-market .sh-chart .ts-empty { display: grid; place-items: center; height: 100%; margin: 0; color: var(--text-3); font-size: 14px; }
+
+.sh-market .sh-area { position: absolute; inset: 0; touch-action: pan-y; cursor: crosshair; }
+.sh-market .sh-area svg { display: block; overflow: visible; }
+.sh-market .sh-area-line { fill: none; stroke: var(--mint); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; filter: drop-shadow(0 0 8px var(--mint-glow)); }
+.sh-market .sh-area .sh-area-stop-top { stop-color: var(--mint); stop-opacity: .2; }
+.sh-market .sh-area .sh-area-stop-bottom { stop-color: var(--mint); stop-opacity: 0; }
+.sh-market .sh-area.is-down .sh-area-line { stroke: var(--down); filter: drop-shadow(0 0 8px color-mix(in oklab, var(--down) 30%, transparent)); }
+.sh-market .sh-area.is-down :is(.sh-area-stop-top, .sh-area-stop-bottom) { stop-color: var(--down); }
+.sh-market .sh-area-open { stroke: var(--line-strong); stroke-width: 1; stroke-dasharray: 3 5; }
+.sh-market .sh-area-cross { stroke: color-mix(in oklab, var(--text) 26%, transparent); stroke-width: 1; }
+.sh-market .sh-area-dot { fill: var(--bg); stroke: var(--mint); stroke-width: 2; }
+.sh-market .sh-area.is-down .sh-area-dot { stroke: var(--down); }
+.sh-market .sh-area-dot.is-live { fill: var(--mint); stroke: none; animation: sh-live 1.8s var(--ease-out) infinite; transform-box: fill-box; transform-origin: center; }
+.sh-market .sh-area.is-down .sh-area-dot.is-live { fill: var(--down); }
+.sh-market .sh-area-time { position: absolute; bottom: 2px; translate: -50% 0; color: var(--text-3); font-size: 12px; font-weight: 600; white-space: nowrap; pointer-events: none; }
+.sh-market .sh-area-empty { display: grid; place-items: center; height: 100%; color: var(--text-3); font-size: 14px; }
+.sh-market .sh-area-empty .skeleton { width: 100%; height: 60%; border-radius: var(--r-md); opacity: .5; }
+.sh-market .sh-area.is-loading svg { opacity: .55; transition: opacity var(--t-base); }
+
+/* Simple chart periods. */
+.sh-market .sh-frames { display: flex; align-items: stretch; gap: 24px; height: 40px; margin-top: 6px; box-shadow: inset 0 -1px 0 var(--line); }
+.sh-market .sh-frames button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-3);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color var(--t-base), transform 260ms var(--ease-spring);
+}
+.sh-market .sh-frames button:hover { color: var(--text); }
+.sh-market .sh-frames button:active { transform: scale(.96); transition-duration: 60ms; }
+.sh-market .sh-frames button[aria-pressed='true'] { color: var(--mint); }
+.sh-market .sh-frames .live-dot { width: 6px; height: 6px; }
+.sh-market .sh-frame-light {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: var(--mint);
+  box-shadow: 0 0 12px var(--mint-glow);
+  pointer-events: none;
+}
+.sh-market .sh-chart.is-pro + .sh-overview { margin-top: 12px; border-top: 1px solid var(--line); }
+
+.sh-market .sh-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr) minmax(min-content, .75fr);
+  gap: clamp(12px, 2vw, 28px);
+  padding: 18px 0 22px;
+}
+.sh-market .sh-overview:not(:has(> .sh-safety-link)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sh-market .sh-overview > :only-child { grid-column: 1 / -1; }
+.sh-market .sh-overview > * { min-width: 0; }
+.sh-market .sh-overview > * + * { padding-inline-start: clamp(12px, 2vw, 28px); border-inline-start: 1px solid var(--line); }
+.sh-market .sh-overview :is(h3, h4) { margin: 0 0 6px; color: var(--text-3); font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.sh-market .sh-stats { display: grid; gap: 8px; margin: 0; }
+.sh-market .sh-stats > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 6px; }
+.sh-market .sh-stats dt { color: var(--text-2); font-size: 13px; }
+.sh-market .sh-stats dd { margin: 0; font-size: 15px; font-weight: 650; }
+.sh-market .sh-safety-link { display: block; color: inherit; text-decoration: none; }
+.sh-market .sh-safety-link:hover .signal-brand-kicker { color: var(--mint); }
+.sh-market .sh-safety-link .signal-score { min-width: 0; gap: 6px; padding: 0; border: 0; box-shadow: none; }
+.sh-market .sh-safety-link .signal-gauge { width: 86px; height: 86px; }
+.sh-market .sh-safety-link .signal-gauge-label { gap: 3px; }
+.sh-market .sh-safety-link .signal-gauge-label strong { font-size: 26px; }
+.sh-market .sh-safety-link .signal-gauge-band { gap: 3px; font-size: 10px; }
+.sh-market .sh-safety-link .signal-gauge-band i { width: 4px; height: 4px; }
+
+.sh-market .sh-details { color: var(--text-2); font-size: 14px; }
+.sh-market .sh-details > section { margin-top: 10px; }
+.sh-market .sh-details p { margin: 0; overflow-wrap: anywhere; }
+.sh-market .sh-details a { color: var(--text-2); text-decoration: none; }
+.sh-market .sh-details a:hover { color: var(--mint); }
+.sh-market .sh-no-links { color: var(--text-3); }
+.sh-market .sh-address { display: flex; align-items: flex-start; gap: 6px; }
+.sh-market .sh-address code { min-width: 0; color: var(--text); font: 12px/1.5 var(--mono); overflow-wrap: anywhere; }
+.sh-market .sh-address button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-top: -7px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-2);
+  cursor: pointer;
+}
+.sh-market .sh-address button:hover { border-color: var(--mint); color: var(--mint); }
+.sh-market .sh-address svg { width: 16px; height: 16px; }
+
+@media (max-width: 860px) {
+  .sh-market .sh-safety-link .signal-score { grid-template-columns: minmax(0, 1fr); align-items: start; justify-items: center; text-align: center; }
+  .sh-market .sh-safety-link .signal-gauge { grid-row: auto; }
+  .sh-market .sh-safety-link .signal-gauge { width: 66px; height: 66px; }
+  .sh-market .sh-safety-link .signal-gauge-label strong { font-size: 20px; }
+  .sh-market .sh-safety-link .signal-gauge-band { font-size: 9px; }
+}
+@media (max-width: 760px) {
+  .sh-market .sh-safety-link .signal-gauge { width: 64px; height: 64px; }
+}
+@media (max-width: 600px) {
+  .sh-market .sh-overview,
+  .sh-market .sh-overview:not(:has(> .sh-safety-link)) { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .sh-market .sh-overview > * + * { padding: 12px 0 0; border-inline-start: 0; border-top: 1px solid var(--line); }
+}
+
+
+/* Network: chain icon + name; a flat list drops under it (same menu look as slippage). */
+.sh-page .sh-net { position: relative; z-index: 60; }
+:root[data-site='swap'] .sh-net-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-2);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: color var(--t-base), transform 260ms var(--ease-spring);
+}
+:root[data-site='swap'] .sh-net-trigger:is(:hover, [aria-expanded='true']) { color: var(--text); }
+:root[data-site='swap'] .sh-net-trigger:active { transform: scale(.96); transition-duration: 60ms; }
+:root[data-site='swap'] .sh-net-chevron { width: 14px; height: 14px; color: var(--text-3); transition: transform var(--t-base) var(--ease-out); }
+:root[data-site='swap'] .sh-net-trigger[aria-expanded='true'] .sh-net-chevron { transform: rotate(180deg); color: var(--mint); }
+:root[data-site='swap'] .sh-net-icon { flex: none; width: 18px; height: 18px; border-radius: 50%; object-fit: cover; }
+:root[data-site='swap'] svg.sh-net-icon { border-radius: 0; color: var(--mint); }
+:root[data-site='swap'] .swap-settings-popover.sh-net-pop { width: 240px; max-height: min(420px, 60vh); padding: 6px 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+:root[data-site='swap'] .sh-net-list { margin: 0; padding: 0; list-style: none; }
+:root[data-site='swap'] .sh-net-list:not(.is-single-chain) li:first-child { margin-bottom: 4px; padding-bottom: 4px; box-shadow: inset 0 -1px 0 var(--line); }
+:root[data-site='swap'] .sh-net-list button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  min-height: 38px;
+  padding: 0 18px;
+  border: 0;
+  background: none;
+  color: var(--text-2);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: color var(--t-fast);
+}
+:root[data-site='swap'] .sh-net-list button:hover { color: var(--text); }
+:root[data-site='swap'] .sh-net-list button[aria-selected='true'] { color: var(--mint); font-weight: 750; }
+:root[data-site='swap'] .sh-net-list button[aria-selected='true']::before {
+  content: '';
+  position: absolute;
+  top: 9px;
+  bottom: 9px;
+  left: 0;
+  width: 2px;
+  border-radius: 0 2px 2px 0;
+  background: var(--mint);
+  box-shadow: 0 0 10px var(--mint-glow);
+}
+
+
+
+.sh-page .console-main-head { position: relative; }
+.sh-page .console-main .swap-settings-trigger > span { display: none; }
+.sh-page .trade-product-tabs { gap: clamp(10px, 2vw, 26px); }
+
+@media (max-width: 860px) {
+  .sh-page .console-main { position: relative; justify-items: stretch; --trade-panel-padding: clamp(14px, 3vw, 34px); }
+  .sh-page .console-main .relay-swap-panel { position: static; }
+  .sh-page .console-main .relay-panel-heading { position: absolute; z-index: 2; top: 22px; right: var(--trade-panel-padding); height: 48px; gap: 8px; padding: 0; }
+  .sh-page .console-main .swap-settings-trigger { width: 30px; padding: 0; justify-content: center; }
+  .sh-page .trade-panel-head { padding-inline-end: 38px; }
+  .sh-page .sh-market { order: 1; width: min(100%, 700px); min-width: 0; padding: 20px 16px 0; }
+  .sh-market .sh-chart { height: clamp(210px, 40vh, 360px); }
+  .sh-market .sh-frames { gap: 14px; }
+}
+
+@media (max-width: 760px) {
+  .sh-page .console-main { --trade-panel-padding: 16px; }
+  .sh-page .console-main .relay-panel-heading { top: 0; }
+}
+
+/* Swap site, desktop frame: the icons and wallet sit exactly over the trading panel (its width, minus the header's own
+   right padding), so the Perps promo and My Rewards end where the chart ends: 44px before the panel, the stage's padding. */
+@media (min-width: 861px) {
+  :root[data-site='swap'][data-desk='deck'] .header-tools { display: flex; flex: none; align-items: center; justify-content: flex-end; gap: inherit; width: calc(var(--dock-w) - 24px); margin-left: 44px; }
+}
+
+/* Phones: the token chart on Swap and Recent Runners (SwapHome.tsx, RunnerChart.tsx). These rules were desktop-only. */
+@media (max-width: 760px) {
+  /* Simple / Pro: icon + word in mint, no box (phones: no filled buttons for switches). */
+  .sh-market .sh-chart-toggle, .sh-market .sh-chart-toggle.is-pro { flex: none; gap: 6px; min-width: 0; min-height: 40px; padding: 0; border: 0; background: none; color: var(--mint); font-size: 13.5px; }
+  .sh-market .sh-chart-toggle.is-pro:not(:disabled):hover { background: none; }
+  .sh-market .sh-chart-toggle svg { width: 16px; height: 16px; }
+  /* The compact Pro chart hides its period row (Perps has its own); here it's the only one: text options, no pills. */
+  
+  
+  
+  
+  /* Marks and full screen already sit on the chart in the compact layout: not again in this row. */
+  
+}
+
+/* ---------- 4. Narrow desktop columns (portrait monitors; owner, 1 Dec) ---------- */
+
+@media (min-width: 861px) and (max-width: 1040px) {
+  /* The narrowest desktops: rewards and recent swaps one above the other under the chart (side by side their titles collided). */
+  
+  
+  /* Footer: Products (two lists) gets its own row; Resources and Privacy share the next one. */
+  :root[data-desk='deck'] .site-footer-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  :root[data-desk='deck'] .site-footer-column:has(> .site-footer-split) { grid-column: 1 / -1; }
+}
+
+/* Line | Candles (owner, 4 Dec 2026: no Pro chart on Swap). Text tabs, the chosen one mint with a line under it. */
+.sh-market .sh-kind { display: flex; gap: 18px; }
+.sh-market .sh-kind button { position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 4px 0 8px; border: 0; background: none; color: var(--text-3); font: 600 13px var(--sans, inherit); cursor: pointer; transition: color .2s ease; }
+.sh-market .sh-kind button svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.sh-market .sh-kind button:hover:not(:disabled) { color: var(--text); }
+.sh-market .sh-kind button[aria-pressed='true'] { color: var(--text); box-shadow: inset 0 -2px 0 var(--mint); }
+.sh-market .sh-kind button:disabled { opacity: .4; cursor: default; }
+/* Candles in the simple chart */
+.sh-candles line { stroke-width: 1; }
+.sh-candles .is-up line { stroke: var(--up, var(--mint)); }
+.sh-candles .is-up rect { fill: var(--up, var(--mint)); }
+.sh-candles .is-down line { stroke: var(--down); }
+.sh-candles .is-down rect { fill: var(--down); }

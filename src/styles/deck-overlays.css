@@ -1,0 +1,526 @@
+/* ==========================================================================
+   Overlays on the desktop frame (from the 22 Nov 2026 pop-up audit: every pop-up, menu, sheet, toast and tooltip checked
+   for placement and panel styling, each fix verified against the real cascade). Patterns: right-edge sheets, centred
+   transparent pop-ups, flat contextual menus anchored to their trigger, toasts bottom right. Desktop only.
+   ========================================================================== */
+
+/* ---------- Notifications dialog ---------- */
+@media (min-width: 861px) {
+  /* Notifications sheet: one hairline between channel rows (page-portfolio.css:254 adds a border-top on top of each row's inset bottom line). */
+  :root[data-desk='deck'] dialog.tk-notify-dialog .tk-channels > .tk-channel + .tk-channel { border-top: 0; }
+  /* Email: no capsule. The field keeps its own underline (mint on focus, mobile-sheets.css:71-72) with Save beside it. */
+  
+  
+  /* Save is the main action: the solid mint button with 10px corners (same values as deck-kit.css:158-198). */
+  
+  
+  
+  /* 'Turn off email alerts' lines up with the field's left edge. */
+  
+}
+
+/* ---------- Bug report evidence disclosure ---------- */
+/* Bug report · "Add screenshots or video" (desktop frame): a row on a line like the fields above it, flush with them.
+   Open, it reveals the note and the links field with no outlined box; its title turns mint. */
+@media (min-width: 861px) {
+  :root[data-desk='deck'] dialog.bug-dialog .bug-evidence { border-radius: 0; background: none; box-shadow: inset 0 -1px 0 var(--line); }
+  :root[data-desk='deck'] dialog.bug-dialog .bug-evidence[open] { box-shadow: none; }
+  :root[data-desk='deck'] dialog.bug-dialog .bug-evidence summary { padding: 12px 0; border-radius: 0; }
+  :root[data-desk='deck'] dialog.bug-dialog .bug-evidence[open] summary strong { color: var(--mint); }
+  :root[data-desk='deck'] dialog.bug-dialog .bug-evidence-body { padding: 0; }
+}
+
+/* ---------- Swap progress tracker cards ---------- */
+/* Swap progress (desktop frame): a toast in the bottom-right toast column, not a rounded card over the spine.
+   Same flat bar as .app-toast: colour bar on the left in the status colour, hairline under, glyph without a tile,
+   the three stages as thin lines. Toasts stack above it (anchor), so 'Swap complete' never covers the card. */
+@media (min-width: 861px) {
+  :root[data-desk='deck'] .swap-tracker { inset: auto 24px 24px auto; width: min(400px, calc(100vw - 48px)); gap: 8px; anchor-name: --deck-swap-tracker; }
+  :root[data-desk='deck'] body:has(.consent) .swap-tracker { bottom: 132px; }
+  :root[data-desk='deck'] .swap-tracker-card {
+    --tr: var(--mint);
+    align-items: center;
+    min-height: 56px;
+    padding: 12px 10px 13px 16px;
+    border-radius: 0;
+    background:
+      linear-gradient(90deg, color-mix(in oklab, var(--tr) 20%, transparent), color-mix(in oklab, var(--tr) 4%, transparent) 55%, transparent),
+      color-mix(in oklab, var(--bg) 92%, var(--bg-raised));
+    box-shadow: inset 3px 0 0 var(--tr), inset 0 -1px 0 var(--line), 0 18px 40px -24px rgb(0 0 0 / 80%);
+    -webkit-backdrop-filter: blur(18px) saturate(1.3);
+    backdrop-filter: blur(18px) saturate(1.3);
+  }
+  :root[data-desk='deck'] .swap-tracker-card.is-success { --tr: var(--up); }
+  :root[data-desk='deck'] .swap-tracker-card:is(.is-refund, .is-failure) { --tr: var(--warn); }
+  :root[data-desk='deck'] .swap-tracker-card .swap-tracker-icon { width: 30px; height: 30px; border-radius: 0; background: none; color: var(--tr); filter: drop-shadow(0 0 10px color-mix(in oklab, var(--tr) 55%, transparent)); }
+  :root[data-desk='deck'] .swap-tracker-steps { gap: 6px; }
+  :root[data-desk='deck'] .swap-tracker-steps i { height: 2px; border-radius: 0; background: var(--line-strong); }
+  :root[data-desk='deck'] .swap-tracker-steps i::after { border-radius: 0; }
+  :root[data-desk='deck'] .swap-tracker-close { align-self: start; border-radius: 0; background: none; }
+  :root[data-desk='deck'] .swap-tracker-close:hover { background: none; color: var(--text); }
+}
+/* Toasts rise above the swap progress instead of covering it. */
+@supports (anchor-name: --a) {
+  @media (min-width: 861px) {
+    :root[data-desk='deck'] body:has(.swap-tracker) .toast-stack { bottom: calc(anchor(--deck-swap-tracker top, 24px) + 8px); }
+  }
+}
+/* Without anchor positioning: toasts sit just left of the tracker column, narrowed so they never reach the spine. */
+@supports not (anchor-name: --a) {
+  @media (min-width: 861px) {
+    :root[data-desk='deck'] body:has(.swap-tracker) .toast-stack { right: calc(24px + min(400px, calc(100vw - 48px)) + 12px); width: min(400px, calc(100vw - var(--spine-w) - 472px)); }
+  }
+}
+
+/* ---------- Toast notifications ---------- */
+/* Toasts (desktop frame): the ✕ is a plain glyph, no filled circle on hover. While a right-edge sheet is open the stack
+   sits just left of the sheet (never across its hairline or over its bottom rows), narrowed so it never reaches the spine. */
+@media (min-width: 861px) {
+  :root[data-desk='deck'] .app-toast button { border-radius: 0; }
+  :root[data-desk='deck'] .app-toast button:hover { background: none; color: var(--text); }
+  :root[data-desk='deck'] body:has(.wallet-pop-layer) .toast-stack { right: 444px; width: min(400px, calc(100vw - var(--spine-w) - 468px)); }
+  :root[data-desk='deck'] body:has(.pa-layer > .pa-dialog.buy-sheet) .toast-stack { right: 484px; width: min(400px, calc(100vw - var(--spine-w) - 508px)); }
+  :root[data-desk='deck'] body:has(dialog.bug-dialog[open]) .toast-stack { right: 504px; width: min(400px, calc(100vw - var(--spine-w) - 528px)); }
+}
+
+/* ---------- Slippage settings popover ---------- */
+/* Slippage (desktop frame): the chosen mode in mint; one line under the custom amount (the wrap's), not a second on the input. */
+@media (min-width: 861px) {
+  :root[data-desk='deck'] .app-shell .swap-settings-popover .swap-slippage-modes > button[aria-pressed='true'] { color: var(--mint); }
+  :root[data-desk='deck'] .app-shell .swap-settings-popover .swap-slippage-input-wrap input,
+  :root[data-desk='deck'] .app-shell .swap-settings-popover .swap-slippage-input-wrap input:is(:hover, :focus) { box-shadow: none; }
+  :root[data-desk='deck'] .app-shell .swap-settings-popover .swap-slippage-input-wrap:hover:not(:focus-within) { box-shadow: inset 0 -1px 0 color-mix(in oklab, var(--mint) 50%, var(--line-strong)); }
+}
+
+/* ---------- Relay widget modals (token selector, unverified token, recipient address) ---------- */
+@media (min-width: 861px) {
+  /* Relay's own pop-ups (token picker, unverified token, recipient address): centred over the dimmed, blurred page
+     like the PicoSafety check, with no card, border or boxes of their own. Relay's centring (the translate in its
+     scale-in animation) is kept. Relay's utilities sit in @layer relay-utilities, so these unlayered rules win;
+     !important only where page-swap.css uses it or Relay sets an inline style. */
+  :root[data-desk='deck'] .relay-kit-reset[class*='relay:fixed'][class*='relay:inset-0'] {
+    background: rgb(3 6 5 / 78%) !important;
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+  /* Light theme: Relay's text is dark there, so the scrim is light. */
+  :root[data-desk='deck'][data-theme='light'] .relay-kit-reset[class*='relay:fixed'][class*='relay:inset-0'] { background: rgb(255 255 255 / 82%) !important; }
+  :root[data-desk='deck'] [role='dialog'][class*='relay-colors-modal-background'] {
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  /* Token search header on the scrim, not on a filled strip. Full-width blocks only: the 'Right-click to star' hint and
+     the Star chain menu keep their opaque fill. */
+  :root[data-desk='deck'] [role='dialog'][class*='relay-colors-modal-background'] [class*='relay:bg-[var(--relay-colors-modal-background)]'][class*='relay:w-full']:not([class*='relay:cursor-pointer']) { background: none; }
+  /* Small menus inside (the Starred hint, Star chain): opaque, square, one hairline. */
+  :root[data-desk='deck'] [role='dialog'][class*='relay-colors-modal-background'] [class*='relay:z-[10000004]'],
+  :root[data-desk='deck'] [role='dialog'][class*='relay-colors-modal-background'] [class*='relay:rounded-[12px]'][class*='relay:cursor-pointer'] { border: 1px solid var(--line-strong); border-radius: 0; box-shadow: 0 24px 50px -24px rgb(0 0 0 / 80%); }
+  :root[data-desk='deck'] [role='dialog'][class*='relay-colors-modal-background'] [class*='relay:rounded-[12px]'][class*='relay:cursor-pointer']:hover { background: var(--relay-colors-modal-background); }
+  /* Fields: a line that turns mint on focus. */
+  :root[data-desk='deck'] [role='dialog'][class*='relay-colors-modal-background'] input:not([type='checkbox'], [type='radio']) { border: 0; border-radius: 0; background: none; box-shadow: inset 0 -1px 0 var(--line-strong); }
+  :root[data-desk='deck'] [role='dialog'][class*='relay-colors-modal-background'] input:not([type='checkbox'], [type='radio']):focus { outline: 0; box-shadow: inset 0 -1px 0 var(--mint); }
+  /* Chains: a column split from the tokens by one line, no grey box. */
+  :root[data-desk='deck'] [role='dialog'][class*='relay-colors-modal-background'] [class*='relay:max-w-[212px]'][class*='relay:bg-[var(--relay-colors-gray3)]'] { padding: 0 16px 0 0; border-radius: 0; background: none; box-shadow: inset -1px 0 0 var(--line); }
+  /* Rows (chains, tokens): plain; hover and the chosen chain get a short mint line at the start. */
+  :root[data-desk='deck'] [role='dialog'][class*='relay-colors-modal-background'] [class*='relay:rounded-lg'] { border-radius: 0; }
+  :root[data-desk='deck'] [role='dialog'][class*='relay-colors-modal-background'] [class*='relay:hover:bg-[rgba(var(--relay-colors-gray-rgb']:hover { background: none; box-shadow: inset 2px 0 0 var(--mint); }
+  :root[data-desk='deck'] [role='dialog'][class*='relay-colors-modal-background'] [style*='relay-colors-gray6'] { background: none !important; box-shadow: inset 2px 0 0 var(--mint) !important; }
+  :root[data-desk='deck'] [role='dialog'][class*='relay-colors-modal-background'] [style*='relay-colors-gray6'] :is(p, span, div) { color: var(--mint); }
+  /* Chain tags and suggested tokens: text, no pills. */
+  :root[data-desk='deck'] [role='dialog'][class*='relay-colors-modal-background'] [class*='relay:rounded-[100px]'] { padding: 0; border-radius: 0; background: none; }
+  :root[data-desk='deck'] [role='dialog'][class*='relay-colors-modal-background'] button[class*='relay:border-[var(--relay-colors-gray5)]'] { padding-inline: 0 14px; border: 0; border-radius: 0; background: none; }
+  :root[data-desk='deck'] [role='dialog'][class*='relay-colors-modal-background'] button[class*='relay:border-[var(--relay-colors-gray5)]']:hover { color: var(--mint); }
+  /* To Address: recent addresses as text, the resolved ENS name on the scrim (no green box). */
+  :root[data-desk='deck'] [role='dialog'][class*='relay-colors-modal-background'] [class*='relay:border-[var(--relay-colors-gray-6)]'] { padding-inline: 0 14px; border: 0; border-radius: 0; background: none; }
+  :root[data-desk='deck'] [role='dialog'][class*='relay-colors-modal-background'] [class*='relay:bg-[var(--relay-colors-green2)]'] { padding-inline: 0; background: none; }
+  /* Unverified token: the address on a line, not in a box; Cancel as text; actions solid with 10px corners. */
+  :root[data-desk='deck'] [role='dialog'][class*='relay-colors-modal-background'] [class*='relay:bg-[var(--relay-colors-gray2)]'][class*='relay:rounded-[12px]']:not([class*='relay:cursor-pointer']) { padding-inline: 0; border-radius: 0; background: none; box-shadow: inset 0 -1px 0 var(--line); }
+  :root[data-desk='deck'] [role='dialog'][class*='relay-colors-modal-background'] button[class*='relay:bg-[var(--relay-colors-gray3)]'] { background: none; color: var(--text-2); }
+  :root[data-desk='deck'] [role='dialog'][class*='relay-colors-modal-background'] button[class*='relay:bg-[var(--relay-colors-gray3)]']:hover { background: none; color: var(--text); }
+  :root[data-desk='deck'] [role='dialog'][class*='relay-colors-modal-background'] button[class*='relay:rounded-[var(--relay-radii-button-border-radius)]'] { border-radius: 10px; }
+}
+
+/* ---------- Reown AppKit connect modal (third-party) ---------- */
+@media (min-width: 861px) {
+  /* Reown wallet pop-up (Connect wallet, Wallet settings, Buy crypto list): the PicoSafety pop-up's look, centred over the
+     dimmed, blurred page. It lives in shadow DOM, so its card, rings, row fills, field outlines and tag fill go transparent
+     through Reown's own tokens (set on the host, they override the :root values Reown injects). */
+  :root[data-desk='deck'] w3m-modal {
+    --apkt-tokens-theme-overlay: rgb(3 6 5 / 78%);
+    --apkt-tokens-theme-backgroundPrimary: transparent;
+    --apkt-tokens-theme-foregroundPrimary: transparent;
+    --apkt-tokens-theme-foregroundSecondary: transparent;
+    --apkt-tokens-theme-borderPrimary: transparent;
+    --apkt-tokens-theme-borderPrimaryDark: transparent;
+    --apkt-tokens-theme-borderSecondary: transparent;
+    --apkt-tokens-core-foregroundAccent010: transparent;
+  }
+  :root[data-desk='deck'][data-theme='light'] w3m-modal { --apkt-tokens-theme-overlay: color-mix(in oklab, var(--bg) 86%, transparent); }
+  :root[data-desk='deck'] w3m-modal.open { -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+}
+
+/* ---------- Relay widget dropdowns and tooltips (third-party) ---------- */
+@media (min-width: 861px) {
+  /* Relay menus and tooltips (wallet picker under "Select wallet", Min. received, price impact, chain info): the flat menu look:
+     square, the app background, one hairline and a soft shadow. Rows are plain; the hovered one mint with a short line at its start. */
+  :root[data-desk='deck'] [data-radix-popper-content-wrapper] :is([class*='relay:border-dropdown'], [class*='relay:border-modal']) { border: 0; border-radius: 0; background: var(--bg); box-shadow: inset 0 0 0 1px var(--line-strong), 0 24px 50px -24px rgb(0 0 0 / 80%); }
+  :root[data-desk='deck'] [data-radix-popper-content-wrapper] [class*='relay:border-dropdown'] > [class*='relay:rounded-[12px]'] { gap: 0; padding: 6px 0; border-radius: 0; }
+  :root[data-desk='deck'] [data-radix-popper-content-wrapper] [class*='relay:border-modal'] > [class*='relay-colors-modal-background'] { padding: 8px 12px; background: none; }
+  :root[data-desk='deck'] [data-radix-popper-content-wrapper] [role='menuitem'] { --relay-colors-text-default: var(--text-2); min-height: 40px; padding: 0 16px; border-radius: 0; background: none; color: var(--text-2); }
+  :root[data-desk='deck'] [data-radix-popper-content-wrapper] [role='menuitem']:is([data-highlighted], :hover) { --relay-colors-text-default: var(--mint); background: none; color: var(--mint); box-shadow: inset 2px 0 0 var(--mint); }
+}
+
+/* ---------- Relay wallet dropdown (Sell/Buy wallet chip menu) ---------- */
+/* Relay wallet menu (wallet / address chip on Sell and Buy): a flat menu dropping from the chip, like the slippage menu.
+   App background, square corners, one thin line; rows are plain text, the hovered one mint with a short line at its start. */
+@media (min-width: 861px) {
+  :root[data-desk='deck'] [role='menu'][class*='relay:z-[10000002]'] {
+    min-width: 200px;
+    padding: 6px 0;
+    border: 0;
+    border-radius: 0;
+    background: var(--bg);
+    box-shadow: inset 0 0 0 1px var(--line-strong), 0 24px 50px -24px rgb(0 0 0 / 80%);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  :root[data-desk='deck'] [role='menu'][class*='relay:z-[10000002]'] > div { gap: 0; padding: 0; border-radius: 0; }
+  :root[data-desk='deck'] [role='menu'][class*='relay:z-[10000002]'] [role='menuitem'] {
+    gap: 10px;
+    min-height: 40px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    color: var(--text-2);
+    transition: color var(--t-fast);
+  }
+  :root[data-desk='deck'] [role='menu'][class*='relay:z-[10000002]'] [role='menuitem'] * { color: inherit; font-size: 13.5px; font-weight: 650; }
+  :root[data-desk='deck'] [role='menu'][class*='relay:z-[10000002]'] [role='menuitem']:is(:hover, :focus, [data-highlighted]) { background: none; color: var(--mint); box-shadow: inset 2px 0 0 var(--mint); outline: 0; }
+}
+
+/* ---------- Relay tooltips (min. received, price impact, rate) ---------- */
+/* Relay tooltips (price impact, fees, min. received): flat, square, the app background and one thin line. */
+@media (min-width: 861px) {
+  :root[data-desk='deck'] [class*='relay:z-[10000004]'][class*='relay:border-modal'] {
+    border: 0;
+    border-radius: 0;
+    background: var(--bg);
+    box-shadow: inset 0 0 0 1px var(--line-strong), 0 18px 40px -20px rgb(0 0 0 / 80%);
+  }
+  :root[data-desk='deck'] [class*='relay:z-[10000004]'] > [class*='relay-colors-modal-background'] { padding: 10px 14px; background: none; }
+}
+
+/* ---------- Launch filters (desktop toggle panel; phones: Filters sheet) ---------- */
+/* Launches · Filters menu: each row keeps one line (the row's own, mint on focus); values carry no second underline.
+   While open, the Filters button gets the frame's active light line, on the title row's edge above the menu. */
+
+
+/* ---------- Token picker menu on Limit & DCA (holds the no-token warning; may duplicate a token-picker item) ---------- */
+/* Limit & DCA · token picker (desktop frame): a flat menu under its button like the slippage menu: square, the app
+   background, one thin line and a soft shadow. Search on a line at normal size; rows plain, the hovered or chosen one
+   mint, the chosen one with a short light line at its start. */
+@media (min-width: 861px) {
+  :root[data-desk='deck'] .app-shell .token-picker-menu {
+    padding: 4px 0 8px;
+    border: 0;
+    border-radius: 0;
+    background: radial-gradient(90% 60% at 100% 0%, color-mix(in oklab, var(--mint) 7%, transparent), transparent 70%), var(--bg);
+    box-shadow: inset 0 0 0 1px var(--line-strong), 0 28px 60px -28px rgb(0 0 0 / 85%);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    animation: lf-drop 180ms var(--ease-out) both;
+  }
+  :root[data-desk='deck'] .app-shell .console-main .trade-field .token-picker .token-picker-menu input { width: 100%; height: 44px; padding: 0 16px; font: 500 14px var(--sans); letter-spacing: 0; box-shadow: inset 0 -1px 0 var(--line); }
+  :root[data-desk='deck'] .app-shell .console-main .trade-field .token-picker .token-picker-menu input:focus { box-shadow: inset 0 -1px 0 var(--mint); }
+  :root[data-desk='deck'] .app-shell .token-picker-menu .token-picker-warning { margin: 6px 16px 0; }
+  :root[data-desk='deck'] .app-shell .token-picker-menu ul { margin-top: 4px; }
+  :root[data-desk='deck'] .app-shell .token-picker-menu li button { padding: 8px 16px; border-radius: 0; }
+  :root[data-desk='deck'] .app-shell .token-picker-menu li button:hover { background: none; }
+  :root[data-desk='deck'] .app-shell .token-picker-menu li button:hover strong { color: var(--mint); }
+  :root[data-desk='deck'] .app-shell .token-picker-menu li button[aria-selected='true'] { background: none; box-shadow: inset 2px 0 0 var(--mint); }
+  :root[data-desk='deck'] .app-shell .token-picker-menu li button[aria-selected='true'] strong { color: var(--mint); }
+  :root[data-desk='deck'] .app-shell .token-picker-menu .token-picker-group { padding: 10px 16px 4px; }
+  :root[data-desk='deck'] .app-shell .token-picker-menu .token-picker-empty { padding: 14px 16px; }
+}
+@media (min-width: 861px) and (prefers-reduced-motion: reduce) { :root[data-desk='deck'] .app-shell .token-picker-menu { animation: none; } }
+
+/* ---------- Perps market picker dropdown ---------- */
+
+
+
+/* ---------- Perps location attest dialog ---------- */
+@media (min-width: 861px) {
+  /* Perps 'Before you trade': the PicoSafety pop-up's look. Centred over the dimmed, blurred window; no card of its own. */
+  :root[data-desk='deck'] .pa-layer:has(> .pa-dialog[aria-labelledby='pa-title']) { padding: 24px; }
+  :root[data-desk='deck'] .pa-layer:has(> .pa-dialog[aria-labelledby='pa-title']) > .pa-scrim { inset: 0; width: 100%; height: 100%; padding: 0; border: 0; border-radius: 0; background: rgb(3 6 5 / 78%); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); cursor: default; animation: wallet-scrim-in 200ms var(--ease-out) both; }
+  :root[data-desk='deck'] .pa-dialog[aria-labelledby='pa-title'] { gap: 16px; width: min(440px, 100%); padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; animation: safety-pop-in 260ms var(--ease-out) both; }
+  :root[data-desk='deck'] .pa-dialog[aria-labelledby='pa-title'] > .pa-head { min-height: 40px; }
+  :root[data-desk='deck'] .pa-dialog[aria-labelledby='pa-title'] > .pa-head h2 { margin: 0; font-size: 30px; font-weight: 700; letter-spacing: -.04em; }
+  :root[data-desk='deck'] .pa-dialog[aria-labelledby='pa-title'] > .pa-head > .icon-button { top: 0; right: -6px; }
+  :root[data-desk='deck'] .pa-dialog[aria-labelledby='pa-title'] .pa-risk { color: var(--text-2); font-size: 14.5px; line-height: 1.5; }
+  /* Continue: the frame's solid main action (10px corners), not the base pill. */
+  :root[data-desk='deck'] .pa-dialog[aria-labelledby='pa-title'] .pa-go { width: 100%; min-height: 50px; margin-top: 6px; border: 0; border-radius: 10px; background: var(--mint); box-shadow: inset 0 1px 0 rgb(255 255 255 / 28%), 0 10px 26px -16px var(--mint); color: var(--mint-ink, #04130c); font: 700 15.5px var(--sans); letter-spacing: -.01em; transform: none; }
+  :root[data-desk='deck'] .pa-dialog[aria-labelledby='pa-title'] .pa-go::before { content: none; }
+  :root[data-desk='deck'] .pa-dialog[aria-labelledby='pa-title'] .pa-go:not(:disabled):hover { background: var(--mint); box-shadow: inset 0 1px 0 rgb(255 255 255 / 34%), 0 14px 32px -14px var(--mint); filter: brightness(1.07); transform: none; }
+  :root[data-desk='deck'] .pa-dialog[aria-labelledby='pa-title'] .pa-go:not(:disabled):active { filter: brightness(.96); transform: scale(.985); }
+  :root[data-desk='deck'] .pa-dialog[aria-labelledby='pa-title'] .pa-go:disabled { background: color-mix(in oklab, var(--text) 7%, transparent); box-shadow: none; color: var(--text-3); filter: none; opacity: 1; cursor: default; }
+}
+@media (min-width: 861px) and (prefers-reduced-motion: reduce) { :root[data-desk='deck'] :is(.pa-dialog[aria-labelledby='pa-title'], .pa-layer:has(> .pa-dialog[aria-labelledby='pa-title']) > .pa-scrim) { animation: none; } }
+
+/* ---------- Perps Simple confirm-trade sheet (also the Protect TP/SL sheet, same .ps-sheet) ---------- */
+
+
+
+/* ---------- Perps risks tooltip ---------- */
+
+
+/* ---------- Perps enable-trading tooltip ---------- */
+
+
+/* ---------- Chart drawing-tool flyouts ---------- */
+
+
+/* ---------- Pro chart drawing-tool column (flyout triggers) ---------- */
+
+
+/* ---------- Chart Indicators menu ---------- */
+
+
+/* ---------- Chart indicator / drawing settings panel ---------- */
+/* Chart settings (indicator / drawing): an opaque, flat drawer on the chart's own right edge, one hairline on its left.
+   Choices are text / glyphs (the chosen one mint with a short light line); Done is the solid main action. */
+
+
+/* ---------- Chart floating selection toolbar ---------- */
+
+
+/* ---------- Perps 30-day PnL share dialog (also Portfolio 'Share your PnL' and 'Share this swap') ---------- */
+/* Share cards (Perps 30-day PnL, Portfolio PnL, Share this swap) on desktop: centred over the dimmed, blurred page like
+   the PicoSafety quick check. No card: title, the card image, a plain paste hint, then the solid main action and text actions. */
+@media (min-width: 861px) {
+  :root[data-desk='deck'] dialog.share-dialog {
+    width: min(680px, calc(100vw - 48px));
+    max-width: calc(100vw - 48px);
+    max-height: calc(100dvh - 48px);
+    /* Never a scroll bar: the card scales to fit the window instead (see .share-preview below). */
+    overflow: visible;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  :root[data-desk='deck'] dialog.share-dialog[open] { animation: safety-pop-in 260ms var(--ease-out) both; }
+  :root[data-desk='deck'] dialog.share-dialog::backdrop { background: rgb(3 6 5 / 78%); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); animation: wallet-scrim-in 200ms var(--ease-out) both; }
+  /* Light theme: the text is dark, so the page dims to light instead of near-black. */
+  :root[data-theme='light'][data-desk='deck'] dialog.share-dialog::backdrop { background: rgb(244 247 245 / 86%); }
+  :root[data-desk='deck'] dialog.share-dialog .share-dialog-body { gap: 18px; padding: 0; }
+  :root[data-desk='deck'] dialog.share-dialog .share-dialog-heading { min-height: 40px; }
+  :root[data-desk='deck'] dialog.share-dialog .share-dialog-heading h2 { font-size: 28px; font-weight: 700; letter-spacing: -.04em; }
+  /* The close button on the title row (beats .app-shell :is(...) top 8px / right 6px in sheet-close.css). */
+  :root[data-desk='deck'] dialog.share-dialog .share-dialog-heading > .icon-button { top: 0; right: -8px; }
+  /* The card keeps its shape and shrinks on short windows, so heading, card and actions always fit without scrolling. */
+  :root[data-desk='deck'] dialog.share-dialog .share-preview { width: min(100%, calc((100dvh - 250px) * var(--ratio, 1.6))); margin-inline: auto; border-radius: 12px; box-shadow: none; }
+  :root[data-desk='deck'] dialog.share-dialog :is(.share-hint, .share-paste) { justify-content: center; text-align: center; }
+  :root[data-desk='deck'] dialog.share-dialog .share-paste { align-items: baseline; gap: 10px; padding: 0; border-radius: 0; background: none; box-shadow: none; }
+  :root[data-desk='deck'] dialog.share-dialog .share-paste-icon { width: auto; height: auto; border-radius: 0; background: none; color: var(--mint); font-size: 15px; }
+  :root[data-desk='deck'] dialog.share-dialog .share-paste p { color: var(--text-2); font-size: 14px; }
+  :root[data-desk='deck'] dialog.share-dialog .share-paste strong { color: var(--mint); }
+  :root[data-desk='deck'] dialog.share-dialog .share-paste kbd { padding: 0 1px; border-radius: 0; background: none; box-shadow: inset 0 -1px 0 var(--line-strong); color: var(--text); font: 700 12.5px var(--sans); }
+  :root[data-desk='deck'] dialog.share-dialog .share-actions { align-items: center; justify-content: center; gap: 26px; }
+  :root[data-desk='deck'] dialog.share-dialog .share-actions > * { flex: none; }
+  :root[data-desk='deck'] dialog.share-dialog .share-actions .primary-button { min-height: 48px; padding: 0 26px; }
+  :root[data-desk='deck'] dialog.share-dialog .share-actions :is(.secondary-button, .ghost-button) { min-height: 48px; padding: 0; }
+  /* Copy image · Download are text buttons (owner, 30 Nov: no box or lift on hover): only the colour changes. */
+  :root[data-desk='deck'] dialog.share-dialog .share-actions :is(.secondary-button, .ghost-button),
+  :root[data-desk='deck'] dialog.share-dialog .share-actions :is(.secondary-button, .ghost-button):is(:hover, :focus-visible, :active) {
+    border: 0; border-radius: 0; background: none; box-shadow: none; transform: none;
+  }
+  :root[data-desk='deck'] dialog.share-dialog .share-actions :is(.secondary-button, .ghost-button):not(:disabled):hover { color: var(--mint); }
+  :root[data-desk='deck'] dialog.share-dialog .share-actions :is(.secondary-button, .ghost-button):focus-visible { outline: 2px solid var(--mint); outline-offset: 4px; }
+}
+@media (min-width: 861px) and (prefers-reduced-motion: reduce) {
+  :root[data-desk='deck'] dialog.share-dialog[open], :root[data-desk='deck'] dialog.share-dialog::backdrop { animation: none; }
+}
+
+/* ---------- PicoSafety share menu ---------- */
+/* PicoSafety · Share card (desktop frame): a flat, opaque menu that rises from the Copy · Share row (a drop-down ran under
+   the footer, z-index 41). One hairline, no rounded card; destinations are rows split by lines, mint on hover.
+   The trigger row is text; the open Share is mint with a thin mint line. */
+@keyframes deck-share-rise { from { opacity: 0; transform: translateY(6px); } }
+@media (min-width: 861px) {
+  :root[data-desk='deck'] .picosafety-page .signal-share-menu {
+    top: auto; bottom: calc(100% + 8px); left: 0;
+    gap: 0; width: 260px; padding: 4px 18px 6px;
+    border: 0; border-radius: 0;
+    background: radial-gradient(90% 60% at 100% 0%, color-mix(in oklab, var(--mint) 7%, transparent), transparent 70%), var(--bg);
+    box-shadow: inset 0 0 0 1px var(--line-strong), 0 28px 60px -28px rgb(0 0 0 / 85%);
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+    transform-origin: bottom left;
+    animation: deck-share-rise 180ms var(--ease-out) both;
+  }
+  :root[data-desk='deck'] .picosafety-page .signal-share-menu p { margin: 10px 0 4px; }
+  :root[data-desk='deck'] .picosafety-page .signal-share-menu button { min-height: 42px; padding: 0; border-radius: 0; background: none; box-shadow: inset 0 -1px 0 var(--line); color: var(--text-2); font-weight: 650; transform: none; }
+  :root[data-desk='deck'] .picosafety-page .signal-share-menu button:last-child { box-shadow: none; }
+  :root[data-desk='deck'] .picosafety-page .signal-share-menu button:hover { background: none; color: var(--mint); }
+  :root[data-desk='deck'] .picosafety-page .signal-share-menu button:active { transform: none; }
+  :root[data-desk='deck'] .picosafety-page .signal-card-toolbar { gap: 8px 22px; }
+  :root[data-desk='deck'] .picosafety-page .signal-card-icon-button,
+  :root[data-desk='deck'] .picosafety-page .signal-card-icon-button:not(:disabled):hover,
+  :root[data-desk='deck'] .picosafety-page .signal-card-icon-button[aria-expanded='true'] { position: relative; min-height: 36px; padding: 0; border-radius: 0; background: none; box-shadow: none; transform: none; }
+  :root[data-desk='deck'] .picosafety-page .signal-card-icon-button { color: var(--text-2); font-weight: 700; }
+  :root[data-desk='deck'] .picosafety-page .signal-card-icon-button:not(:disabled):hover { color: var(--text); }
+  :root[data-desk='deck'] .picosafety-page .signal-card-icon-button[aria-expanded='true']:not(:disabled) { color: var(--mint); }
+  :root[data-desk='deck'] .picosafety-page .signal-card-icon-button[aria-expanded='true']::after { content: ''; position: absolute; right: 0; bottom: 0; left: 0; height: 2px; border-radius: 2px; background: var(--mint); box-shadow: 0 0 10px var(--mint-glow); }
+}
+@media (min-width: 861px) and (prefers-reduced-motion: reduce) { :root[data-desk='deck'] .picosafety-page .signal-share-menu { animation: none; } }
+
+/* ---------- Chart in-place text editor ---------- */
+/* Chart note typed in place (desktop frame): the deck field rule strips the note's ink fill, which left its dark text
+   (#06110c) invisible on the dark chart. It is typed in the note's own colour on a line of that colour, with no box. */
+
+
+/* ---------- Full-window chart cover ---------- */
+/* Chart full-window cover (fallback when the browser refuses element full screen): it covers the whole window on every
+   floor. The Swap / Limit & DCA rule `.ts-chart > .perps-chart { position: absolute }` outranked it, and on Launches the
+   sticky .lt-detail made a stacking context that put the header and spine above it. */
+
+
+/* ---------- Chart full screen (Fullscreen API and the 'cover' fallback) ---------- */
+/* Chart full screen, fallback without the Fullscreen API: the chart covers the whole window on every page. */
+
+
+/* ---------- Referrals 'How do I get paid?' tooltip ---------- */
+/* Referrals · How do I get paid?: a flat, opaque note that drops under its link (never up under the header), square, one hairline. */
+
+
+/* ---------- Status day tooltips ---------- */
+/* Status · day tooltips (desktop frame): flat and opaque with one hairline, no rounded bubble. */
+@media (min-width: 861px) {
+  :root[data-desk='deck'] .st-page .uptime-day::after {
+    padding: 8px 12px;
+    border-radius: 0;
+    background: var(--bg);
+    box-shadow: inset 0 0 0 1px var(--line-strong), 0 24px 50px -26px rgb(0 0 0 / 85%);
+  }
+}
+
+/* ---------- Cloudflare Turnstile challenge host ---------- */
+/* Cloudflare Turnstile (desktop frame): when Cloudflare needs a click, the check opens centred over the dimmed, blurred
+   page (or over the open sheet it was started from), never as a card in the window's corner over the sheet's actions. */
+@keyframes turnstile-in { from { opacity: 0; } }
+@media (min-width: 861px) {
+  :root[data-desk='deck'] .turnstile-host.is-interactive {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 1000 !important;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: rgb(3 6 5 / 78%);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    animation: turnstile-in 200ms var(--ease-out) both;
+  }
+}
+@media (min-width: 861px) and (prefers-reduced-motion: reduce) { :root[data-desk='deck'] .turnstile-host.is-interactive { animation: none; } }
+
+/* ---------- Docs home search results ---------- */
+@media (min-width: 861px) {
+  /* Docs home search (desktop): the field is a line that turns mint on focus; results drop under it as a flat,
+     opaque menu (square corners, one hairline), rows as plain text, the first match and the hovered row mint with
+     a short line at the start. */
+  :root[data-desk='deck'] .dh-search input { padding: 0 32px 0 28px; border-radius: 0; background: none; box-shadow: inset 0 -1px 0 var(--line-strong); transition: box-shadow var(--t-base); }
+  :root[data-desk='deck'] .dh-search input:is(:focus, :focus-visible) { outline: 0; box-shadow: inset 0 -1px 0 var(--mint); }
+  :root[data-desk='deck'] .dh-search label > .docs-icon { left: 2px; }
+  :root[data-desk='deck'] .dh-search kbd { right: 0; padding: 0; border-radius: 0; box-shadow: none; }
+  :root[data-desk='deck'] .dh-results { padding: 6px 0; border-radius: 0; background: var(--bg); box-shadow: inset 0 0 0 1px var(--line-strong), 0 24px 50px -24px rgb(0 0 0 / 80%); animation: lf-drop 180ms var(--ease-out) both; }
+  :root[data-desk='deck'] .dh-results a { padding: 10px 16px; border-radius: 0; background: none; transition: color var(--t-fast); }
+  :root[data-desk='deck'] .dh-results :is(li:first-child a, a:hover, a:focus-visible) { background: none; color: var(--mint); box-shadow: inset 2px 0 0 var(--mint); }
+  :root[data-desk='deck'] .dh-results a:focus-visible { outline: 0; }
+  :root[data-desk='deck'] .dh-results .is-empty { padding: 10px 16px; }
+}
+@media (min-width: 861px) and (prefers-reduced-motion: reduce) { :root[data-desk='deck'] .dh-results { animation: none; } }
+
+/* ---------- Token alerts editor (inside Token alerts dialog) ---------- */
+/* Token alerts sheet (desktop): chosen options are mint with the thin mint line, the chain picker keeps its chevron, Change is mint text. */
+
+
+/* ---------- Invite claim banner ---------- */
+@media (min-width: 861px) {
+  /* Invite: a flat notice line under the chain row (no card); the claim is a mint text action. */
+  
+  
+  
+  
+  /* Slippage stays in the tabs row while the banner sits above the form: anchor it to the dock (.console-main is sticky, so it is the containing block), not to the form. */
+  :root[data-desk='deck'] .console-main:has(> .invite-banner) .relay-swap-panel { position: static; }
+  :root[data-desk='deck'] .console-main:has(> .invite-banner) .relay-panel-heading { top: 0; right: 28px; }
+}
+
+/* ---------- Better price notice ---------- */
+@media (min-width: 861px) {
+  /* Better price: a flat line under the form (a hairline above, the gain in mint), no card; its swap is a mint text action. */
+  :root[data-desk='deck'] .app-shell .console-main > .better-price { max-width: none; margin: 14px 0 0; padding: 14px 0 0; border: 0; border-radius: 0; background: none; box-shadow: inset 0 1px 0 var(--line); }
+  :root[data-desk='deck'] .app-shell .console-main > .better-price .secondary-button { min-height: 32px; padding: 0; }
+  :root[data-desk='deck'] .app-shell .console-main > .better-price .secondary-button:not(:disabled) { color: var(--mint); }
+  :root[data-desk='deck'] .app-shell .console-main > .better-price .secondary-button:not(:disabled):hover { color: var(--text); }
+}
+
+/* ---------- Top traders positions expander ---------- */
+
+
+/* ---------- More pages sheet (phone tab bar) ---------- */
+@media (min-width: 861px) {
+  /* The phone More sheet never shows on the desktop frame (its trigger, the tab bar, is hidden here). Covers a sheet left open while the window is widened. */
+  :root[data-desk='deck'] .more-layer { display: none; }
+}
+
+/* ---------- No-token scam flag in launch rows (related inline chip) ---------- */
+
+
+/* Settings → Sign-in & security (SecuritySheet): the wallet-menu style, plain rows, no boxes. */
+.sec-menu { display: grid; gap: 14px; }
+.sec-keys { margin: 0; color: var(--text-3); font-size: 12.5px; line-height: 1.5; }
+.sec-rows { display: grid; gap: 0; }
+.sec-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.sec-row > span { display: grid; gap: 2px; min-width: 0; }
+.sec-row b { color: var(--text); font-size: 14px; font-weight: 650; }
+.sec-row small { color: var(--text-3); font-size: 12px; }
+.sec-title { margin: 4px 0 0; color: var(--text-3); font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.sec-devices { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.sec-devices li { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; }
+.sec-devices small { color: var(--text-3); }
+.sec-signout { justify-self: start; padding: 0; color: var(--down); }
+
+.two-step-to { font-size: 12.5px; word-break: break-all; }
+.two-step-actions { display: flex; justify-content: flex-end; gap: 10px; }
+
+/* Sign-in & security, test 3 (owner, 30 Nov): small mint text actions on one line, labels get the width, no boxes. */
+.sec-menu { padding-top: 4px; }
+.sec-keys { padding-bottom: 2px; }
+.sec-row > span { flex: 1 1 auto; }
+html:root .sec-menu .sec-action { flex: none; min-height: 0; height: auto; width: auto; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none;
+  color: var(--mint); font: 650 13px var(--sans); white-space: nowrap; cursor: pointer; }
+html:root .sec-menu .sec-action:hover:not(:disabled) { color: var(--text); background: none; }
+html:root .sec-menu .sec-action:disabled { color: var(--text-3); cursor: default; background: none; }
+html:root .sec-menu .sec-signout { justify-self: start; color: var(--down); }
+html:root .sec-menu .sec-signout:disabled { color: var(--text-3); }
+.two-step-sheet .sec-row > span { flex: 1 1 auto; }
+
+.sec-confirm { display: flex; flex-wrap: wrap; align-items: baseline; gap: 14px; margin: 0; color: var(--text-2); font-size: 13px; }
+
+/* "Reset swap" under the Buy side, on the right (owner, 1 Dec): plain text, no box. */
+/* Owner, 4 Dec 2026: clear of the separator line above it (was pulled up by -4px), with a reset icon. */
+.swap-reset-row { display: flex; justify-content: flex-end; margin: 10px 0 10px; }
+html:root .swap-reset { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none; box-shadow: none; color: var(--text-3); font: 600 12px var(--sans); cursor: pointer; transition: color var(--t-base); }
+html:root .swap-reset svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .35s ease; }
+html:root .swap-reset:hover svg { transform: rotate(-120deg); }
+html:root .swap-reset:hover, html:root .swap-reset:focus-visible { color: var(--mint); outline: none; }
+html:root .swap-reset:focus { outline: none; }

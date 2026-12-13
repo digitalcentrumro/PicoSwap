@@ -1,0 +1,557 @@
+/* ==========================================================================
+   Swap page — hero, chain dock, the swap card, recent swaps, powered-by.
+   ========================================================================== */
+
+
+
+/* ---------- Hero ---------- */
+
+
+
+
+
+/* ---------- Chain dock: logos magnify like a dock, the selected one glows ---------- */
+
+
+
+
+
+
+/* Many chain logos are dark-on-transparent, so in dark mode they sit on light coins. */
+
+
+
+/* magnify the hovered logo and nudge its neighbours */
+
+
+
+
+
+
+
+/* ---------- Stage: the swap card ---------- */
+
+
+.relay-swap-panel {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  padding: 14px;
+  border-radius: var(--r-xl);
+  background: linear-gradient(180deg, var(--bg-raised), color-mix(in oklab, var(--bg-raised) 85%, var(--bg)));
+  box-shadow: var(--shadow-card);
+  animation: rise-in 520ms var(--ease-out) 120ms backwards;
+}
+/* A slowly orbiting light along the card's edge */
+.relay-swap-panel::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  padding: 1px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--angle), transparent 0deg, var(--mint-glow) 50deg, transparent 110deg, transparent 220deg, rgb(63 214 192 / 22%) 280deg, transparent 330deg), var(--line);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: orbit 9s linear infinite;
+}
+/* Soft halo underneath the card */
+
+
+@keyframes orbit { to { --angle: 360deg; } }
+
+.relay-panel-heading { display: flex; align-items: center; justify-content: flex-end; gap: 12px; padding: 2px 4px 10px; }
+
+.relay-widget-shell { min-width: 0; }
+
+.swap-mode-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 10px; }
+.swap-mode-switch > button { min-height: 32px; font-size: 13px; }
+.swap-mode-controls select { min-height: 40px; max-width: 100%; margin-inline-start: auto; border-radius: var(--r-pill); font-size: 13px; font-weight: 600; }
+
+/* Slippage popover */
+.swap-settings { position: relative; z-index: 20; }
+.swap-settings-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 0 6px 0 10px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--bg-inset);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text-2);
+  font-size: 13px;
+  font-weight: 600;
+  transition: box-shadow var(--t-base), color var(--t-base), transform var(--t-fast) var(--ease-out);
+}
+.swap-settings-trigger:hover, .swap-settings-trigger[aria-expanded='true'] { color: var(--text); box-shadow: inset 0 0 0 1px var(--mint-glow); }
+.swap-settings-trigger:active { transform: scale(.96); }
+.swap-settings-trigger svg { transition: transform 500ms var(--ease-out); }
+.swap-settings-trigger[aria-expanded='true'] svg { transform: rotate(120deg); }
+.swap-settings-current { padding: 3px 8px; border-radius: var(--r-pill); background: var(--mint-soft); color: var(--mint); font-size: 11.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.swap-settings-popover {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 100;
+  width: min(300px, calc(100vw - 36px));
+  padding: 16px;
+  border-radius: var(--r-lg);
+  background: var(--bg-raised);
+  box-shadow: 0 0 0 1px var(--line-strong), var(--shadow-pop);
+  transform-origin: top right;
+  animation: popover-in 260ms var(--ease-spring);
+}
+@keyframes popover-in { from { opacity: 0; transform: translateY(-6px) scale(.94); } to { opacity: 1; transform: none; } }
+.swap-settings-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.swap-settings-heading > div { display: grid; gap: 3px; }
+.swap-settings-heading strong { font-size: 15px; font-weight: 700; }
+.swap-settings-heading span, .swap-settings-help { color: var(--text-2); font-size: 12.5px; line-height: 1.45; }
+.swap-settings-close { display: grid; place-items: center; width: 28px; height: 28px; margin: -4px -4px 0 0; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--text-3); font-size: 18px; transition: background-color var(--t-base), color var(--t-base); }
+.swap-settings-close:hover { background: var(--mint-soft); color: var(--text); }
+.swap-slippage-modes { display: grid; grid-template-columns: 1fr 1fr; width: 100%; margin-top: 14px; }
+.swap-settings-help { margin: 10px 2px 0; }
+.swap-slippage-label { display: block; margin: 14px 2px 6px; }
+.swap-slippage-input-wrap { display: flex; align-items: center; gap: 8px; padding-right: 14px; border-radius: var(--r-sm); background: var(--bg-inset); box-shadow: inset 0 0 0 1px var(--line-strong); transition: box-shadow var(--t-base); }
+.swap-slippage-input-wrap:focus-within { box-shadow: inset 0 0 0 1px var(--mint), 0 0 0 4px var(--mint-soft); }
+.swap-slippage-input-wrap input { flex: 1; min-width: 0; background: transparent; box-shadow: none; font-size: 16px; font-weight: 600; }
+.swap-slippage-input-wrap span { color: var(--text-2); font-weight: 600; }
+.swap-settings-validation { margin: 8px 2px 0; color: var(--down); font-size: 12px; }
+.swap-slippage-presets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 12px; }
+.swap-slippage-presets button {
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--bg-inset);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text-2);
+  font-size: 13px;
+  font-weight: 650;
+  transition: background-color var(--t-base), color var(--t-base), box-shadow var(--t-base), transform var(--t-fast) var(--ease-out);
+}
+.swap-slippage-presets button:hover { color: var(--text); box-shadow: inset 0 0 0 1px var(--mint-glow); }
+.swap-slippage-presets button[aria-pressed='true'] { background: var(--mint-soft); color: var(--mint); box-shadow: inset 0 0 0 1px var(--mint); }
+.swap-slippage-presets button:active { transform: scale(.94); }
+
+/* ---------- Relay widget overrides (third-party markup; keep selectors narrow) ---------- */
+.relay-widget-shell .relay-kit-reset {
+  --relay-colors-primary9: var(--mint);
+  --relay-colors-primary11: var(--mint);
+  --relay-colors-primary-button-background: var(--mint);
+  --relay-colors-primary-button-hover-background: var(--mint-strong);
+  --relay-colors-primary-button-color: var(--mint-ink);
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  font-family: var(--sans);
+}
+.relay-widget-shell .relay-kit-reset > [class~="relay:min-w-[320px]"] { min-width: 0; max-width: none; width: 100%; } /* Relay caps itself at 408px; fill our card instead */
+.relay-widget-shell .relay-kit-reset button[class*="relay:bg-[var(--relay-colors-primary4)]"] { background: var(--mint); color: var(--mint-ink); }
+.relay-widget-shell .relay-kit-reset button[class*="relay:bg-[var(--relay-colors-primary4)]"]:hover { background: var(--mint-strong); color: var(--mint-ink); }
+.relay-widget-shell .relay-kit-reset input { min-height: 0; padding: 0; background: transparent; box-shadow: none !important; font-variant-numeric: tabular-nums; }
+.relay-widget-shell .relay-kit-reset button { transition: transform var(--t-fast) var(--ease-out), background-color var(--t-base), filter var(--t-base); }
+.relay-widget-shell .relay-kit-reset button:not(:disabled):active { transform: scale(.97); }
+/* Big, satisfying primary action */
+.relay-widget-shell [data-testid='swap-button'],
+.relay-widget-shell [data-testid='widget-connect-wallet-button'] {
+  min-height: 56px !important;
+  border-radius: 18px !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  letter-spacing: -.01em;
+  text-transform: none !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 40%), 0 10px 30px -10px var(--mint-glow);
+}
+.relay-widget-shell [data-testid='swap-button']:not(:disabled):hover,
+.relay-widget-shell [data-testid='widget-connect-wallet-button']:hover { box-shadow: inset 0 1px 0 rgb(255 255 255 / 40%), 0 14px 36px -8px var(--mint-glow); filter: brightness(1.04); }
+.relay-widget-shell #widget-error-well-section { display: grid; grid-template-columns: 16px minmax(0, max-content) 16px; justify-content: center; text-align: center; }
+
+.relay-setup-gate { display: grid; align-content: center; gap: 8px; min-height: 360px; padding: 16px; color: var(--text-2); text-align: center; }
+.relay-setup-gate p { font-size: 13px; }
+
+/* ---------- Swap tracker: floating live progress cards ---------- */
+.swap-tracker {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 70;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 10px;
+  width: min(360px, calc(100vw - 24px));
+  pointer-events: none;
+}
+.swap-tracker-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: start;
+  gap: 12px;
+  padding: 14px 10px 14px 14px;
+  overflow: hidden;
+  border-radius: var(--r-lg);
+  background: color-mix(in oklab, var(--bg-raised-2) 90%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow: 0 0 0 1px var(--line-strong), inset 0 1px 0 var(--highlight), var(--shadow-pop);
+  pointer-events: auto;
+  animation: tracker-in 520ms var(--ease-spring) both;
+  transition: box-shadow var(--t-slow) var(--ease-out);
+}
+.swap-tracker-card.is-success { box-shadow: 0 0 0 1px color-mix(in oklab, var(--up) 45%, transparent), inset 0 1px 0 var(--highlight), var(--shadow-pop); }
+.swap-tracker-card.is-refund, .swap-tracker-card.is-failure { box-shadow: 0 0 0 1px color-mix(in oklab, var(--warn) 45%, transparent), inset 0 1px 0 var(--highlight), var(--shadow-pop); }
+.swap-tracker-card.is-leaving { animation: tracker-out 380ms var(--ease-out) forwards; }
+@keyframes tracker-in { from { opacity: 0; transform: translateY(28px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes tracker-out { to { opacity: 0; transform: translateY(-10px) scale(.97); filter: blur(2px); } }
+
+.swap-tracker-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--mint-soft);
+  color: var(--mint);
+}
+.swap-tracker-icon svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.is-success .swap-tracker-icon { background: var(--up-soft); color: var(--up); animation: check-pop 420ms var(--ease-spring); }
+.is-success .swap-tracker-icon path { stroke-dasharray: 24; animation: check-draw 420ms var(--ease-out) 80ms both; }
+.is-refund .swap-tracker-icon, .is-failure .swap-tracker-icon { background: var(--warn-soft); color: var(--warn); }
+@keyframes check-pop { 0% { transform: scale(.6); } 100% { transform: scale(1); } }
+@keyframes check-draw { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
+.swap-tracker-spinner { width: 16px; height: 16px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin 700ms linear infinite; }
+
+.swap-tracker-body { display: grid; gap: 4px; min-width: 0; }
+.swap-tracker-body strong { font-size: 14.5px; font-weight: 650; letter-spacing: -.01em; }
+.swap-tracker-pair { overflow: hidden; color: var(--text-2); font-size: 13px; font-variant-numeric: tabular-nums; text-overflow: ellipsis; white-space: nowrap; }
+.swap-tracker-pair span { color: var(--mint); }
+.swap-tracker-note { color: var(--warn); font-size: 12.5px; }
+.swap-tracker-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 6px; }
+.swap-tracker-steps i { position: relative; height: 4px; overflow: hidden; border-radius: 4px; background: color-mix(in oklab, var(--text) 10%, transparent); }
+.swap-tracker-steps i::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: var(--mint); transform: scaleX(0); transform-origin: left; transition: transform 500ms var(--ease-out); }
+.swap-tracker-steps i.is-done::after { transform: scaleX(1); }
+.swap-tracker-steps i.is-active::after { background: linear-gradient(90deg, transparent, var(--mint), transparent); transform: none; animation: step-sweep 1.2s linear infinite; }
+.is-success .swap-tracker-steps i::after { background: var(--up); }
+@keyframes step-sweep { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+.swap-tracker-links { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 4px; }
+.swap-tracker-links a { color: var(--mint); font-size: 12.5px; font-weight: 600; }
+.swap-tracker-links a:hover { color: var(--mint-strong); }
+.swap-tracker-close { width: 26px; height: 26px; margin: -4px -2px 0 0; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--text-3); font-size: 18px; line-height: 1; transition: background-color var(--t-base), color var(--t-base); }
+.swap-tracker-close:hover { background: var(--mint-soft); color: var(--text); }
+
+@media (max-width: 860px) {
+  /* Phones: drop in under the header so they never collide with the tab bar or toasts. */
+  .swap-tracker { top: calc(var(--header-h) + 8px); right: 12px; bottom: auto; left: 12px; flex-direction: column; width: auto; }
+  @keyframes tracker-in { from { opacity: 0; transform: translateY(-20px) scale(.96); } to { opacity: 1; transform: none; } }
+}
+
+/* ---------- Recent swaps: quiet one-line rows under the card ---------- */
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ---------- Powered by ---------- */
+.integrations { min-width: 0; width: min(100%, 860px); margin-top: clamp(56px, 9vw, 96px); text-align: center; }
+.integrations h2 { color: var(--text-3); font-size: 11.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.integration-marquee {
+  min-width: 0;
+  margin-top: 16px;
+  contain: inline-size;
+  overflow: hidden;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+  mask: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+}
+/* Moving right to left, only while on screen (Integrations sets data-running) and not hovered or focused. The selectors
+   outrank the desktop frame's `animation … !important`, which would otherwise always run it. */
+.integration-track { display: flex; gap: 12px; width: max-content; margin: 0; padding: 0; list-style: none; animation: marquee var(--marquee-time, 60s) linear infinite; }
+.integration-track li { flex: none; }
+/* Reduce motion: the strip stands still and swipes sideways instead (the loop copy is hidden). */
+@media (prefers-reduced-motion: reduce) {
+  .integration-marquee { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .integration-marquee::-webkit-scrollbar { display: none; }
+  .integration-track { animation: none !important; }
+  /* Room at both ends so the first and last logos can be swiped clear of the faded edges. */
+  .integration-track::before, .integration-track::after { content: ''; flex: none; width: min(18vw, 140px); }
+  .integration-track li[aria-hidden='true'] { display: none; }
+}
+@keyframes marquee { to { transform: translateX(calc(-50% - 6px)); } }
+html:root .integration-marquee:not([data-running]) .integration-track,
+html:root .integration-marquee:is(:hover, :focus-within) .integration-track { animation-play-state: paused !important; }
+.integration-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  color: var(--text);
+  white-space: nowrap;
+  cursor: default;
+  user-select: none;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  opacity: .55;
+}
+.integration-wordmark, .integration-mark { width: auto; height: 18px; filter: brightness(0) invert(1); }
+:root[data-theme='light'] .integration-wordmark, :root[data-theme='light'] .integration-mark { filter: brightness(0); }
+.integration-mark { width: 22px; object-fit: contain; }
+/* Brands whose own kit has white and black files (GeckoTerminal): shown untouched, one file per theme. */
+:root .integration-wordmark.is-official { filter: none; }
+:root .integration-wordmark.is-official.on-light, :root[data-theme='light'] .integration-wordmark.is-official.on-dark { display: none; }
+:root[data-theme='light'] .integration-wordmark.is-official.on-light { display: block; }
+/* The words CoinGecko's attribution guide asks for, next to the logo; the item is a link to the data source. */
+.integration-lead { font-size: 13px; font-weight: 500; letter-spacing: 0; }
+.integration-item.is-link { cursor: pointer; text-decoration: none; opacity: .8; transition: opacity .2s ease; }
+.integration-item.is-link:hover, .integration-item.is-link:focus-visible { opacity: 1; }
+.dex-logo { width: 20px; height: 20px; background: currentColor; -webkit-mask: url('/integrations/dexscreener.jpeg') center / contain no-repeat; mask: url('/integrations/dexscreener.jpeg') center / contain no-repeat; mask-mode: luminance; }
+
+@media (max-width: 560px) {
+  
+  
+  
+  
+  
+  
+  
+  
+  .relay-swap-panel { padding: 10px; border-radius: 24px; }
+  .swap-mode-controls select { flex: 1 1 100%; margin-inline-start: 0; }
+}
+
+/* ---------- Relay popups (transaction details, token picker) ----------
+   They render in a portal outside the swap card, so the brand colours are set on every Relay root
+   (otherwise Relay falls back to its default violet scale). */
+.relay-kit-reset {
+  --relay-colors-primary1: color-mix(in oklab, var(--mint) 4%, var(--bg-raised));
+  --relay-colors-primary2: color-mix(in oklab, var(--mint) 7%, var(--bg-raised));
+  --relay-colors-primary3: color-mix(in oklab, var(--mint) 10%, transparent);
+  --relay-colors-primary4: color-mix(in oklab, var(--mint) 15%, transparent);
+  --relay-colors-primary5: color-mix(in oklab, var(--mint) 20%, transparent);
+  --relay-colors-primary6: color-mix(in oklab, var(--mint) 30%, transparent);
+  --relay-colors-primary7: color-mix(in oklab, var(--mint) 42%, transparent);
+  --relay-colors-primary8: color-mix(in oklab, var(--mint) 60%, transparent);
+  --relay-colors-primary9: var(--mint);
+  --relay-colors-primary10: var(--mint-strong);
+  --relay-colors-primary11: var(--mint);
+  --relay-colors-primary12: var(--mint-strong);
+  --relay-colors-primary-button-background: var(--mint);
+  --relay-colors-primary-button-hover-background: var(--mint-strong);
+  --relay-colors-primary-button-color: var(--mint-ink);
+}
+[role='dialog'][class*='relay-colors-modal-background'] {
+  border: 0 !important;
+  border-radius: 28px !important;
+  background: color-mix(in oklab, var(--bg-raised) 94%, transparent) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(1.4);
+  backdrop-filter: blur(22px) saturate(1.4);
+  box-shadow: 0 0 0 1px var(--line-strong), inset 0 1px 0 var(--highlight), 0 40px 120px -30px rgb(0 0 0 / 80%) !important;
+  font-family: var(--sans);
+}
+[role='dialog'][class*='relay-colors-modal-background'] h6, [role='dialog'][class*='relay-colors-modal-background'] [class*='relay:text-[18px]'] { letter-spacing: -.02em; }
+.relay-kit-reset[class*='relay:fixed'][class*='relay:inset-0'] {
+  background: rgb(2 6 5 / 62%) !important;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+@media (max-width: 520px) {
+  /* Phones: square, full screen (owner, 26 Nov: no rounded pop-ups); the look is in modals-privy.css. */
+  [role='dialog'][class*='relay-colors-modal-background'] { border-radius: 0 !important; }
+}
+
+/* ---------- Earn tab attached to the swap / order card ---------- */
+
+
+/* Only where there is room beside the card; phones and tablets keep the page clean. */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@keyframes earn-tab-in { from { opacity: 0; transform: translate(14px, -50%); } to { opacity: 1; transform: translate(0, -50%); } }
+@keyframes earn-pop-in { from { opacity: 0; transform: translate(8px, -50%); } to { opacity: 1; transform: translate(0, -50%); } }
+
+
+/* ---------- Savings line + share ---------- */
+
+
+
+
+
+
+
+
+
+
+
+
+
+.share-dialog { width: min(720px, calc(100vw - 32px)); }
+.share-dialog-body { display: flex; flex-direction: column; gap: 16px; padding: 22px; }
+.share-dialog-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.share-dialog-heading h2 { font-size: 19px; font-weight: 650; }
+.share-preview { width: 100%; max-width: 100%; border-radius: var(--r-md); overflow: hidden; box-shadow: inset 0 0 0 1px var(--line); }
+.share-preview img, .share-preview .skeleton { display: block; width: 100%; height: 100%; }
+
+.share-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.share-actions > * { flex: 1 1 auto; }
+
+
+.share-paste { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border-radius: var(--r-md); background: var(--mint-soft); box-shadow: inset 0 0 0 1px var(--mint-glow); animation: fade-in var(--t-base) var(--ease-out) backwards; }
+.share-paste-icon { display: grid; place-items: center; flex: 0 0 auto; width: 22px; height: 22px; border-radius: 50%; background: var(--mint); color: var(--mint-ink); font-size: 12px; font-weight: 800; }
+.share-paste p { color: var(--text); font-size: 13.5px; line-height: 1.5; }
+.share-paste kbd { padding: 1px 6px; border-radius: 6px; background: var(--bg-raised-2); box-shadow: inset 0 0 0 1px var(--line-strong); font: 600 12px var(--sans); }
+
+/* Invite banner above the swap box: shown when a ?ref= code is waiting for the wallet to sign in. */
+
+
+
+
+/* "Include gas on arrival" switch under the swap card (cross-chain swaps to EVM chains). */
+
+
+
+/* "Install PicoSwap" suggestion under the swap card. */
+
+
+
+
+
+
+
+
+
+/* Swap streak badge on the "Earned" tab. */
+
+
+/* "Better price via 0x / Jupiter" card under the swap box (same-chain swaps). */
+.better-price { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 10px auto 0; max-width: 460px; padding: 12px 14px; border: 1px solid var(--mint-soft); border-radius: var(--r-md); background: var(--bg-raised); }
+.better-price > div { display: flex; flex-direction: column; gap: 2px; flex: 1 1 220px; min-width: 0; }
+.better-price strong { color: var(--mint); font-size: 13.5px; }
+.better-price span { color: var(--text-3); font-size: 12px; line-height: 1.45; }
+
+
+
+
+.share-actions button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.share-actions button svg { width: 16px; height: 16px; flex: none; }
+
+/* Send from an exchange (deposit address): the shared right-edge / bottom sheet, rows split by lines, no boxes. */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.better-price.is-fallback strong { color: var(--warn); }
+
+
+
+/* Receive crypto (owner, 26 Nov: "the one from Privy is much simpler"): on desktop a compact card in the middle of the
+   screen, like Privy's receive window, instead of the right-edge sheet; phones keep their bottom sheet. */
+@keyframes rx-in { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
+
+/* The desktop frame (deck-ring.css) pins every dialog.bug-dialog into the Swap panel's space, with a see-through
+   surface over a copy of the page light. Receive is a centred card instead, over a dim that covers the whole page. */
+
+.rx { position: relative; display: grid; justify-items: center; gap: 14px; padding: 26px 24px 22px; text-align: center; }
+.rx h2 { margin: 6px 0 0; color: var(--text); font-size: 19px; font-weight: 750; letter-spacing: -.02em; }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media (max-width: 760px) { .rx { padding: 22px 16px calc(20px + env(safe-area-inset-bottom)); } }
+
+/* Send from an exchange, your own address (owner, 26 Nov): network as text tabs with the mint edge line (no pills),
+   then QR, the address in full with Copy, and a live "arrived" line. */
+
+
+
+
+
+
+
+
+
+
+
+
+/* Relay's gas top-up, explained (owner, 24 Nov): part of the Buy side arrives as the destination chain's coin. */
+.swap-topup-line { margin: 10px 2px 0; color: var(--text-3); font-size: 12.5px; line-height: 1.45; text-align: center; }
+.swap-topup-line b { color: var(--mint); font-weight: 750; }
+
+/* ---------- Under the swap card (owner, 26 Nov: "too much text, users will avoid reading all that") ----------
+   Three facts as icon + number + one word (fee · back · saved), the earned line the same way, then one row of actions
+   (Buy · Receive · Invite code). No sentences, no boxes; the detail is in tooltips. */
+
+
+
+
+
+
+
+
+
+
+
+
+

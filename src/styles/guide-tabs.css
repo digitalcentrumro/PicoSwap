@@ -1,0 +1,37 @@
+/* ---------- Guide panel: tabs with slides side by side (GuideTabs.tsx) ----------
+   Text tabs with a mint line under the one in view; the slides snap one per view and scroll horizontally. No boxes. */
+.pzg { padding-block: clamp(56px, 7vw, 96px); }
+.pzg-bar { display: flex; align-items: center; justify-content: space-between; gap: 24px; border-bottom: 1px solid var(--line); }
+.pzg-tabs { display: flex; gap: clamp(18px, 2.6vw, 36px); overflow-x: auto; scrollbar-width: none; }
+.pzg-tabs::-webkit-scrollbar { display: none; }
+.pzg-tabs button { position: relative; flex: none; padding: 16px 0 18px; border: 0; background: none; color: var(--text-3); font: 600 15px var(--sans, inherit); letter-spacing: -.01em; white-space: nowrap; cursor: pointer; transition: color .2s ease; }
+.pzg-tabs button:hover { color: var(--text); }
+.pzg-tabs button[aria-selected='true'] { color: var(--text); }
+.pzg-tabs button[aria-selected='true']::after { content: ''; position: absolute; inset: auto 0 -1px; height: 2px; background: var(--mint); }
+.pzg-arrows { display: flex; gap: 4px; }
+.pzg-arrows button { display: grid; place-items: center; width: 36px; height: 36px; border: 0; background: none; color: var(--text-2); cursor: pointer; transition: color .2s ease; }
+.pzg-arrows button:hover:not(:disabled) { color: var(--text); }
+.pzg-arrows button:disabled { opacity: .3; cursor: default; }
+.pzg-arrows svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+.pzg-track { display: grid; grid-auto-flow: column; grid-auto-columns: 100%; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; cursor: grab; }
+.pzg-track::-webkit-scrollbar { display: none; }
+.pzg-track:active { cursor: grabbing; }
+.pzg-slide { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: center; gap: clamp(40px, 6vw, 100px); min-width: 0; padding: clamp(40px, 5vw, 64px) 0 8px; scroll-snap-align: start; }
+.pzg-slide.is-wide { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 32px; }
+.pzg-text h2 { margin: 0 0 16px; color: var(--text); font-size: clamp(32px, 3.4vw, 52px); font-weight: 600; line-height: 1.02; letter-spacing: -.045em; }
+.pzg-text h2 .lp-h2-soft { color: var(--text-3); }
+.pzg-note { max-width: 44ch; color: var(--text-2); font-size: 16px; line-height: 1.55; }
+.pzg-note a { color: var(--mint); }
+.pzg-body { min-width: 0; }
+/* Questions inside the panel: the FAQ list as it is elsewhere, full width */
+.pzg-body .lp-faq-list { max-width: none; }
+
+@media (max-width: 980px) {
+  .pzg-slide { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+}
+
+/* Tabs centred in the page, arrows kept on the right. */
+.pzg-bar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, max-content) minmax(0, 1fr); }
+.pzg-tabs { grid-column: 2; }
+.pzg-arrows { grid-column: 3; justify-self: end; }

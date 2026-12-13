@@ -1,0 +1,283 @@
+/* ==========================================================================
+   Docs, design v2 (2 Dec 2026): a GitBook-grade reading layout on desktop (>= 961px).
+   Top bar (brand · Ctrl K search · Status · Contact · theme · Open PicoSwap), sidebar with section icons and a mint rail
+   on the current page, a centred reading column, "On this page" with a rail, heading anchors, the search window.
+   Phones keep the docs exactly as they were (docs.css): everything here is inside the desktop query, except the
+   search window and top bar, which are hidden below it.
+   ========================================================================== */
+
+.docs-top, .docs-k { display: none; }
+/* Heading # links are a desktop detail; phones keep their docs as they were. */
+.docs-anchor, .docs-group > p > .docs-icon { display: none; }
+.docs-k[hidden] { display: none !important; }
+.docs mark { padding: 0 1px; border-radius: 3px; background: color-mix(in oklab, var(--mint) 22%, transparent); color: var(--text); }
+
+@media (min-width: 961px) {
+  .docs {
+    --docs-top: 60px;
+    grid-template-columns: 280px minmax(0, 1fr);
+    grid-template-rows: var(--docs-top) minmax(0, 1fr);
+  }
+
+  /* ---------- Top bar ---------- */
+  .docs-top {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr) auto;
+    align-items: center;
+    height: var(--docs-top);
+    padding-right: 28px;
+    border-bottom: 1px solid var(--line);
+    background: color-mix(in oklab, var(--bg) 82%, transparent);
+    -webkit-backdrop-filter: blur(16px) saturate(1.4);
+    backdrop-filter: blur(16px) saturate(1.4);
+  }
+  .docs-top .docs-brand { padding-left: 28px; font-family: var(--wordmark, var(--sans)); font-size: 17px; }
+  
+  
+  
+  
+  
+  .docs-top-links { display: flex; align-items: center; gap: 22px; }
+  .docs-top-links > a:not(.docs-top-app) { color: var(--text-2); font-size: 14px; font-weight: 500; text-decoration: none; transition: color 200ms; }
+  .docs-top-links > a:not(.docs-top-app):hover { color: var(--text); }
+  .docs-top-links .docs-theme { margin: 0; }
+  
+  
+  
+  
+
+  /* ---------- Sidebar ---------- */
+  .docs-side { top: var(--docs-top); height: calc(100vh - var(--docs-top)); padding: 22px 16px 16px 20px; gap: 0; }
+  .docs-side-head, .docs-side .docs-search, .docs-side-foot { display: none; }
+  .docs-group + .docs-group { margin-top: 24px; }
+  .docs-group > p {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0 0 8px;
+    padding: 0 8px;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: -.005em;
+  }
+  .docs-group > p .docs-icon { display: block; width: 15px; height: 15px; color: var(--mint); }
+  .docs-group ul { margin-left: 15px; border-left: 1px solid var(--line); }
+  .docs-group a {
+    position: relative;
+    padding: 6px 12px 6px 16px;
+    border-radius: 0;
+    color: var(--text-2);
+    font-size: 14px;
+  }
+  .docs-group a[aria-current='page'] { background: none; box-shadow: none; color: var(--mint); font-weight: 550; }
+  .docs-group a[aria-current='page']::before {
+    content: '';
+    position: absolute;
+    inset: 4px auto 4px -1px;
+    width: 1.5px;
+    border-radius: 1px;
+    background: var(--mint);
+    box-shadow: 0 0 8px var(--mint-glow);
+  }
+
+  /* ---------- Reading column ---------- */
+  .docs-page {
+    grid-template-columns: minmax(0, 760px) 220px;
+    justify-content: center;
+    gap: clamp(40px, 5vw, 80px);
+    max-width: none;
+    padding: 52px clamp(32px, 5vw, 72px) 120px;
+  }
+  .docs-article { max-width: 760px; }
+  .docs-crumbs { margin-bottom: 18px; color: var(--mint); font-size: 13px; font-weight: 550; }
+  .docs-crumbs a { color: var(--text-3); }
+  .docs-article h1 { font-size: clamp(34px, 3vw, 44px); font-weight: 650; letter-spacing: -.04em; line-height: 1.08; }
+  .docs-lede { margin: 16px 0 44px; padding-bottom: 36px; border-bottom: 1px solid var(--line); color: var(--text-2); font-size: 18px; line-height: 1.6; }
+
+  .docs-prose { font-size: 16px; line-height: 1.78; }
+  .docs-prose > * + * { margin-top: 18px; }
+  .docs-prose h2 { position: relative; margin-top: 56px; padding-top: 0; border-top: 0; font-size: 25px; font-weight: 650; letter-spacing: -.03em; scroll-margin-top: calc(var(--docs-top) + 24px); }
+  .docs-prose h3 { position: relative; margin-top: 36px; font-size: 18.5px; font-weight: 600; letter-spacing: -.02em; scroll-margin-top: calc(var(--docs-top) + 24px); }
+  .docs-prose h2 + *, .docs-prose h3 + * { margin-top: 12px; }
+  .docs-anchor {
+    display: inline;
+    margin-left: 10px;
+    color: var(--text-3) !important;
+    font-weight: 450;
+    text-decoration: none !important;
+    opacity: 0;
+    transition: opacity 160ms, color 160ms;
+  }
+  .docs-prose :is(h2, h3):hover .docs-anchor { opacity: 1; }
+  .docs-anchor:hover, .docs-anchor:focus-visible { color: var(--mint) !important; opacity: 1; }
+  .docs-prose ul, .docs-prose ol { gap: 8px; padding-left: 22px; }
+  .docs-prose li::marker { color: var(--mint); }
+  .docs-prose code { padding: 2px 6px; border-radius: 6px; background: color-mix(in oklab, var(--text) 6%, transparent); font-size: .85em; }
+  /* Callouts: a mint rail and an info mark, no box. */
+  .docs-prose blockquote {
+    position: relative;
+    margin-inline: 0;
+    padding: 2px 0 2px 44px;
+    border-left: 0;
+    border-radius: 0;
+    background: none;
+    color: var(--text);
+  }
+  .docs-prose blockquote::before {
+    content: 'i';
+    position: absolute;
+    top: 3px;
+    left: 12px;
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    color: var(--mint);
+    font: 600 12px/1 var(--mono);
+    box-shadow: inset 0 0 0 1.5px var(--mint);
+  }
+  .docs-prose blockquote::after { content: ''; position: absolute; inset: 0 auto 0 0; width: 2px; border-radius: 2px; background: linear-gradient(var(--mint), color-mix(in oklab, var(--mint) 10%, transparent)); }
+  .docs-prose table { margin-block: 26px; font-size: 14.5px; }
+  .docs-prose th, .docs-prose td { padding: 12px 18px 12px 0; }
+  .docs-prose th { color: var(--text-3); font-size: 12px; font-weight: 550; letter-spacing: .06em; text-transform: uppercase; }
+  .docs-prose tbody tr { transition: background-color 160ms; }
+  .docs-prose tbody tr:hover { background: color-mix(in oklab, var(--text) 3%, transparent); }
+
+  /* Previous / next: two halves on a hairline. */
+  .docs-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: 80px; padding-top: 0; }
+  .docs-pager > * { padding: 22px 0; }
+  .docs-pager a { gap: 6px; font-size: 17px; font-weight: 600; letter-spacing: -.015em; }
+  .docs-pager .is-next { grid-column: 2; padding-left: 24px; border-left: 1px solid var(--line); }
+  .docs-pager small { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+  .docs-help { margin-top: 8px; padding-top: 20px; border-top: 1px solid var(--line); }
+
+  /* On this page: a rail with the current section lit. */
+  .docs-toc { top: calc(var(--docs-top) + 52px); max-height: calc(100vh - var(--docs-top) - 104px); }
+  .docs-toc p { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; color: var(--text); font-size: 12.5px; }
+  .docs-toc ul { border-left: 1px solid var(--line); }
+  .docs-toc a { position: relative; padding: 5px 0 5px 14px; font-size: 13px; }
+  .docs-toc .is-sub a { padding-left: 26px; }
+  .docs-toc a.is-active { color: var(--mint); font-weight: 550; }
+  .docs-toc a.is-active::before { content: ''; position: absolute; inset: 3px auto 3px -1px; width: 1.5px; background: var(--mint); box-shadow: 0 0 8px var(--mint-glow); }
+
+  /* ---------- Docs home ---------- */
+  .docs-main.is-home { display: grid; justify-items: center; }
+  .dh { width: 100%; max-width: 1120px; padding: 72px clamp(32px, 5vw, 72px) 120px; }
+  .dh-head { display: grid; justify-items: center; text-align: center; padding-bottom: 56px; }
+  .dh-head h1 { font-size: clamp(44px, 4.4vw, 64px); font-weight: 650; letter-spacing: -.05em; line-height: 1; }
+  .dh-head > p { margin: 16px 0 30px; font-size: 18px; }
+  .dh-search { width: min(100%, 600px); }
+  .dh-search input { min-height: 52px; border-radius: 12px; font-size: 16px; cursor: pointer; }
+  .dh-popular { justify-content: center; margin-top: 18px; }
+  .dh-index { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); columns: auto; margin-top: 0; padding-top: 0; border-top: 1px solid var(--line); }
+  .dh-sec { padding: 32px 32px 30px 0; border-bottom: 1px solid var(--line); }
+  .dh-sec:not(:nth-child(3n + 1)) { padding-left: 32px; border-left: 1px solid var(--line); }
+  .dh-sec h2 { margin-bottom: 14px; font-size: 16px; }
+  .dh-sec h2 .docs-icon { width: 18px; height: 18px; }
+  .dh-sec a { padding: 6px 0; }
+  .dh-foot { border-top: 0; text-align: center; }
+
+  /* ---------- Search window ---------- */
+  .docs-k:not([hidden]) { position: fixed; inset: 0; z-index: 80; display: grid; justify-items: center; align-items: start; padding-top: 12vh; }
+  .docs-k-scrim { position: absolute; inset: 0; background: color-mix(in oklab, var(--bg) 55%, transparent); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); animation: docs-fade 160ms ease-out; }
+  .docs-k-win {
+    position: relative;
+    width: min(640px, calc(100vw - 48px));
+    overflow: hidden;
+    border-radius: 18px;
+    background: var(--bg-raised);
+    box-shadow: inset 0 0 0 1px var(--line-strong), 0 40px 120px -30px rgb(0 0 0 / 75%);
+    animation: docs-pop 220ms var(--ease-out);
+  }
+  .docs-k-field { position: relative; display: flex; align-items: center; gap: 12px; height: 60px; padding: 0 18px; border-bottom: 1px solid var(--line); }
+  .docs-k-field .docs-icon { width: 18px; height: 18px; color: var(--text-3); }
+  .docs-k-field input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; background: none; color: var(--text); font: 450 17px var(--sans); outline: none; }
+  .docs-k-field input::placeholder { color: var(--text-3); }
+  .docs .docs-k-field input:is(:focus, :focus-visible) { outline: none; box-shadow: none; }
+  .docs-k-field input::-webkit-search-cancel-button { display: none; }
+  .docs-k-list { max-height: min(56vh, 520px); overflow-y: auto; margin: 0; padding: 6px 0; list-style: none; }
+  .docs-k-list a { position: relative; display: flex; align-items: center; gap: 14px; padding: 11px 18px; color: var(--text-2); text-decoration: none; }
+  .docs-k-list [aria-selected='true'] a { color: var(--text); background: color-mix(in oklab, var(--text) 4%, transparent); }
+  .docs-k-list [aria-selected='true'] a::before { content: ''; position: absolute; inset: 8px auto 8px 0; width: 2px; border-radius: 2px; background: var(--mint); box-shadow: 0 0 10px var(--mint-glow); }
+  .docs-k-kind { display: grid; flex: none; place-items: center; width: 22px; color: var(--text-3); font: 500 15px var(--mono); }
+  .docs-k-kind svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
+  [aria-selected='true'] .docs-k-kind { color: var(--mint); }
+  .docs-k-text { display: grid; min-width: 0; gap: 2px; }
+  .docs-k-text strong { overflow: hidden; color: inherit; font-size: 14.5px; font-weight: 550; text-overflow: ellipsis; white-space: nowrap; }
+  .docs-k-text small { overflow: hidden; color: var(--text-3); font-size: 12.5px; text-overflow: ellipsis; white-space: nowrap; }
+  .docs-k-empty { padding: 26px 18px; color: var(--text-3); font-size: 14px; text-align: center; }
+  .docs-k-foot { display: flex; gap: 18px; margin: 0; padding: 10px 18px; border-top: 1px solid var(--line); color: var(--text-3); font-size: 12px; }
+  .docs-k-foot span { display: inline-flex; align-items: center; gap: 4px; }
+}
+@media (min-width: 961px) and (max-width: 1100px) {
+  .docs-page { grid-template-columns: minmax(0, 760px); }
+  .dh-index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dh-sec:not(:nth-child(3n + 1)) { padding-left: 0; border-left: 0; }
+  .dh-sec:nth-child(even) { padding-left: 32px; border-left: 1px solid var(--line); }
+}
+@keyframes docs-fade { from { opacity: 0; } }
+@keyframes docs-pop { from { opacity: 0; transform: translateY(8px) scale(.985); } }
+
+/* The app's header in the docs (owner, 4 Dec 2026: one app, one look): brand left, the app's nav in the middle,
+   search and theme right. The page you're on is mint with a thin line under it. */
+@media (min-width: 961px) {
+  .docs-top { display: grid !important; grid-template-columns: auto 1fr auto; align-items: center; }
+  .docs-top-nav { justify-content: center; gap: 30px !important; }
+  .docs-top-nav a { position: relative; padding: 6px 0; }
+  .docs-top-nav a.is-active { color: var(--mint) !important; }
+  .docs-top-nav a.is-active::after { content: ''; position: absolute; inset: auto 0 0; height: 1px; background: var(--mint); }
+  .docs-brand-app b { color: var(--text-3); font-weight: 500; }
+}
+
+/* Same header as the app, measure for measure (landing.css .site-header): 72px, the landing column's width and gutters,
+   the 21px wordmark, nav centred, theme + one mint button on the right. Search lives in the sidebar (Ctrl K opens it). */
+@media (min-width: 961px) {
+  .docs { --docs-top: 72px; }
+  .docs-top {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important;
+    height: 72px;
+    padding-inline: max(clamp(24px, 4vw, 56px), calc((100vw - 1400px) / 2)) !important;
+    background: color-mix(in oklab, var(--bg) 70%, transparent);
+    -webkit-backdrop-filter: blur(18px) saturate(1.5);
+    backdrop-filter: blur(18px) saturate(1.5);
+  }
+  .docs-top .docs-brand.docs-brand-app { padding-left: 0; font-size: 21px; }
+  .docs-brand-app b { color: var(--mint) !important; font-weight: inherit !important; }
+  .docs-top-nav { gap: 30px !important; }
+  .docs-top-nav a { color: var(--text-2) !important; font-size: 14px !important; font-weight: 500 !important; letter-spacing: -.005em; }
+  .docs-top-nav a:hover { color: var(--text) !important; }
+  .docs-top-actions { justify-self: end; gap: 14px !important; }
+  .docs-top-swap {
+    display: inline-flex; align-items: center; min-height: 38px; padding-inline: 16px; border-radius: 9px;
+    background: var(--mint); color: var(--mint-ink) !important; font-size: 14px; font-weight: 600; text-decoration: none;
+  }
+  .docs-top-swap:hover { background: var(--mint-strong, var(--mint)); }
+}
+@media (min-width: 961px) {
+  /* "picoswap.xyz" as one word, as in the app header. */
+  .docs-brand-app { gap: 10px; }
+  .docs-brand-app span { margin-right: -10px; }
+}
+
+/* Tables never run under "On this page" (owner, 4 Dec 2026): they keep to the article's width, cells wrap, long
+   addresses break anywhere, and a table that still can't fit scrolls inside the article. */
+.docs-article { min-width: 0; }
+.docs-article .docs-prose { min-width: 0; max-width: 100%; }
+.docs-article .docs-prose table { display: block; width: 100%; max-width: 100%; overflow-x: auto; }
+.docs-article .docs-prose table > :is(thead, tbody) { display: table; width: 100%; table-layout: auto; }
+.docs-article .docs-prose td { overflow-wrap: anywhere; }
+.docs-article .docs-prose td code { white-space: normal; word-break: break-all; }
+.docs-article .docs-prose :is(td, th) { white-space: normal !important; }
+
+/* Phones: the same quiet look as the desktop. The open page is mint text, not a box; the menu and close buttons are
+   bare icons (no frame). */
+@media (max-width: 860px) {
+  .docs-group a[aria-current='page'] { background: none !important; box-shadow: none !important; border: 0 !important; color: var(--mint) !important; font-weight: 550; }
+  .docs-icon-button { box-shadow: none !important; border: 0 !important; background: none !important; }
+}

@@ -1,0 +1,255 @@
+/* ==========================================================================
+   Portfolio & Tracker — one header pattern, raised panels with hairline
+   sections, big numbers as heroes, quiet secondary text.
+   ========================================================================== */
+
+.pf-page, .tk-page { display: flex; flex-direction: column; gap: 18px; }
+.portfolio-token-fallback { display: inline-grid; place-items: center; flex: 0 0 auto; width: 32px; height: 32px; border-radius: 50%; background: var(--bg-raised-2); color: var(--mint); font-weight: 700; }
+
+/* Header: title left, tool right */
+.pf-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 24px; }
+.pf-head > div { display: flex; flex-direction: column; gap: 6px; max-width: 640px; }
+.pf-head h1 { font-size: clamp(30px, 4.6vw, 48px); font-weight: 650; letter-spacing: -.045em; line-height: 1.02; }
+.pf-head p { color: var(--text-2); font-size: 15px; }
+.pf-search {
+  display: flex; align-items: center; gap: 8px; min-width: 0; height: 44px; padding: 0 4px 0 14px;
+  border-radius: var(--r-pill); background: var(--bg-raised); box-shadow: inset 0 0 0 1px var(--line), inset 0 1px 0 var(--highlight);
+}
+
+.pf-search:focus-within { box-shadow: inset 0 0 0 1px var(--mint-glow); }
+.pf-search svg { flex: 0 0 auto; width: 16px; height: 16px; fill: none; stroke: var(--text-3); stroke-width: 2; stroke-linecap: round; }
+.pf-search input { flex: 1 1 auto; min-width: 0; min-height: 0; padding: 0; border: 0; background: none; box-shadow: none; color: var(--text); font: 500 14px var(--sans); outline: none; }
+
+
+/* Shared panel surface */
+.pf-summary, .pf-holdings, .tk-panel, .pf-empty, .tk-follow {
+  border-radius: var(--r-xl); background: linear-gradient(180deg, var(--bg-raised), color-mix(in oklab, var(--bg-raised) 88%, var(--bg)));
+  box-shadow: var(--shadow-card), inset 0 0 0 1px var(--line);
+}
+
+/* Empty state */
+.pf-empty { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: clamp(36px, 7vw, 72px) 20px; text-align: center; }
+.pf-empty-icon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 18px; background: var(--mint-soft); color: var(--mint); }
+.pf-empty-icon svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.pf-empty h2 { font-size: 22px; letter-spacing: -.02em; }
+.pf-empty p { max-width: 46ch; color: var(--text-2); }
+
+/* Summary card */
+.pf-summary {
+  display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.4fr) auto; grid-template-areas: 'wallets wallets wallets' 'main pnl actions' 'alloc alloc alloc';
+  gap: 20px 28px; padding: clamp(18px, 2.4vw, 28px);
+}
+.pf-summary-main { grid-area: main; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+
+
+
+
+
+
+.pf-label { color: var(--text-3); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.pf-total { font-size: clamp(38px, 5.6vw, 60px); font-weight: 650; letter-spacing: -.05em; line-height: 1; }
+.pf-skeleton { display: inline-block; width: 220px; height: 52px; }
+.pf-change { align-self: flex-start; margin-top: 6px; padding: 3px 10px; border-radius: var(--r-pill); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.pf-change.is-up { color: var(--up); background: var(--up-soft); }
+.pf-change.is-down { color: var(--down); background: var(--down-soft); }
+.pf-error { padding: 10px 12px; border-radius: var(--r-sm); background: var(--warn-soft); color: var(--warn); font-size: 13px; }
+.pf-pnl { grid-area: pnl; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-self: end; margin: 0; }
+.pf-pnl div { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 0 18px; border-left: 1px solid var(--line); }
+.pf-pnl dt { color: var(--text-3); font-size: 12px; font-weight: 600; }
+.pf-pnl dd { margin: 0; color: var(--text); font-size: clamp(18px, 2vw, 22px); font-weight: 650; letter-spacing: -.02em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pf-pnl small { color: var(--text-3); font-size: 12px; }
+
+.pf-allocation { grid-area: alloc; display: flex; flex-direction: column; gap: 10px; padding-top: 18px; border-top: 1px solid var(--line); }
+.pf-allocation-bar { display: flex; gap: 3px; height: 8px; overflow: hidden; border-radius: var(--r-pill); }
+.pf-allocation-bar span { display: block; height: 100%; border-radius: 2px; transition: width 420ms var(--ease-out); }
+.pf-allocation-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; padding: 0; list-style: none; color: var(--text-2); font-size: 12.5px; }
+.pf-allocation-legend li { display: inline-flex; align-items: center; gap: 7px; }
+.pf-allocation-legend i { width: 8px; height: 8px; border-radius: 3px; }
+.pf-allocation-legend span { color: var(--text-3); }
+
+/* Holdings */
+.pf-holdings { padding: 8px 8px 4px; }
+.pf-holdings-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding: 12px 12px 10px; }
+.pf-holdings-head h2 { font-size: 18px; }
+.pf-holdings-head h2 .num { margin-left: 6px; color: var(--text-3); font-size: 14px; font-weight: 500; }
+.pf-holdings-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.pf-search { width: 220px; height: 38px; padding-right: 12px; background: var(--bg-inset); }
+.pf-switch { display: inline-flex; align-items: center; gap: 10px; color: var(--text-2); font-size: 13px; font-weight: 600; }
+.pf-table th { padding-top: 10px; padding-bottom: 10px; }
+.pf-table td { padding-top: 12px; padding-bottom: 12px; }
+.pf-table tbody tr { transition: background var(--t-fast); }
+.pf-table tbody tr:hover { background: color-mix(in oklab, var(--mint-soft) 50%, transparent); }
+.pf-asset { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.pf-asset img { flex: 0 0 auto; width: 32px; height: 32px; border-radius: 50%; object-fit: cover; background: var(--bg-raised-2); }
+.pf-asset div { display: flex; flex-direction: column; min-width: 0; }
+.pf-asset strong { font-size: 14.5px; }
+.pf-asset small { overflow: hidden; color: var(--text-3); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.pf-share { display: block; color: var(--text-3); font-size: 11.5px; font-weight: 500; }
+.pf-trade { text-align: right; }
+.pf-row-actions { display: inline-flex; justify-content: flex-end; gap: 6px; }
+.pf-trade .secondary-button { min-height: 32px; padding: 0 12px; font-size: 13px; white-space: nowrap; }
+.pf-trade .secondary-button { opacity: .85; }
+.pf-table tbody tr:hover .pf-trade .secondary-button { opacity: 1; }
+
+@media (max-width: 960px) {
+  .pf-summary { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'wallets wallets' 'main actions' 'pnl pnl' 'alloc alloc'; }
+  .pf-pnl div:first-child { padding-left: 0; border-left: 0; }
+}
+@media (max-width: 560px) {
+  .pf-summary { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'wallets' 'main' 'pnl' 'actions' 'alloc'; }
+  
+  
+  .pf-pnl { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .pf-pnl div { flex-direction: row; flex-wrap: wrap; align-items: baseline; justify-content: space-between; padding: 0; border-left: 0; }
+  .pf-pnl small { width: 100%; }
+  .pf-search { width: 100%; }
+  .pf-holdings-tools { width: 100%; }
+}
+
+/* ---------- Tracker ---------- */
+.tk-follow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 8px 8px 18px; border-radius: var(--r-pill); }
+.tk-follow svg { flex: 0 0 auto; width: 18px; height: 18px; fill: none; stroke: var(--mint); stroke-width: 2; stroke-linecap: round; }
+.tk-follow input { min-width: 0; height: 40px; padding: 0 12px; border: 0; background: none; box-shadow: none; color: var(--text); font: 500 14px var(--sans); outline: none; }
+.tk-follow-address { flex: 3 1 260px; font-family: var(--mono) !important; font-size: 13px !important; }
+.tk-follow-label { flex: 1 1 140px; border-left: 1px solid var(--line) !important; border-radius: 0 !important; }
+.tk-follow .primary-button { min-height: 42px; padding: 0 22px; }
+
+.tk-layout { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(300px, 1fr); gap: 18px; align-items: start; }
+.tk-side-col { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.tk-panel { display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: 18px 18px 14px; border-radius: var(--r-lg); }
+.tk-panel-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.tk-panel-head h2 { font-size: 17px; }
+.tk-count { color: var(--text-3); font-size: 12.5px; }
+.tk-muted { color: var(--text-3); font-size: 13px; }
+.tk-filter > button { min-height: 30px; padding: 0 12px; font-size: 12.5px; }
+.tk-chip { align-self: flex-start; padding: 5px 12px; border: 0; border-radius: var(--r-pill); background: var(--mint-soft); color: var(--mint); font: 600 12.5px var(--sans); cursor: pointer; }
+
+.tk-feed { min-height: 420px; }
+.tk-feed-list { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.tk-feed-list li {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 12px; padding: 12px 4px;
+  border-top: 1px solid var(--line); animation: fade-in var(--t-slow) var(--ease-out) backwards;
+}
+.tk-feed-list li:first-child { border-top: 0; }
+.tk-feed-token { position: relative; }
+.tk-feed-token img, .tk-feed-token .portfolio-token-fallback { display: block; width: 36px; height: 36px; border-radius: 50%; object-fit: cover; background: var(--bg-raised-2); }
+
+
+
+
+
+
+
+.tk-who { padding: 0; border: 0; background: none; color: var(--text); font: 650 14px var(--sans); cursor: pointer; }
+.tk-who:hover { color: var(--mint); }
+.tk-amount { color: var(--text); font-size: 14px; font-weight: 650; }
+
+
+.tk-empty { display: flex !important; flex-direction: column; align-items: center; gap: 4px; padding: 56px 12px !important; color: var(--text-3); font-size: 13.5px; text-align: center; }
+.tk-empty strong { color: var(--text); font-size: 16px; }
+
+
+.tk-wallets { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.tk-wallets li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); }
+.tk-wallets li:first-child { border-top: 0; }
+.tk-avatar {
+  display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; color: #05140d; font: 700 11px var(--mono);
+  background: linear-gradient(135deg, hsl(var(--h) 70% 72%), hsl(calc(var(--h) + 50) 70% 60%));
+}
+.tk-wallet-main { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: 0; border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.tk-wallet-main strong { max-width: 100%; overflow: hidden; font-size: 14px; text-overflow: ellipsis; white-space: nowrap; }
+.tk-wallet-main small { color: var(--text-3); font-size: 11.5px; }
+.tk-icon { width: 28px; height: 28px; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--text-3); cursor: pointer; }
+.tk-icon:hover { background: var(--down-soft); color: var(--down); }
+.tk-mini-switch { display: inline-flex; }
+
+
+
+
+
+
+@media (max-width: 960px) {
+  .tk-layout { grid-template-columns: minmax(0, 1fr); }
+  .tk-feed { min-height: 0; }
+}
+@media (max-width: 560px) {
+  .tk-follow { border-radius: var(--r-lg); padding: 10px; }
+  .tk-follow svg { display: none; }
+  .tk-follow-label { border-left: 0 !important; border-top: 1px solid var(--line) !important; }
+  .tk-follow .primary-button { width: 100%; }
+  .tk-feed-list li { grid-template-columns: auto minmax(0, 1fr) auto; }
+  
+}
+
+
+/* Wallet chips: one horizontal row with chain logos; scrolls sideways on narrow screens. */
+
+
+
+
+
+
+
+/* ---------- Tracker: Alerts panel ---------- */
+
+
+
+.tk-alerts-count { flex: 0 0 auto; padding: 4px 10px; border-radius: var(--r-pill); background: var(--bg-inset); color: var(--text-3); font: 600 11.5px var(--sans); box-shadow: inset 0 0 0 1px var(--line); white-space: nowrap; }
+.tk-alerts-count.is-on { background: var(--mint-soft); color: var(--mint); box-shadow: inset 0 0 0 1px var(--mint-glow); }
+
+/* One grouped list, rows split by hairlines. */
+.tk-channels { display: flex; flex-direction: column; margin: 0; padding: 0; border-radius: var(--r-lg); background: var(--bg-inset); box-shadow: inset 0 0 0 1px var(--line); list-style: none; overflow: hidden; }
+.tk-channel { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px 12px; padding: 14px; }
+.tk-channel + .tk-channel { border-top: 1px solid var(--line); }
+.tk-channel-icon { position: relative; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--bg-raised-2); color: var(--text-3); }
+.tk-channel-icon svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.tk-channel.is-on .tk-channel-icon { background: var(--mint-soft); color: var(--mint); }
+.tk-channel.is-on .tk-channel-icon::after { content: ''; position: absolute; right: 0; bottom: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 2px var(--bg-inset); }
+.tk-channel-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; cursor: default; }
+.tk-channel-text strong { display: inline-flex; align-items: center; gap: 7px; color: var(--text); font-size: 14px; font-weight: 650; }
+.tk-channel-text small { overflow: hidden; color: var(--text-3); font-size: 12px; line-height: 1.35; text-overflow: ellipsis; white-space: nowrap; }
+
+.tk-channel-btn { min-height: 30px; padding: 0 14px; border: 0; border-radius: var(--r-pill); background: var(--mint); color: var(--mint-ink); font: 650 12.5px var(--sans); cursor: pointer; transition: filter var(--t-fast), background var(--t-fast), color var(--t-fast); }
+.tk-channel-btn:hover:not(:disabled) { filter: brightness(1.06); }
+.tk-channel-btn:disabled { opacity: .6; cursor: default; }
+.tk-channel-btn.is-quiet { background: transparent; color: var(--text-3); box-shadow: inset 0 0 0 1px var(--line); }
+.tk-channel-btn.is-quiet:hover { color: var(--text); box-shadow: inset 0 0 0 1px var(--line-strong, var(--text-3)); filter: none; }
+
+/* Email: one pill with the Save button inside. */
+
+
+
+
+
+
+.tk-switch { display: inline-flex; padding: 0; min-height: 0; background: none; box-shadow: none; }
+.tk-pager { padding: 14px 0 2px; border-top: 1px solid var(--line); }
+
+.tk-limit-note { margin: -4px 0 10px; color: var(--text-3); font-size: 12px; line-height: 1.45; }
+.tk-limit-note strong { color: var(--mint); font-weight: 650; }
+
+/* Token alerts (price moves and safety drops) under the Tracker alert channels. */
+
+
+
+
+
+
+
+
+
+
+
+/* Device notifications (web push) in Tracker. */
+.tk-push-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.tk-push-note { margin: 0; color: var(--text-3); font-size: 13px; }
+.tk-push-kinds { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.tk-push-kinds li { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 0; border-top: 1px solid var(--line); font-size: 13px; color: var(--text-2); }
+.tk-push-kinds li:first-child { border-top: 0; }
+.tk-push-kinds label { cursor: pointer; }
+/* Perps row while the Perps page's account switch is off: greyed label, mint link to that switch. */
+
+.pf-trade .secondary-button { display: inline-flex; align-items: center; gap: 6px; }
+.pf-trade .secondary-button svg { width: 14px; height: 14px; flex: none; }
+/* Unavailable actions stay in place, clearly greyed, so every row lines up. */
+.pf-row-actions .secondary-button:disabled { opacity: .32; }

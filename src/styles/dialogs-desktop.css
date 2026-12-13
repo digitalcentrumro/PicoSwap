@@ -1,0 +1,151 @@
+/* ==========================================================================
+   Desktop pop-ups (bug report, partner, notifications, token alerts): no floating rounded card.
+   They open as a full-height sheet on the right edge, the same place as the frame's dock,
+   on the app background with the Perps glow; a hairline on the left, rows and lines inside.
+   Phones keep their bottom sheet (mobile-sheets.css).
+   ========================================================================== */
+/* The Swap panel's look, shared by every right-edge sheet (owner, 25 Nov: "the design does not match"): on desktop the
+   Swap panel is the page colour itself (--bg, both themes) set apart by one hairline, with no raised surface or glow,
+   so the sheets are the same: the page colour, a hairline on the left edge and only a soft shadow onto the page. */
+:root {
+  --panel-surface: var(--bg);
+  --panel-surface-edge: inset 1px 0 0 var(--line), -30px 0 60px -40px rgb(0 0 0 / .7);
+}
+:root[data-theme='light'] { --panel-surface-edge: inset 1px 0 0 var(--line), -30px 0 60px -40px rgb(20 40 32 / .22); }
+@keyframes dlg-side { from { opacity: .4; transform: translateX(100%); } to { opacity: 1; transform: none; } }
+@media (min-width: 761px) {
+  dialog.bug-dialog[open] {
+    position: fixed;
+    inset: 0 0 0 auto;
+    width: min(480px, 100vw);
+    max-width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background: var(--panel-surface);
+    -webkit-backdrop-filter: blur(20px) saturate(1.3);
+    backdrop-filter: blur(20px) saturate(1.3);
+    box-shadow: var(--panel-surface-edge);
+    animation: dlg-side 340ms var(--ease-out) both;
+  }
+  dialog.bug-dialog::backdrop { background: rgb(0 0 0 / 45%); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
+
+  /* Title row: the icon as a plain mint glyph, no tile; a line under it. */
+  dialog.bug-dialog .bug-dialog-heading { gap: 12px; padding: 22px 56px 18px 24px; background: none; border-bottom: 1px solid var(--line); }
+  dialog.bug-dialog .bug-dialog-icon { width: auto; height: auto; border-radius: 0; background: none; box-shadow: none; }
+  dialog.bug-dialog .bug-dialog-icon svg { width: 22px; height: 22px; }
+  dialog.bug-dialog .bug-dialog-fields { padding: 20px 24px; }
+  dialog.bug-dialog .bug-dialog-actions { padding: 16px 24px 22px; background: none; }
+  dialog.bug-dialog .bug-dialog-actions .primary-button { border-radius: 14px; }
+
+  /* Notifications and token alerts: content starts right under the title. */
+  dialog.tk-notify-dialog .bug-dialog-heading { border-bottom: 0; }
+  dialog.tk-notify-dialog .tk-notify-body { gap: 12px; padding: 4px 24px 28px; }
+  
+}
+@media (min-width: 761px) and (prefers-reduced-motion: reduce) { dialog.bug-dialog[open] { animation: none; } }
+
+/* Wallet menu (signed in, click the wallet button): the same right-edge sheet as the alerts, not a floating card. */
+.wallet-pop-head { display: none; }
+@media (min-width: 761px) {
+  .wallet-pop-scrim { background: rgb(0 0 0 / 45%); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); animation: wallet-scrim-in 200ms var(--ease-out) both; }
+  @keyframes wallet-scrim-in { from { opacity: 0; } }
+  .wallet-pop {
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(420px, 100vw);
+    max-height: none;
+    padding: 0 0 24px;
+    border-radius: 0;
+    background: var(--panel-surface);
+    -webkit-backdrop-filter: blur(20px) saturate(1.3);
+    backdrop-filter: blur(20px) saturate(1.3);
+    box-shadow: var(--panel-surface-edge);
+    animation: dlg-side 340ms var(--ease-out) both;
+  }
+  .wallet-pop .wallet-menu { --wm-pad: 24px; }
+  .wallet-pop-head { display: flex; align-items: center; justify-content: space-between; min-height: 58px; padding: 0 14px 0 24px; box-shadow: inset 0 -1px 0 var(--line); }
+  .wallet-pop-head h2 { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: -.02em; }
+  .wallet-pop-close { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 0; background: none; color: var(--text-3); cursor: pointer; transition: color var(--t-fast); }
+  .wallet-pop-close:hover, .wallet-pop-close:focus-visible { color: var(--text); }
+  .wallet-pop-close svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+  .wallet-pop .wallet-menu-who { padding-top: 18px; }
+  .wallet-pop .wallet-menu-links { margin-top: 0; box-shadow: inset 0 1px 0 var(--line); }
+}
+@media (min-width: 761px) and (prefers-reduced-motion: reduce) { .wallet-pop, .wallet-pop-scrim { animation: none; } }
+
+/* ==========================================================================
+   Sound settings (desktop, from the header's sound icon): the same right-edge sheet as Notifications and the wallet
+   (.wallet-pop). All sounds on/off, volume, then each sound by group: ▶ preview · what it is · its switch.
+   ========================================================================== */
+.sound-menu-anchor { position: relative; display: inline-flex; }
+.sound-menu { text-align: left; }
+
+
+
+
+
+.sound-menu-body { transition: opacity var(--t-base); }
+.sound-menu-body.is-off { opacity: .45; }
+
+
+
+
+
+
+
+
+
+
+.sound-menu-note { margin: 14px 24px 0; color: var(--text-3); font-size: 11.5px; }
+.site-header .sound-toggle[aria-expanded='true'] { color: var(--mint); }
+
+
+
+
+/* Buy crypto (desktop): the same right-edge sheet as the wallet menu it opens from; Meld's checkout fills its height. */
+@media (min-width: 761px) {
+  .pa-layer:has(> .pa-dialog.buy-sheet) { place-items: stretch end; padding: 0; }
+  .pa-layer:has(> .pa-dialog.buy-sheet) > .pa-scrim { background: rgb(0 0 0 / 45%); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
+  .pa-dialog.buy-sheet {
+    display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; align-content: stretch; gap: 12px;
+    width: min(460px, 100vw); height: 100dvh; max-height: 100dvh; padding: 0 24px 18px;
+    border-radius: 0;
+    background: var(--panel-surface);
+    -webkit-backdrop-filter: blur(20px) saturate(1.3);
+    backdrop-filter: blur(20px) saturate(1.3);
+    box-shadow: var(--panel-surface-edge);
+    animation: dlg-side 340ms var(--ease-out) both;
+  }
+  .pa-dialog.buy-sheet > .pa-head { min-height: 58px; margin: 0 -24px; padding: 0 14px 0 24px; box-shadow: inset 0 -1px 0 var(--line); }
+  .pa-dialog.buy-sheet .buy-sheet-frame { height: auto; min-height: 0; margin: 0 -24px; }
+  /* Light in both app themes, in Meld's own colours, so the sheet and the checkout read as one surface. */
+  .pa-dialog.buy-sheet {
+    --text: #17191e; --text-2: #4b5059; --text-3: #6e737c; --line: rgb(23 25 30 / 9%); --line-strong: rgb(23 25 30 / 16%);
+    --mint: #296646;
+    color-scheme: light;
+    background: #f1f1f1;
+    color: var(--text);
+    box-shadow: -40px 0 90px -40px rgb(0 0 0 / 55%);
+  }
+  .pa-dialog.buy-sheet > .pa-head h2 { color: var(--text); }
+  .pa-dialog.buy-sheet > .pa-head .icon-button { color: var(--text-2); background: none; box-shadow: none; }
+  .pa-dialog.buy-sheet > .pa-head .icon-button:hover { color: var(--text); }
+  .pa-dialog.buy-sheet .buy-sheet-frame { box-shadow: none; }
+  .pa-dialog.buy-sheet .buy-sheet-frame iframe { background: #f1f1f1; }
+}
+@media (min-width: 761px) and (prefers-reduced-motion: reduce) { .pa-dialog.buy-sheet { animation: none; } }
+
+/* Bug report / partner application sheets: the note gets its own line and the two actions sit under it, so the
+   buttons never squeeze (Cancel as text, Send as the solid main action). */
+@media (min-width: 761px) {
+  dialog.bug-dialog .bug-dialog-actions { flex-wrap: wrap; justify-content: flex-end; gap: 14px 22px; }
+  dialog.bug-dialog .bug-dialog-actions .bug-context-note { flex: 1 0 100%; max-width: none; margin: 0; }
+  dialog.bug-dialog .bug-dialog-actions :is(.ghost-button, .primary-button) { flex: none; white-space: nowrap; }
+  dialog.bug-dialog .bug-dialog-actions .ghost-button { min-height: 46px; padding: 0; border-radius: 0; background: none; box-shadow: none; color: var(--text-2); }
+  dialog.bug-dialog .bug-dialog-actions .ghost-button:hover { background: none; color: var(--text); }
+  dialog.bug-dialog .bug-dialog-actions .primary-button { min-height: 46px; padding: 0 26px; }
+}

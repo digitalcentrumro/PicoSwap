@@ -1,0 +1,93 @@
+---
+import { getCollection } from 'astro:content';
+import AppLayout from '../../layouts/AppLayout.astro';
+import DocsShell from '../../components/docs/DocsShell.astro';
+import Icon from '../../components/docs/Icon.astro';
+import { POPULAR, SECTION_META } from '../../components/docs/docs-meta';
+import { DOC_SECTIONS } from '../../content.config';
+
+export const prerender = false;
+
+const all = await getCollection('docs');
+const nav = all.map((entry) => ({ id: entry.id, ...entry.data }));
+const byId = new Map(nav.map((entry) => [entry.id, entry]));
+const popular = POPULAR.map((id) => byId.get(id)).filter((entry) => entry !== undefined);
+const sections = DOC_SECTIONS.map((section) => ({
+  section,
+  icon: SECTION_META[section].icon,
+  entries: nav.filter((entry) => entry.section === section).sort((a, b) => a.order - b.order),
+})).filter((group) => group.entries.length);
+const index = JSON.stringify(nav.map(({ id, title, description, section }) => ({ id, title, description, section })));
+---
+<AppLayout title="Docs" description="How PicoSwap works: swaps, limit orders, fees, safety scores, alerts and invites." canonicalPath="/docs">
+  <DocsShell nav={nav} home>
+    <div class="dh">
+      <header class="dh-head">
+        <h1>Docs</h1>
+        <p>How swaps, safety checks and alerts work on PicoSwap.</p>
+        <div class="dh-search">
+          <label>
+            <span class="visually-hidden">Search the docs</span>
+            <Icon name="search" />
+            <input id="docs-home-search" type="search" placeholder={`Search ${nav.length} guides`} autocomplete="off" spellcheck="false" aria-controls="dh-results" />
+            <kbd aria-hidden="true">/</kbd>
+          </label>
+          <ul class="dh-results" id="dh-results" hidden></ul>
+        </div>
+        {popular.length > 0 && (
+          <nav class="dh-popular" aria-label="Popular guides">
+            <span>Popular</span>
+            {popular.map((entry) => <a href={`/docs/${entry.id}`}>{entry.title}</a>)}
+          </nav>
+        )}
+      </header>
+
+      <div class="dh-index">
+        {sections.map((group) => (
+          <section class="dh-sec" aria-labelledby={`dh-${group.entries[0].id.split('/')[0]}`}>
+            <h2 id={`dh-${group.entries[0].id.split('/')[0]}`}><Icon name={group.icon} />{group.section}</h2>
+            <ul>
+              {group.entries.map((entry) => (
+                <li><a href={`/docs/${entry.id}`}><strong>{entry.title}</strong><span>{entry.description}</span></a></li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+
+      <p class="dh-foot">Can’t find something? <a href="https://github.com/gd-moarph/PicoSwap/issues" target="_blank" rel="noreferrer">Open an issue on GitHub</a>.</p>
+    </div>
+  </DocsShell>
+</AppLayout>
+
+<script type="application/json" id="dh-index" set:html={index} />
+<script is:inline>
+  (() => {
+    const input = document.getElementById('docs-home-search');
+    const list = document.getElementById('dh-results');
+    const data = JSON.parse(document.getElementById('dh-index')?.textContent || '[]');
+    if (!input || !list) return;
+    const escape = (text) => text.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+    let matches = [];
+    const run = () => {
+      const terms = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+      if (!terms.length) { list.hidden = true; list.innerHTML = ''; matches = []; return; }
+      matches = data
+        .map((doc) => {
+          const title = doc.title.toLowerCase(), text = `${doc.title} ${doc.description} ${doc.section}`.toLowerCase();
+          if (!terms.every((term) => text.includes(term))) return null;
+          return { doc, score: terms.reduce((sum, term) => sum + (title.includes(term) ? 2 : 0), 0) };
+        })
+        .filter(Boolean).sort((a, b) => b.score - a.score).slice(0, 6).map((hit) => hit.doc);
+      list.innerHTML = matches.length
+        ? matches.map((doc) => `<li><a href="/docs/${doc.id}"><strong>${escape(doc.title)}</strong><span>${escape(doc.section)}</span></a></li>`).join('')
+        : '<li class="is-empty">No guides match. Try another word.</li>';
+      list.hidden = false;
+    };
+    input.addEventListener('input', run);
+    input.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' && matches[0]) window.location.href = `/docs/${matches[0].id}`;
+      if (event.key === 'Escape') { input.value = ''; run(); }
+    });
+  })();
+</script>

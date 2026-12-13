@@ -1,0 +1,148 @@
+/* ==========================================================================
+   My Activity — one terminal frame: filters and export on top, the timeline
+   as a table, paging at the bottom. Purpose-built (.ax-*); loaded after
+   page-launches.css, whose older activity rules it replaces.
+   ========================================================================== */
+
+.ax {
+  --ax-pad: 26px;
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 32px;
+  background: linear-gradient(180deg, color-mix(in oklab, var(--bg-raised) 92%, transparent), color-mix(in oklab, var(--bg-raised) 78%, var(--bg)));
+  box-shadow: var(--shadow-card), inset 0 0 0 1px var(--line-strong);
+  -webkit-backdrop-filter: blur(20px) saturate(1.3);
+  backdrop-filter: blur(20px) saturate(1.3);
+  animation: rise-in 520ms var(--ease-out) backwards;
+}
+
+/* Top bar: what to show, and export */
+
+.ax .activity-kind-tabs { max-width: 100%; margin: 0; }
+.ax .activity-kind-tabs > button { min-height: 38px; padding: 0 16px; font-size: 14px; }
+.ax .activity-kind-count { padding: 1px 7px; border-radius: var(--r-pill); background: color-mix(in oklab, var(--text) 9%, transparent); font-size: 11.5px; opacity: 1; }
+.ax .activity-kind-tabs > button[aria-selected='true'] .activity-kind-count { background: var(--mint-soft); color: var(--mint); }
+
+/* Period: one field. A custom range adds its two dates inside the same field, not as boxes of their own. */
+
+/* Second line: which wallets, how many records */
+
+/* The timeline */
+
+.ax .activity-kind { padding: 4px 10px; font-size: 12px; font-weight: 650; }
+.ax .swap-value { display: flex; align-items: center; gap: 10px; }
+.ax .swap-value > span:last-child { display: grid; gap: 1px; }
+.ax .swap-value strong { font-size: 14px; font-weight: 650; }
+.ax .swap-value small { color: var(--text-3); font-size: 12px; }
+.ax .swap-mark { display: grid; flex: 0 0 auto; place-items: center; width: 26px; height: 26px; border-radius: 50%; }
+.ax .swap-mark svg { width: 13px; height: 13px; }
+.ax .swap-value-sent .swap-mark { background: var(--down-soft); color: var(--down); }
+.ax .swap-value-received .swap-mark { background: var(--up-soft); color: var(--up); }
+
+.ax .empty-table strong { font-size: 18px; letter-spacing: -.02em; }
+.ax .table-pagination { padding: 14px var(--ax-pad); border-top: 0; }
+
+/* Signed out */
+
+@media (max-width: 760px) {
+  .ax { --ax-pad: 16px; border-radius: 24px; }
+  
+  
+  
+  
+  
+  /* A custom range wraps inside the same field: period on the first line, the two dates on the second. */
+  
+  
+  
+  
+  
+  
+  
+}
+
+/* Every wallet on the account (owner, 1 Dec): which wallet made each row, under its date; the wallet filter sits before
+   the period and looks like it. */
+
+/* ---------- My Activity (owner, 4 Dec 2026: rework). One column like the rest of the app: title and actions, tabs and
+   filters, a quiet meta line, then the table full width. Hairlines, plain text buttons, no boxes or pills. ---------- */
+.acx { width: min(1200px, 100%); margin: 0 auto; padding: 36px 0 72px; color: var(--text); }
+.acx-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px 32px; flex-wrap: wrap; padding-bottom: 20px; }
+.acx-title h1 { margin: 0; font-size: 30px; font-weight: 650; letter-spacing: -.03em; line-height: 1.1; }
+.acx-title p { margin: 6px 0 0; color: var(--text-3); font-size: 14px; }
+.acx-actions { display: flex; align-items: center; gap: 22px; }
+.acx-text-btn, .acx-link { display: inline-flex; align-items: center; gap: 7px; padding: 6px 0; border: 0; background: none; color: var(--text-2); font: 500 13.5px var(--sans, inherit); cursor: pointer; transition: color .16s ease; }
+.acx-text-btn:hover:not(:disabled), .acx-link:hover:not(:disabled) { color: var(--text); }
+.acx-text-btn svg, .acx-export svg { width: 16px; height: 16px; }
+.acx-export { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border: 0; border-radius: 10px; background: var(--mint); color: var(--mint-ink); font: 600 13.5px var(--sans, inherit); cursor: pointer; transition: background .16s ease; }
+.acx-export:hover:not(:disabled) { background: var(--mint-strong); }
+.acx-export:disabled, .acx-text-btn:disabled, .acx-link:disabled { opacity: .45; cursor: default; }
+
+.acx-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px 28px; flex-wrap: wrap; border-bottom: 1px solid var(--line); }
+.acx-tabs { display: flex; gap: 26px; overflow-x: auto; scrollbar-width: none; }
+.acx-tabs::-webkit-scrollbar { display: none; }
+.acx-tabs button { position: relative; display: inline-flex; align-items: baseline; gap: 7px; padding: 14px 0 15px; border: 0; background: none; color: var(--text-3); font: 600 14px var(--sans, inherit); white-space: nowrap; cursor: pointer; transition: color .16s ease; }
+.acx-tabs button:hover { color: var(--text); }
+.acx-tabs button .num { color: var(--text-3); font-size: 12px; font-weight: 500; }
+.acx-tabs button[aria-selected='true'] { color: var(--text); }
+.acx-tabs button[aria-selected='true'] .num { color: var(--mint); }
+.acx-tabs button[aria-selected='true']::after { content: ''; position: absolute; right: 0; bottom: -1px; left: 0; height: 2px; background: var(--mint); }
+.acx-filters { display: flex; align-items: center; gap: 22px; }
+.acx-select select { appearance: none; -webkit-appearance: none; padding: 8px 20px 8px 0; border: 0; background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%238a968f' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 4.5 3 3 3-3'/%3E%3C/svg%3E") no-repeat right center / 12px; color: var(--text); font: 500 13.5px var(--sans, inherit); cursor: pointer; }
+.acx-select select:focus-visible { outline: 0; color: var(--mint); }
+.acx-dates { display: inline-flex; align-items: center; gap: 8px; color: var(--text-3); }
+.acx-dates input { padding: 6px 0; border: 0; border-bottom: 1px solid var(--line-strong); background: none; color: var(--text); font: 500 13px var(--sans, inherit); }
+
+.acx-meta { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 14px 0 6px; color: var(--text-3); font-size: 12.5px; }
+.acx-meta .num { color: var(--text-2); font-weight: 600; }
+.acx-wallet code { color: var(--text-2); font: 500 12px var(--mono); }
+
+.acx-scroll { overflow-x: auto; }
+.acx-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.acx-table th { padding: 12px 14px; border-bottom: 1px solid var(--line); color: var(--text-3); font: 500 11px var(--mono); letter-spacing: .08em; text-align: left; text-transform: uppercase; white-space: nowrap; }
+.acx-table td { padding: 14px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.acx-table :is(th, td):first-child { padding-left: 0; }
+.acx-table :is(th, td):last-child { padding-right: 0; text-align: right; }
+.acx-table tbody tr { transition: background .16s ease; }
+.acx-table tbody tr:hover { background: color-mix(in oklab, var(--text) 3%, transparent); }
+.acx-table .date-cell { color: var(--text-2); white-space: nowrap; }
+.acx-table .date-cell small { display: block; margin-top: 2px; color: var(--text-3); font-size: 11.5px; }
+.acx-table .activity-kind { color: var(--text); font-weight: 600; }
+.acx-table .activity-kind-perp { color: var(--mint); }
+.acx-table .swap-value { display: flex; align-items: center; gap: 10px; }
+.acx-table .swap-value > span:last-child { display: grid; gap: 2px; }
+.acx-table .swap-value strong { font-weight: 600; white-space: nowrap; }
+.acx-table .swap-value small { color: var(--text-3); font-size: 11.5px; }
+.acx-table .swap-mark { display: inline-grid; place-items: center; width: 22px; height: 22px; flex: none; color: var(--text-3); }
+.acx-table .swap-mark svg { width: 16px; height: 16px; }
+.acx-table .activity-chain-icons { display: inline-flex; align-items: center; gap: 6px; }
+.acx-table .activity-chain-entry { display: inline-flex; align-items: center; gap: 6px; }
+.acx-table .activity-chain-icon { width: 20px; height: 20px; border-radius: 50%; }
+
+.acx-empty { display: grid; justify-items: center; gap: 8px; padding: 88px 16px; text-align: center; }
+.acx-empty strong { font-size: 17px; font-weight: 600; }
+.acx-empty span { max-width: 44ch; color: var(--text-3); font-size: 14px; line-height: 1.5; }
+.acx-empty .primary-button { margin-top: 12px; }
+.acx-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; margin: 18px 0 0; color: var(--text-3); font-size: 12.5px; }
+.acx-foot .acx-link { font-size: 12.5px; color: var(--mint); }
+
+/* Phones: each record as a block of label · value lines. */
+@media (max-width: 760px) {
+  .acx { padding: 20px 16px 56px; }
+  .acx-title h1 { font-size: 24px; }
+  .acx-head { align-items: flex-start; }
+  .acx-filters { width: 100%; justify-content: space-between; }
+  .acx-table thead { display: none; }
+  .acx-table, .acx-table tbody, .acx-table tr { display: block; }
+  .acx-table tr { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .acx-table td { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 5px 0 !important; border: 0; text-align: right !important; }
+  .acx-table td::before { content: attr(data-label); color: var(--text-3); font-size: 12px; text-align: left; }
+}
+/* No pills or circles behind the type and the arrows (design rules). */
+.acx-table .activity-kind { padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; }
+.acx-table .swap-mark { border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; }
+/* Status as coloured text, no pill; the pickers stay plain text on phones too. */
+.acx-table .activity-tx-cell .chip { min-height: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; }
+.acx .acx-select select { min-height: 0 !important; height: auto !important; padding: 8px 20px 8px 0 !important; border: 0 !important; border-radius: 0 !important; background-color: transparent !important; box-shadow: none !important; }

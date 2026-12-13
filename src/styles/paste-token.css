@@ -1,0 +1,46 @@
+/* ---------- Paste a token address, above the swap ticket (owner, 4 Dec 2026). components/PasteToken.tsx ----------
+   One slim bar in the ticket's own look; the network list opens under it, over the ticket. */
+.ptk { position: relative; z-index: 6; }
+.ptk-bar { display: flex; align-items: center; gap: 12px; height: 58px; padding: 0 16px 0 18px; border-radius: 18px; background: color-mix(in oklab, var(--bg-raised) 86%, transparent); box-shadow: inset 0 0 0 1px var(--line-strong), 0 20px 50px -30px rgb(0 0 0 / 80%); backdrop-filter: blur(22px) saturate(1.3); cursor: text; transition: box-shadow .2s ease; }
+.ptk-bar:focus-within { box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--mint) 55%, var(--line-strong)), 0 20px 50px -30px rgb(0 0 0 / 80%); }
+.ptk-icon { width: 18px; height: 18px; flex: none; fill: none; stroke: var(--mint); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ptk-bar input { flex: 1; min-width: 0; height: 100%; padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; color: var(--text); font: 500 14.5px var(--sans, inherit); outline: none; }
+.ptk-bar input::placeholder { color: var(--text-3); }
+.ptk-action { flex: none; padding: 0; border: 0; background: none; color: var(--mint) !important; font: 650 13px var(--sans, inherit); cursor: pointer; }
+.ptk-action:hover { color: var(--text) !important; }
+.ptk-spin { width: 14px; height: 14px; flex: none; border: 2px solid color-mix(in oklab, var(--mint) 30%, transparent); border-top-color: var(--mint); border-radius: 50%; animation: ptk-spin .7s linear infinite; }
+@keyframes ptk-spin { to { transform: rotate(360deg); } }
+.ptk-picked { display: flex; flex: 1; align-items: center; gap: 7px; min-width: 0; color: var(--text-2); font-size: 14px; white-space: nowrap; }
+.ptk-picked img { border-radius: 50%; }
+.ptk-picked b { color: var(--text); font-weight: 650; }
+.ptk-picked small { overflow: hidden; color: var(--text-3); font-size: 12px; text-overflow: ellipsis; }
+.ptk-note { position: absolute; top: calc(100% + 6px); left: 18px; margin: 0; color: var(--text-3); font-size: 12px; pointer-events: none; }
+.ptk.is-open .ptk-note { display: none; }
+
+.ptk-list { position: absolute; top: calc(100% + 8px); left: 0; right: 0; max-height: 360px; margin: 0; padding: 6px; overflow-y: auto; list-style: none; border-radius: 16px; background: var(--bg-raised-2, #181c1a); box-shadow: inset 0 0 0 1px var(--line-strong), 0 30px 70px -24px rgb(0 0 0 / 85%); animation: ptk-in .16s ease-out; scrollbar-width: thin; }
+@keyframes ptk-in { from { opacity: 0; transform: translateY(-4px); } }
+.ptk-list button { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; align-items: center; gap: 2px 12px; width: 100%; padding: 10px 12px; border: 0; border-radius: 10px; background: none; color: var(--text); text-align: left; cursor: pointer; transition: background .15s ease; }
+.ptk-list button:hover, .ptk-list button:focus-visible { background: color-mix(in oklab, var(--text) 5%, transparent); }
+.ptk-token { grid-row: 1 / 3; display: flex; align-items: center; gap: 10px; min-width: 0; }
+.ptk-token img, .ptk-token-fallback { width: 26px; height: 26px; flex: none; border-radius: 50%; }
+.ptk-token-fallback { display: grid; place-items: center; background: color-mix(in oklab, var(--text) 10%, transparent); color: var(--text-2); font-size: 12px; font-weight: 700; }
+.ptk-token > span { display: grid; grid-template-columns: auto auto; justify-content: start; align-items: center; column-gap: 4px; min-width: 0; }
+.ptk-token b { font-size: 14px; font-weight: 650; }
+.ptk-token small { grid-column: 1 / -1; overflow: hidden; color: var(--text-3); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.ptk-check { width: 13px; height: 13px; fill: none; stroke: var(--mint); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.ptk-chain { display: inline-flex; align-items: center; justify-content: flex-end; gap: 7px; color: var(--text); font-size: 13px; font-weight: 600; }
+.ptk-chain img, .ptk-chain .chain-logo { width: 18px !important; height: 18px !important; border-radius: 50%; }
+.ptk-liq { color: var(--text-3); font-size: 11.5px; text-align: right; }
+
+/* The bar and the ticket stack in the hero's ticket column. */
+
+@media (prefers-reduced-motion: reduce) { .ptk-spin { animation: none; } .ptk-list { animation: none; } }
+
+
+/* Attached to the swap ticket (owner, 4 Dec 2026): the card's own top row, its content on the ticket's 32px inset,
+   a hairline under it; no surface of its own. */
+.lp-ticket-top { position: relative; z-index: 6; }
+.lp-ticket-top .ptk-bar { height: 56px; padding: 0 32px; border-radius: 22px 22px 0 0; background: none; box-shadow: inset 0 -1px 0 var(--line); backdrop-filter: none; }
+.lp-ticket-top .ptk-bar:focus-within { box-shadow: inset 0 -1px 0 var(--mint); }
+.lp-ticket-top .ptk-note { left: 32px; top: calc(100% + 4px); }
+.lp-ticket-top .ptk-list { left: 16px; right: 16px; }

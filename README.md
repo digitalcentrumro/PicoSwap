@@ -258,7 +258,9 @@ Released under the [MIT License](LICENSE) © PicoSwap contributors.
 
 The MIT License covers the code. The PicoSwap name and logo are not licensed for use by forks, so please rebrand if you publish your own instance. Third-party logos under `public/` belong to their respective owners. The bundled Geist and Instrument Sans fonts are licensed under the [SIL Open Font License 1.1](https://openfontlicense.org).
 
+Developed by **Digital Centrum S.R.L** · [www.digitalcentrum.ro](https://www.digitalcentrum.ro)
+
 <div align="center">
 <br>
-<sub>Built in the open · <a href="https://github.com/gd-moarph/PicoSwap">github.com/gd-moarph/PicoSwap</a></sub>
+<sub>Built in the open · <a href="https://github.com/digitalcentrumro/PicoSwap">github.com/digitalcentrumro/PicoSwap</a></sub>
 </div>
